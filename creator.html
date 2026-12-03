@@ -767,12 +767,62 @@
     .process-section {
       position: relative;
       width: 100%;
+      overflow: hidden;
       background-color: #FFFFFF;
       color: #111318;
       padding: clamp(2.5rem, 6vh, 4.5rem) clamp(1.25rem, 5vw, 4.5rem) clamp(5rem, 10vh, 8.5rem);
     }
 
+    .process-geo-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .geo-parallax {
+      position: absolute;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .geo-float {
+      display: block;
+      width: 100%;
+      height: 100%;
+      will-change: transform;
+      animation: geoIdleDrift var(--float-dur, 10s) cubic-bezier(0.37, 0, 0.63, 1) infinite;
+      animation-delay: var(--float-delay, 0s);
+    }
+
+    @keyframes geoIdleDrift {
+      0% {
+        transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1);
+      }
+      25% {
+        transform: translate3d(var(--fx, 64px), calc(var(--fy, -72px) * 0.65), 0) rotate(calc(var(--frot, 20deg) * 0.7)) scale(1.05);
+      }
+      50% {
+        transform: translate3d(calc(var(--fx, 64px) * 0.25), var(--fy, -72px), 0) rotate(var(--frot, 20deg)) scale(1.02);
+      }
+      75% {
+        transform: translate3d(calc(var(--fx, 64px) * -0.85), calc(var(--fy, -72px) * 0.35), 0) rotate(calc(var(--frot, 20deg) * -0.75)) scale(0.96);
+      }
+      100% {
+        transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .geo-float {
+        animation: none;
+      }
+    }
+
     .process-container {
+      position: relative;
+      z-index: 1;
       width: 100%;
       max-width: 1240px;
       margin-inline: auto;
@@ -1015,8 +1065,50 @@
       font-variant-numeric: tabular-nums;
     }
 
-    #creator-analytics .ambient-glow {
-      transition: background 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+    #creator-analytics .ambient-fog-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity;
+    }
+
+    #creator-analytics .fog-plume {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(95px);
+      will-change: transform, opacity;
+    }
+
+    #creator-analytics .fog-plume--a {
+      animation: fogSmokeDriftA 18s ease-in-out infinite;
+    }
+
+    #creator-analytics .fog-plume--b {
+      animation: fogSmokeDriftB 23s ease-in-out infinite;
+    }
+
+    @keyframes fogSmokeDriftA {
+      0%   { transform: translate3d(-10%, -6%, 0) scale(1) rotate(0deg); }
+      33%  { transform: translate3d(12%, 8%, 0) scale(1.14) rotate(10deg); }
+      66%  { transform: translate3d(-4%, 14%, 0) scale(0.94) rotate(-8deg); }
+      100% { transform: translate3d(-10%, -6%, 0) scale(1) rotate(0deg); }
+    }
+
+    @keyframes fogSmokeDriftB {
+      0%   { transform: translate3d(10%, 10%, 0) scale(1.06) rotate(0deg); }
+      35%  { transform: translate3d(-14%, -4%, 0) scale(0.92) rotate(-12deg); }
+      70%  { transform: translate3d(8%, -10%, 0) scale(1.16) rotate(9deg); }
+      100% { transform: translate3d(10%, 10%, 0) scale(1.06) rotate(0deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #creator-analytics .fog-plume--a,
+      #creator-analytics .fog-plume--b {
+        animation: none;
+      }
     }
 
     @keyframes shimmer {
@@ -1320,6 +1412,129 @@
 
     <!-- Second Page: How I Create Content -->
     <section id="how-i-create" class="process-section">
+      <!-- Ambient + Scroll-Linked Geometric Background Shapes -->
+      <div id="process-geo-bg" class="process-geo-bg" aria-hidden="true">
+        <!-- 1. Oversized Bold Blue Circle (Top-Left) -->
+        <div
+          class="geo-parallax"
+          data-px="-22"
+          data-py="55"
+          data-rot="16"
+          style="top: 1%; left: -16%; width: clamp(360px, 44vw, 640px); height: clamp(360px, 44vw, 640px);"
+        >
+          <svg class="geo-float" style="--float-dur: 10s; --float-delay: -2s; --fx: 68px; --fy: -74px; --frot: 18deg;" viewBox="0 0 200 200" fill="none">
+            <defs>
+              <linearGradient id="geo-blue" x1="20" y1="20" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#6EA8FE" />
+                <stop offset="60%" stop-color="#4285F4" />
+                <stop offset="100%" stop-color="#2563EB" />
+              </linearGradient>
+            </defs>
+            <circle cx="100" cy="100" r="96" fill="url(#geo-blue)" fill-opacity="0.88" />
+          </svg>
+        </div>
+
+        <!-- 2. Oversized Bold Green Rounded Square / Diamond (Upper-Right) -->
+        <div
+          class="geo-parallax"
+          data-px="24"
+          data-py="-60"
+          data-rot="22"
+          style="top: 12%; right: -15%; width: clamp(380px, 46vw, 660px); height: clamp(380px, 46vw, 660px);"
+        >
+          <svg class="geo-float" style="--float-dur: 11s; --float-delay: -5s; --fx: -72px; --fy: 66px; --frot: -22deg;" viewBox="0 0 200 200" fill="none">
+            <defs>
+              <linearGradient id="geo-green" x1="20" y1="20" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#4ADE80" />
+                <stop offset="60%" stop-color="#34A853" />
+                <stop offset="100%" stop-color="#16A34A" />
+              </linearGradient>
+            </defs>
+            <rect x="24" y="24" width="152" height="152" rx="40" transform="rotate(22 100 100)" fill="url(#geo-green)" fill-opacity="0.88" />
+          </svg>
+        </div>
+
+        <!-- 3. Oversized Bold Amber Rounded Hexagon (Mid-Left) -->
+        <div
+          class="geo-parallax"
+          data-px="-24"
+          data-py="62"
+          data-rot="-20"
+          style="top: 34%; left: -17%; width: clamp(390px, 48vw, 680px); height: clamp(390px, 48vw, 680px);"
+        >
+          <svg class="geo-float" style="--float-dur: 12s; --float-delay: -7s; --fx: 76px; --fy: -64px; --frot: 24deg;" viewBox="0 0 200 200" fill="none">
+            <defs>
+              <linearGradient id="geo-amber" x1="20" y1="20" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FDE047" />
+                <stop offset="65%" stop-color="#FBBC05" />
+                <stop offset="100%" stop-color="#EA580C" />
+              </linearGradient>
+            </defs>
+            <path d="M90 12.68a20 20 0 0 1 20 0l60.62 35a20 20 0 0 1 10 17.32v70a20 20 0 0 1-10 17.32l-60.62 35a20 20 0 0 1-20 0l-60.62-35a20 20 0 0 1-10-17.32v-70a20 20 0 0 1 10-17.32l60.62-35z" fill="url(#geo-amber)" fill-opacity="0.9" />
+          </svg>
+        </div>
+
+        <!-- 4. Oversized Bold Purple Circle (Mid-Right) -->
+        <div
+          class="geo-parallax"
+          data-px="20"
+          data-py="52"
+          data-rot="-16"
+          style="top: 52%; right: -14%; width: clamp(340px, 42vw, 600px); height: clamp(340px, 42vw, 600px);"
+        >
+          <svg class="geo-float" style="--float-dur: 9.5s; --float-delay: -4s; --fx: -64px; --fy: -78px; --frot: -18deg;" viewBox="0 0 200 200" fill="none">
+            <defs>
+              <linearGradient id="geo-purple" x1="20" y1="20" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#C084FC" />
+                <stop offset="65%" stop-color="#9333EA" />
+                <stop offset="100%" stop-color="#6B21A8" />
+              </linearGradient>
+            </defs>
+            <circle cx="100" cy="100" r="96" fill="url(#geo-purple)" fill-opacity="0.86" />
+          </svg>
+        </div>
+
+        <!-- 5. Oversized Bold Red Rounded Diamond (Lower-Left) -->
+        <div
+          class="geo-parallax"
+          data-px="-20"
+          data-py="-55"
+          data-rot="20"
+          style="top: 70%; left: -14%; width: clamp(350px, 42vw, 610px); height: clamp(350px, 42vw, 610px);"
+        >
+          <svg class="geo-float" style="--float-dur: 10.5s; --float-delay: -6s; --fx: 68px; --fy: 72px; --frot: 20deg;" viewBox="0 0 200 200" fill="none">
+            <defs>
+              <linearGradient id="geo-red" x1="20" y1="20" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FB7185" />
+                <stop offset="65%" stop-color="#EA4335" />
+                <stop offset="100%" stop-color="#DC2626" />
+              </linearGradient>
+            </defs>
+            <rect x="26" y="26" width="148" height="148" rx="38" transform="rotate(45 100 100)" fill="url(#geo-red)" fill-opacity="0.86" />
+          </svg>
+        </div>
+
+        <!-- 6. Oversized Bold Cyan Rounded Hexagon (Bottom-Right) -->
+        <div
+          class="geo-parallax"
+          data-px="22"
+          data-py="58"
+          data-rot="-18"
+          style="top: 81%; right: -16%; width: clamp(370px, 45vw, 650px); height: clamp(370px, 45vw, 650px);"
+        >
+          <svg class="geo-float" style="--float-dur: 11.5s; --float-delay: -3s; --fx: -74px; --fy: -66px; --frot: -22deg;" viewBox="0 0 200 200" fill="none">
+            <defs>
+              <linearGradient id="geo-cyan" x1="20" y1="20" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#22D3EE" />
+                <stop offset="65%" stop-color="#06B6D4" />
+                <stop offset="100%" stop-color="#0284C7" />
+              </linearGradient>
+            </defs>
+            <path d="M90 12.68a20 20 0 0 1 20 0l60.62 35a20 20 0 0 1 10 17.32v70a20 20 0 0 1-10 17.32l-60.62 35a20 20 0 0 1-20 0l-60.62-35a20 20 0 0 1-10-17.32v-70a20 20 0 0 1 10-17.32l60.62-35z" fill="url(#geo-cyan)" fill-opacity="0.88" />
+          </svg>
+        </div>
+      </div>
+
       <div class="process-container">
         <header class="process-header">
           <h2 class="process-title">HOW I CREATE CONTENT</h2>
@@ -1464,13 +1679,44 @@
       id="creator-analytics"
       class="relative bg-[#FAFAFA] text-zinc-900 dark:bg-[#09090B] dark:text-zinc-100 font-sans antialiased selection:bg-zinc-900 selection:text-white dark:selection:bg-white dark:selection:text-zinc-900 transition-colors duration-300 overflow-hidden py-12 sm:py-16"
     >
-      <!-- Ambient Platform Accent Glow -->
-      <div
-        id="ambientGlow"
-        aria-hidden="true"
-        class="ambient-glow pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[900px] h-[420px] rounded-full blur-[130px] opacity-20 dark:opacity-25 z-0"
-        style="background: radial-gradient(circle, #FF3B30 0%, transparent 70%);"
-      ></div>
+      <!-- Flowing Winter Smoke / Fog Layers (drifts across the entire #creator-analytics section) -->
+      <div id="ambientGlowYt" aria-hidden="true" class="ambient-fog-layer" style="opacity: 1;">
+        <div
+          class="fog-plume fog-plume--a -top-20 -left-16 w-[720px] h-[480px] opacity-35 dark:opacity-35"
+          style="background: radial-gradient(ellipse at center, rgba(255, 59, 48, 0.72) 0%, rgba(220, 38, 38, 0.36) 46%, transparent 74%);"
+        ></div>
+        <div
+          class="fog-plume fog-plume--b top-[14%] -right-16 w-[660px] h-[440px] opacity-30 dark:opacity-32"
+          style="background: radial-gradient(ellipse at center, rgba(239, 68, 68, 0.68) 0%, rgba(185, 28, 28, 0.34) 48%, transparent 75%);"
+        ></div>
+        <div
+          class="fog-plume fog-plume--b bottom-[6%] left-[2%] w-[700px] h-[460px] opacity-30 dark:opacity-32"
+          style="background: radial-gradient(ellipse at center, rgba(220, 38, 38, 0.66) 0%, rgba(153, 27, 27, 0.32) 48%, transparent 75%);"
+        ></div>
+        <div
+          class="fog-plume fog-plume--a -bottom-20 -right-12 w-[760px] h-[480px] opacity-35 dark:opacity-35"
+          style="background: radial-gradient(ellipse at center, rgba(255, 59, 48, 0.7) 0%, rgba(185, 28, 28, 0.34) 46%, transparent 74%);"
+        ></div>
+      </div>
+
+      <div id="ambientGlowIg" aria-hidden="true" class="ambient-fog-layer" style="opacity: 0;">
+        <div
+          class="fog-plume fog-plume--a -top-20 -left-16 w-[720px] h-[480px] opacity-35 dark:opacity-40"
+          style="background: radial-gradient(ellipse at center, rgba(131, 58, 180, 0.8) 0%, rgba(193, 53, 132, 0.42) 46%, transparent 74%);"
+        ></div>
+        <div
+          class="fog-plume fog-plume--b top-[14%] -right-16 w-[660px] h-[440px] opacity-30 dark:opacity-34"
+          style="background: radial-gradient(ellipse at center, rgba(168, 85, 247, 0.74) 0%, rgba(225, 48, 108, 0.36) 48%, transparent 75%);"
+        ></div>
+        <div
+          class="fog-plume fog-plume--b bottom-[6%] left-[2%] w-[700px] h-[460px] opacity-30 dark:opacity-34"
+          style="background: radial-gradient(ellipse at center, rgba(193, 53, 132, 0.72) 0%, rgba(131, 58, 180, 0.36) 48%, transparent 75%);"
+        ></div>
+        <div
+          class="fog-plume fog-plume--a -bottom-20 -right-12 w-[760px] h-[480px] opacity-35 dark:opacity-38"
+          style="background: radial-gradient(ellipse at center, rgba(131, 58, 180, 0.78) 0%, rgba(168, 85, 247, 0.38) 46%, transparent 74%);"
+        ></div>
+      </div>
 
       <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Header, Platform Switcher & Controls -->
@@ -1704,9 +1950,52 @@
     <section
       id="latest-work"
       aria-label="Our Latest Work"
-      class="relative w-full bg-white text-zinc-950 py-14 sm:py-20"
+      class="relative w-full bg-white text-zinc-950 py-14 sm:py-20 overflow-hidden"
     >
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Ambient + Scroll-Linked Geometric Background Shapes (2 unique shapes & colors) -->
+      <div class="process-geo-bg" aria-hidden="true">
+        <!-- 1. Oversized Rounded Pentagon (Left — Vibrant Magenta) -->
+        <div
+          class="geo-parallax"
+          data-px="-22"
+          data-py="54"
+          data-rot="18"
+          style="top: 6%; left: -14%; width: clamp(320px, 38vw, 540px); height: clamp(320px, 38vw, 540px);"
+        >
+          <svg class="geo-float" style="--float-dur: 10.5s; --float-delay: -3s; --fx: 64px; --fy: -70px; --frot: 20deg;" viewBox="0 0 200 200" fill="none">
+            <defs>
+              <linearGradient id="geo-magenta" x1="25" y1="20" x2="175" y2="180" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F472B6" />
+                <stop offset="55%" stop-color="#EC4899" />
+                <stop offset="100%" stop-color="#BE185D" />
+              </linearGradient>
+            </defs>
+            <path d="M88.8 18.2a19 19 0 0 1 22.4 0l64.2 46.6a19 19 0 0 1 6.9 21.3l-24.5 75.5a19 19 0 0 1-18.1 13.1H60.3a19 19 0 0 1-18.1-13.1L17.7 86.1a19 19 0 0 1 6.9-21.3l64.2-46.6z" fill="url(#geo-magenta)" fill-opacity="0.88" />
+          </svg>
+        </div>
+
+        <!-- 2. Oversized Rounded 4-Lobe Clover (Right — Vibrant Electric Lime) -->
+        <div
+          class="geo-parallax"
+          data-px="24"
+          data-py="-56"
+          data-rot="-20"
+          style="bottom: 4%; right: -13%; width: clamp(330px, 40vw, 560px); height: clamp(330px, 40vw, 560px);"
+        >
+          <svg class="geo-float" style="--float-dur: 11.5s; --float-delay: -6s; --fx: -68px; --fy: 62px; --frot: -22deg;" viewBox="0 0 200 200" fill="none">
+            <defs>
+              <linearGradient id="geo-lime" x1="20" y1="20" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#BEF264" />
+                <stop offset="55%" stop-color="#84CC16" />
+                <stop offset="100%" stop-color="#4D7C0F" />
+              </linearGradient>
+            </defs>
+            <path d="M100 12c24 0 42 18 42 42 0 4-.6 7.8-1.6 11.4 3.6-1 7.4-1.6 11.4-1.6 24 0 42 18 42 42s-18 42-42 42c-4 0-7.8-.6-11.4-1.6 1 3.6 1.6 7.4 1.6 11.4 0 24-18 42-42 42s-42-18-42-42c0-4 .6-7.8 1.6-11.4-3.6 1-7.4 1.6-11.4 1.6-24 0-42-18-42-42s18-42 42-42c4 0 7.8.6 11.4 1.6-1-3.6-1.6-7.4-1.6-11.4 0-24 18-42 42-42z" fill="url(#geo-lime)" fill-opacity="0.88" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-12 sm:mb-16">
           <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-zinc-950">
             Our Latest Work
@@ -2356,10 +2645,10 @@
           if (rangeGroup) rangeGroup.style.display = 'none';
         }
 
-        const glow = document.getElementById('ambientGlow');
-        glow.style.background = state.platform === 'youtube'
-          ? 'radial-gradient(circle, #FF3B30 0%, transparent 70%)'
-          : 'radial-gradient(circle, #E1306C 0%, #833AB4 45%, transparent 72%)';
+        const glowYt = document.getElementById('ambientGlowYt');
+        const glowIg = document.getElementById('ambientGlowIg');
+        if (glowYt) glowYt.style.opacity = state.platform === 'youtube' ? '1' : '0';
+        if (glowIg) glowIg.style.opacity = state.platform === 'instagram' ? '1' : '0';
 
         const platformData = getCurrentPlatformData();
         if (growthBtn) {
@@ -3022,8 +3311,8 @@
       let dragBody = null;
       let dragOffsetX = 0;
       let dragOffsetY = 0;
-      let lastPointerX = 0;
-      let lastPointerY = 0;
+      let dragTargetX = 0;
+      let dragTargetY = 0;
       let lastTime = 0;
       let stageW = 0;
       let stageH = 0;
@@ -3094,8 +3383,8 @@
             const py = e.clientY - sRect.top;
             dragOffsetX = body.x - px;
             dragOffsetY = body.y - py;
-            lastPointerX = px;
-            lastPointerY = py;
+            dragTargetX = body.x;
+            dragTargetY = body.y;
             el.style.cursor = 'grabbing';
             el.setPointerCapture?.(e.pointerId);
           });
@@ -3110,7 +3399,7 @@
         for (const b of bodies) {
           const tx = b.x - b.w / 2;
           const ty = b.y - b.h / 2;
-          b.el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${b.angle.toFixed(2)}deg)`;
+          b.el.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) rotate(${b.angle.toFixed(2)}deg)`;
         }
       }
 
@@ -3119,12 +3408,8 @@
         const sRect = stage.getBoundingClientRect();
         const px = e.clientX - sRect.left;
         const py = e.clientY - sRect.top;
-        dragBody.vx = Math.max(-24, Math.min(24, (px - lastPointerX) * 0.55));
-        dragBody.vy = Math.max(-24, Math.min(24, (py - lastPointerY) * 0.55));
-        dragBody.x = px + dragOffsetX;
-        dragBody.y = py + dragOffsetY;
-        lastPointerX = px;
-        lastPointerY = py;
+        dragTargetX = px + dragOffsetX;
+        dragTargetY = py + dragOffsetY;
       });
 
       const releaseDrag = () => {
@@ -3168,62 +3453,80 @@
 
         const W = stageW || window.innerWidth;
         const H = stageH || 520;
-        const gravity = 0.52 * dt;
-        const bounce = 0.36;
-        const friction = Math.pow(0.985, dt);
+        const subSteps = 2;
+        const subDt = dt / subSteps;
+        const gravity = 0.36 * subDt;
+        const bounce = 0.44;
+        const airDamping = Math.pow(0.992, subDt);
+        const rotDamping = Math.pow(0.965, subDt);
 
-        for (const b of bodies) {
-          if (!b.active) {
-            if (now >= b.spawnAt) b.active = true;
-            else continue;
+        for (let s = 0; s < subSteps; s++) {
+          for (const b of bodies) {
+            if (!b.active) {
+              if (now >= b.spawnAt) b.active = true;
+              else continue;
+            }
+
+            if (b === dragBody) {
+              // Silky spring-damper follow toward pointer target
+              const springK = 0.34 * subDt;
+              const dragDamp = Math.pow(0.76, subDt);
+              b.vx = Math.max(-28, Math.min(28, (b.vx + (dragTargetX - b.x) * springK) * dragDamp));
+              b.vy = Math.max(-28, Math.min(28, (b.vy + (dragTargetY - b.y) * springK) * dragDamp));
+              b.x += b.vx * subDt;
+              b.y += b.vy * subDt;
+              b.va = (b.va + b.vx * 0.012) * dragDamp;
+              b.angle += b.va * 10 * subDt;
+              clampToBounds(b, W, H, 0.25);
+              continue;
+            }
+
+            b.vy += gravity;
+            b.vx *= airDamping;
+            b.va *= rotDamping;
+
+            b.x += b.vx * subDt;
+            b.y += b.vy * subDt;
+            b.angle += b.va * 12 * subDt;
+
+            if (Math.abs(b.vx) < 0.025) b.vx = 0;
+            if (Math.abs(b.va) < 0.0015) b.va = 0;
+            clampToBounds(b, W, H, bounce);
           }
-          if (b === dragBody) continue;
 
-          b.vy += gravity;
-          b.vx *= friction;
-          b.va *= Math.pow(0.95, dt);
+          // Sub-stepped collision solver for smooth stacking & elastic deflection
+          for (let iter = 0; iter < 2; iter++) {
+            for (let i = 0; i < bodies.length; i++) {
+              const a = bodies[i];
+              if (!a.active) continue;
+              for (let j = i + 1; j < bodies.length; j++) {
+                const b = bodies[j];
+                if (!b.active) continue;
+                const dx = b.x - a.x;
+                const dy = b.y - a.y;
+                const dist = Math.hypot(dx, dy) || 0.001;
+                const minDist = (a.r + b.r) * 0.88;
+                if (dist < minDist) {
+                  const nx = dx / dist;
+                  const ny = dy / dist;
+                  const overlap = (minDist - dist) * 0.32;
+                  if (a !== dragBody) { a.x -= nx * overlap; a.y -= ny * overlap; }
+                  if (b !== dragBody) { b.x += nx * overlap; b.y += ny * overlap; }
 
-          b.x += b.vx * dt;
-          b.y += b.vy * dt;
-          b.angle += b.va * 14 * dt;
-
-          if (Math.abs(b.vx) < 0.03) b.vx = 0;
-          if (Math.abs(b.va) < 0.002) b.va = 0;
-          clampToBounds(b, W, H, bounce);
-        }
-
-        // Sub-stepped collision solver for smooth stacking without jitter
-        for (let iter = 0; iter < 3; iter++) {
-          for (let i = 0; i < bodies.length; i++) {
-            const a = bodies[i];
-            if (!a.active) continue;
-            for (let j = i + 1; j < bodies.length; j++) {
-              const b = bodies[j];
-              if (!b.active) continue;
-              const dx = b.x - a.x;
-              const dy = b.y - a.y;
-              const dist = Math.hypot(dx, dy) || 0.001;
-              const minDist = (a.r + b.r) * 0.88;
-              if (dist < minDist) {
-                const nx = dx / dist;
-                const ny = dy / dist;
-                const overlap = (minDist - dist) * 0.35;
-                if (a !== dragBody) { a.x -= nx * overlap; a.y -= ny * overlap; }
-                if (b !== dragBody) { b.x += nx * overlap; b.y += ny * overlap; }
-
-                if (iter === 0) {
-                  const rvx = b.vx - a.vx;
-                  const rvy = b.vy - a.vy;
-                  const velAlongNormal = rvx * nx + rvy * ny;
-                  if (velAlongNormal < 0) {
-                    const impulse = -(1 + 0.32) * velAlongNormal * 0.5;
-                    if (a !== dragBody) { a.vx -= impulse * nx; a.vy -= impulse * ny; }
-                    if (b !== dragBody) { b.vx += impulse * nx; b.vy += impulse * ny; }
+                  if (iter === 0) {
+                    const rvx = b.vx - a.vx;
+                    const rvy = b.vy - a.vy;
+                    const velAlongNormal = rvx * nx + rvy * ny;
+                    if (velAlongNormal < 0) {
+                      const impulse = -(1 + 0.38) * velAlongNormal * 0.5;
+                      if (a !== dragBody) { a.vx -= impulse * nx; a.vy -= impulse * ny; }
+                      if (b !== dragBody) { b.vx += impulse * nx; b.vy += impulse * ny; }
+                    }
                   }
                 }
               }
+              clampToBounds(a, W, H, a === dragBody ? 0.25 : bounce);
             }
-            if (a !== dragBody) clampToBounds(a, W, H, bounce);
           }
         }
 
@@ -3282,6 +3585,49 @@
           requestAnimationFrame(updateNavbar);
         }
       }, { passive: true });
+    })();
+
+    /* ── Scroll-Linked Multi-Plane Parallax for Geometric Shapes (#how-i-create & #latest-work) ── */
+    (() => {
+      const sections = ['how-i-create', 'latest-work']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+      if (!sections.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const sectionGroups = sections
+        .map((sec) => ({ section: sec, items: Array.from(sec.querySelectorAll('.geo-parallax')) }))
+        .filter((g) => g.items.length > 0);
+      if (!sectionGroups.length) return;
+
+      let rafPending = false;
+      const updateParallax = () => {
+        rafPending = false;
+        const vh = window.innerHeight || 800;
+
+        for (const { section, items } of sectionGroups) {
+          const rect = section.getBoundingClientRect();
+          if (rect.bottom < -200 || rect.top > vh + 200) continue;
+
+          const totalSpan = rect.height + vh;
+          const progress = totalSpan > 0 ? ((vh - rect.top) / totalSpan - 0.5) * 2 : 0;
+
+          for (const el of items) {
+            const px = Number(el.dataset.px || 0) * progress;
+            const py = Number(el.dataset.py || 0) * progress;
+            const rot = Number(el.dataset.rot || 0) * progress;
+            el.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg)`;
+          }
+        }
+      };
+
+      window.addEventListener('scroll', () => {
+        if (!rafPending) {
+          rafPending = true;
+          requestAnimationFrame(updateParallax);
+        }
+      }, { passive: true });
+      window.addEventListener('resize', updateParallax, { passive: true });
+      updateParallax();
     })();
   </script>
 </body>
