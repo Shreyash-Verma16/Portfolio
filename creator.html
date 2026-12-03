@@ -1122,24 +1122,64 @@
   </style>
 </head>
 <body>
-  <!-- Clean Floating Glass Navigation Bar -->
-  <header class="fixed top-3 sm:top-4 inset-x-0 z-50 px-3 sm:px-6 pointer-events-none">
+  <!-- Transparent Google Labs-style Hero Navigation Bar -->
+  <header class="absolute top-0 inset-x-0 z-50 bg-transparent">
     <nav
       aria-label="Primary navigation"
-      class="pointer-events-auto max-w-6xl mx-auto h-16 sm:h-[72px] px-4 sm:px-7 rounded-2xl bg-[#09090B]/90 backdrop-blur-xl border border-solid border-white/12 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.5)] flex items-center justify-between gap-4"
+      class="w-full max-w-[1440px] mx-auto px-5 sm:px-10 h-20 flex items-center justify-between gap-4"
     >
-      <a href="index.html" class="no-underline inline-flex items-center gap-2.5 sm:gap-3 text-white shrink-0 group">
-        <span class="font-extrabold text-sm sm:text-lg tracking-tight text-white group-hover:text-zinc-200 transition-colors" style="font-family: var(--font-display);">SHREYASH</span>
-        <span class="hidden sm:inline-block text-[11px] font-mono font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/10 text-zinc-200 border border-solid border-white/15">Creator</span>
+      <!-- Left: Brand -->
+      <a href="index.html" class="no-underline inline-flex items-center gap-2.5 text-white shrink-0 hover:opacity-85 transition-opacity">
+        <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4L12 3z" />
+        </svg>
+        <span class="text-base sm:text-lg font-semibold tracking-tight text-white" style="font-family: var(--font-display);">Shreyash</span>
       </a>
 
-      <div class="flex items-center gap-0.5 sm:gap-2 text-xs sm:text-sm font-semibold">
-        <a href="#creator-analytics" class="no-underline px-2 sm:px-3.5 py-2 rounded-xl text-zinc-300 hover:text-white hover:bg-white/10 transition-all">Analytics</a>
-        <a href="#latest-work" class="no-underline px-2 sm:px-3.5 py-2 rounded-xl text-zinc-300 hover:text-white hover:bg-white/10 transition-all">Work</a>
-        <a href="#lets-work" class="no-underline px-2 sm:px-3.5 py-2 rounded-xl text-zinc-300 hover:text-white hover:bg-white/10 transition-all">Contact</a>
-        <span class="hidden md:inline-block w-px h-5 bg-white/15 mx-1.5" aria-hidden="true"></span>
-        <a href="developer.html" class="hidden md:inline-block no-underline px-3 py-2 rounded-xl text-zinc-400 hover:text-white hover:bg-white/10 transition-all">Developer</a>
-        <a href="person.html" class="hidden md:inline-block no-underline px-3 py-2 rounded-xl text-zinc-400 hover:text-white hover:bg-white/10 transition-all">Person</a>
+      <!-- Center: Clean Links -->
+      <div class="flex items-center gap-4 sm:gap-8 text-xs sm:text-sm font-medium">
+        <a href="#creator-analytics" class="no-underline text-white/85 hover:text-white transition-colors">Analytics</a>
+        <a href="#latest-work" class="no-underline text-white/85 hover:text-white transition-colors">Work</a>
+        <a href="#lets-work" class="no-underline text-white/85 hover:text-white transition-colors">Contact</a>
+        <a href="developer.html" class="hidden md:inline-block no-underline text-white/65 hover:text-white transition-colors">Developer</a>
+        <a href="person.html" class="hidden md:inline-block no-underline text-white/65 hover:text-white transition-colors">Person</a>
+      </div>
+
+      <!-- Right: Circular Social Icon Buttons -->
+      <div class="hidden sm:flex items-center gap-2.5 shrink-0">
+        <a
+          href="https://www.youtube.com/channel/UC-n2JCyBM5b61_gSOdsQ3sA"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="YouTube"
+          class="w-10 h-10 rounded-full border border-solid border-white/25 hover:border-white/70 hover:bg-white/10 text-white flex items-center justify-center transition-all"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+          </svg>
+        </a>
+        <a
+          href="https://www.instagram.com/techwith_shreyash/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram"
+          class="w-10 h-10 rounded-full border border-solid border-white/25 hover:border-white/70 hover:bg-white/10 text-white flex items-center justify-center transition-all"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+          </svg>
+        </a>
+        <a
+          href="https://www.linkedin.com/in/shreyash-verma-9b791b400"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+          class="w-10 h-10 rounded-full border border-solid border-white/25 hover:border-white/70 hover:bg-white/10 text-white flex items-center justify-center transition-all"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452z" />
+          </svg>
+        </a>
       </div>
     </nav>
   </header>
