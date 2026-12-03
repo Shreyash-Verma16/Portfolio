@@ -3,12 +3,10 @@ import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import analyticsHandler from './api/analytics.js';
-import chatHandler from './api/chat.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 3000);
 const HOST = '127.0.0.1';
-const MAX_BODY_BYTES = 32 * 1024;
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -133,28 +131,6 @@ const server = http.createServer(async (req, res) => {
     loadDotEnv();
     try {
       await analyticsHandler(req, createWrappedResponse(res));
-    } catch {
-      res.statusCode = 500;
-      res.setHeader('Content-Type', 'application/json; charset=utf-8');
-      res.end(JSON.stringify({ error: 'Internal server error' }));
-    }
-    return;
-  }
-
-  if (urlPath === '/api/chat' || urlPath === '/Project/Portfolio/api/chat') {
-    loadDotEnv();
-    if (req.method === 'POST') {
-      try {
-        req.body = await readJsonBody(req);
-      } catch (err) {
-        res.statusCode = err?.statusCode || 400;
-        res.setHeader('Content-Type', 'application/json; charset=utf-8');
-        res.end(JSON.stringify({ error: err?.message || 'Invalid request body' }));
-        return;
-      }
-    }
-    try {
-      await chatHandler(req, createWrappedResponse(res));
     } catch {
       res.statusCode = 500;
       res.setHeader('Content-Type', 'application/json; charset=utf-8');
