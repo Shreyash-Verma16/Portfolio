@@ -1122,6 +1122,28 @@
   </style>
 </head>
 <body>
+  <!-- Clean Top Navigation Bar -->
+  <nav
+    aria-label="Primary navigation"
+    class="fixed top-0 inset-x-0 z-50 bg-black/65 backdrop-blur-md border-0 border-b border-solid border-white/10"
+  >
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+      <a href="index.html" class="no-underline inline-flex items-center gap-2.5 text-white shrink-0">
+        <span class="font-bold text-sm tracking-tight" style="font-family: var(--font-display);">SHREYASH</span>
+        <span class="text-[10px] font-mono font-semibold uppercase tracking-widest px-2 py-0.5 rounded-full bg-white/10 text-zinc-300 border border-white/10">Creator</span>
+      </a>
+
+      <div class="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm font-medium">
+        <a href="#creator-analytics" class="no-underline text-zinc-300 hover:text-white transition-colors">Analytics</a>
+        <a href="#latest-work" class="no-underline text-zinc-300 hover:text-white transition-colors">Work</a>
+        <a href="#lets-work" class="no-underline text-zinc-300 hover:text-white transition-colors">Contact</a>
+        <span class="hidden sm:inline-block w-px h-4 bg-white/15" aria-hidden="true"></span>
+        <a href="developer.html" class="hidden sm:inline-block no-underline text-zinc-400 hover:text-white transition-colors">Developer</a>
+        <a href="person.html" class="hidden sm:inline-block no-underline text-zinc-400 hover:text-white transition-colors">Person</a>
+      </div>
+    </div>
+  </nav>
+
   <main>
     <section class="hero-stage">
     <!-- Blur Backdrop for Icon Spotlight -->
@@ -2613,8 +2635,12 @@
           : (isSubSeries ? 'Subscribers' : 'Engagement (likes + comments)');
 
         document.getElementById('chartTitle').textContent = isYouTube ? 'YouTube Performance' : 'Instagram Performance';
-        document.getElementById('chartSubtitle').textContent = `${metricLabel} over the ${rangeLabels[state.range]}`;
-        document.getElementById('summaryTotalLabel').textContent = `Period Total (${state.range.toUpperCase()})`;
+        document.getElementById('chartSubtitle').textContent = isRecentVideos
+          ? `${metricLabel} across recent ${Array.isArray(data.series) ? data.series.length : ''} uploads`
+          : `${metricLabel} over the ${rangeLabels[state.range]}`;
+        document.getElementById('summaryTotalLabel').textContent = isRecentVideos
+          ? 'Recent Uploads Total'
+          : `Period Total (${state.range.toUpperCase()})`;
         document.getElementById('summaryAvgLabel').textContent = isRecentVideos ? 'Average per Upload' : 'Period Average';
 
         if (state.networkError) {
@@ -2627,7 +2653,11 @@
           return;
         }
 
-        const filtered = filterSeriesByRange(data.series, state.range);
+        const filtered = isRecentVideos
+          ? (Array.isArray(data.series) ? data.series : [])
+              .map((item) => ({ ...item, _epoch: parseUtcDateEpoch(item.date || item.label) }))
+              .sort((a, b) => (a._epoch ?? 0) - (b._epoch ?? 0))
+          : filterSeriesByRange(data.series, state.range);
         if (filtered.length === 0) {
           showChartOverlay(
             `No uploads in the ${rangeLabels[state.range]}`,
