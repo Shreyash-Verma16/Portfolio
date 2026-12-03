@@ -3262,14 +3262,14 @@
         const delta = currentY - lastY;
 
         if (currentY <= 40) {
-          navbar.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none', 'bg-[#09090B]/85', 'backdrop-blur-md');
-          navbar.classList.add('translate-y-0', 'opacity-100', 'bg-transparent');
+          navbar.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none');
+          navbar.classList.add('translate-y-0', 'opacity-100');
         } else if (delta > 6 && currentY > 80) {
           navbar.classList.remove('translate-y-0', 'opacity-100');
           navbar.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
         } else if (delta < -6) {
-          navbar.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none', 'bg-transparent');
-          navbar.classList.add('translate-y-0', 'opacity-100', 'bg-[#09090B]/85', 'backdrop-blur-md');
+          navbar.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none');
+          navbar.classList.add('translate-y-0', 'opacity-100');
         }
 
         lastY = currentY;
