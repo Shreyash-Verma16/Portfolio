@@ -1,5 +1,9 @@
-const fs = require('fs');
-const path = require('path');
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 // Security: Never hardcode API keys in source control.
 // Configure YT_KEY in GitHub Actions Secrets (or local environment).
@@ -324,11 +328,11 @@ async function runTracker() {
   }
 }
 
-if (require.main === module) {
+if (process.argv[1] === __filename) {
   runTracker();
 }
 
-module.exports = {
+export {
   getIsoDateUTC,
   normalizeDateKey,
   scrapeYouTubeChannel,
