@@ -80,39 +80,6 @@ function createWrappedResponse(res) {
   };
 }
 
-function readJsonBody(req) {
-  return new Promise((resolve, reject) => {
-    let size = 0;
-    const chunks = [];
-    req.on('data', (chunk) => {
-      size += chunk.length;
-      if (size > MAX_BODY_BYTES) {
-        const err = new Error('Payload too large');
-        err.statusCode = 413;
-        req.destroy();
-        reject(err);
-        return;
-      }
-      chunks.push(chunk);
-    });
-    req.on('end', () => {
-      const raw = Buffer.concat(chunks).toString('utf8').trim();
-      if (!raw) {
-        resolve({});
-        return;
-      }
-      try {
-        resolve(JSON.parse(raw));
-      } catch {
-        const err = new Error('Invalid JSON payload');
-        err.statusCode = 400;
-        reject(err);
-      }
-    });
-    req.on('error', reject);
-  });
-}
-
 loadDotEnv();
 
 const server = http.createServer(async (req, res) => {

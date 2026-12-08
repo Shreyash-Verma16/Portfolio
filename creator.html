@@ -462,6 +462,7 @@
       background: transparent;
       display: grid;
       place-items: center;
+      text-decoration: none;
       cursor: pointer;
       color: inherit;
       /* Individual transform identities to prevent stacking-context shifts */
@@ -630,50 +631,6 @@
       50%      { translate: -6px 14px; rotate: -4deg; }
     }
 
-    /* Paused state (controlled by user motion button) */
-    body.motion-paused .social-badge {
-      animation-play-state: paused !important;
-    }
-
-    /* Accessible Motion Control Pill (WCAG 2.2.2) */
-    .motion-toggle {
-      position: fixed;
-      bottom: 1.25rem;
-      right: 1.25rem;
-      z-index: 15;
-      display: inline-flex;
-      align-items: center;
-      min-block-size: 36px;
-      padding: 0.45rem 0.9rem;
-      border-radius: 999px;
-      border: 1px solid var(--border-subtle);
-      background: rgba(16, 16, 16, 0.84);
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      transition: color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .motion-toggle:hover {
-      color: var(--text-white);
-      border-color: rgba(255, 255, 255, 0.3);
-    }
-
-    .motion-toggle:focus-visible {
-      outline: 3px solid var(--electric-blue);
-      outline-offset: 3px;
-      color: var(--text-white);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .motion-toggle {
-        display: none;
-      }
-    }
-
     /* Mobile safety spacing */
     @media (max-width: 640px) {
       .hero-center {
@@ -720,10 +677,6 @@
       .identity-name {
         color: Highlight;
         text-shadow: none;
-      }
-      .motion-toggle {
-        border: 1px solid ButtonText;
-        background: Canvas;
       }
       .hero-btn {
         border: 1px solid ButtonText;
@@ -1288,7 +1241,7 @@
     <div class="social-float-layer">
       <!-- Top-Left: Instagram -->
       <div class="social-slot social-instagram">
-        <button type="button" class="social-badge" aria-label="Instagram">
+        <a href="https://www.instagram.com/techwith_shreyash/" target="_blank" rel="noopener noreferrer" class="social-badge" aria-label="Instagram">
           <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <defs>
               <linearGradient id="ig-body" x1="6" y1="58" x2="58" y2="6" gradientUnits="userSpaceOnUse">
@@ -1308,12 +1261,12 @@
             <circle cx="32" cy="32" r="8.2" stroke="#FFFFFF" stroke-width="3.6" />
             <circle cx="42.2" cy="21.8" r="2.5" fill="#FFFFFF" />
           </svg>
-        </button>
+        </a>
       </div>
 
       <!-- Top-Right (Opposite Instagram): Big Twitter Logo -->
       <div class="social-slot social-twitter">
-        <button type="button" class="social-badge" aria-label="Twitter">
+        <a href="https://x.com/Shreyash_verma_" target="_blank" rel="noopener noreferrer" class="social-badge" aria-label="X (Twitter)">
           <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <defs>
               <linearGradient id="tw-grad" x1="10" y1="10" x2="56" y2="56" gradientUnits="userSpaceOnUse">
@@ -1329,12 +1282,12 @@
               stroke-width="1"
             />
           </svg>
-        </button>
+        </a>
       </div>
 
       <!-- Bottom-Left (Under Instagram with gap): Big YouTube Logo -->
       <div class="social-slot social-youtube">
-        <button type="button" class="social-badge" aria-label="YouTube">
+        <a href="https://www.youtube.com/channel/UC-n2JCyBM5b61_gSOdsQ3sA" target="_blank" rel="noopener noreferrer" class="social-badge" aria-label="YouTube">
           <svg viewBox="0 0 88 62" fill="none" aria-hidden="true">
             <defs>
               <linearGradient id="yt-grad" x1="8" y1="4" x2="78" y2="58" gradientUnits="userSpaceOnUse">
@@ -1355,12 +1308,12 @@
             />
             <path d="M35.5 43.8V18.2L57.8 31 35.5 43.8Z" fill="#FFFFFF" />
           </svg>
-        </button>
+        </a>
       </div>
 
       <!-- Bottom-Right (Opposite YouTube): Facebook Logo -->
       <div class="social-slot social-facebook">
-        <button type="button" class="social-badge" aria-label="Facebook">
+        <div class="social-badge" style="cursor: default;" role="img" aria-label="Facebook">
           <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <defs>
               <linearGradient id="fb-grad" x1="10" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse">
@@ -1383,7 +1336,7 @@
               fill="#FFFFFF"
             />
           </svg>
-        </button>
+        </div>
       </div>
     </div>
 
@@ -1402,7 +1355,7 @@
 
       <div class="hero-actions">
         <a href="#creator-analytics" class="hero-btn hero-btn--analytics">Channel Analytics</a>
-        <button type="button" class="hero-btn hero-btn--work">Latest Work</button>
+        <a href="#latest-work" class="hero-btn hero-btn--work">Latest Work</a>
       </div>
     </div>
     </section>
@@ -2328,13 +2281,11 @@
 
       const nameEl = document.getElementById('identity-name');
       const identityWrap = nameEl.closest('.identity-wrap');
-      const toggleBtn = document.getElementById('motion-toggle');
       const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
       let currentIndex = 0;
       let cycleTimer = null;
       let scrambleFrameTimer = null;
-      let isPaused = false;
 
       function setIdentityText(text) {
         nameEl.textContent = text;
@@ -2349,8 +2300,6 @@
       }
 
       function triggerGlitchSwap() {
-        if (isPaused) return;
-
         const nextIndex = (currentIndex + 1) % identities.length;
         const nextText = identities[nextIndex];
 
@@ -2413,24 +2362,8 @@
         }
       }
 
-      toggleBtn?.addEventListener('click', () => {
-        isPaused = !isPaused;
-        document.body.classList.toggle('motion-paused', isPaused);
-        if (toggleBtn) toggleBtn.textContent = isPaused ? 'Play motion' : 'Pause motion';
-
-        if (isPaused) {
-          stopCycle();
-          clearGlitchTimers();
-          setIdentityText(identities[currentIndex]);
-          nameEl.classList.remove('is-glitching');
-          identityWrap.classList.remove('is-glitching');
-        } else {
-          startCycle();
-        }
-      });
-
       window.setTimeout(() => {
-        if (!isPaused) startCycle();
+        startCycle();
       }, 1200);
     })();
 
@@ -2558,8 +2491,6 @@
         document.querySelectorAll('#creator-analytics .metric-card, #chartContainer').forEach((el) => {
           el.classList.toggle('shimmer-active', isLoading);
         });
-        const refreshBtn = document.getElementById('refreshAnalyticsBtn');
-        if (refreshBtn) refreshBtn.disabled = isLoading;
         if (isLoading) {
           document.getElementById('syncBadgeDot').className = 'w-1.5 h-1.5 rounded-full bg-zinc-400 animate-pulse';
           document.getElementById('syncBadgeText').textContent = 'Syncing Official APIs...';
@@ -2675,12 +2606,10 @@
       function updateGlobalSyncHeader() {
         const badgeDot = document.getElementById('syncBadgeDot');
         const badgeText = document.getElementById('syncBadgeText');
-        const syncedLabel = document.getElementById('lastSyncedLabel');
 
         if (state.networkError) {
           badgeDot.className = 'w-1.5 h-1.5 rounded-full bg-red-500';
           badgeText.textContent = 'Backend Unreachable';
-          if (syncedLabel) syncedLabel.textContent = 'Last synced: Failed';
           return;
         }
         if (!state.payload) return;
@@ -2698,13 +2627,6 @@
         } else {
           badgeDot.className = 'w-1.5 h-1.5 rounded-full bg-red-500';
           badgeText.textContent = 'API Setup Needed';
-        }
-
-        if (syncedLabel) {
-          const dt = state.payload.syncedAt ? new Date(state.payload.syncedAt) : null;
-          syncedLabel.textContent = dt && !Number.isNaN(dt.getTime())
-            ? `Last synced: ${dt.toLocaleString()}`
-            : 'Last synced: Unknown';
         }
       }
 
@@ -3205,9 +3127,6 @@
         });
       });
 
-      document.getElementById('refreshAnalyticsBtn')?.addEventListener('click', () => {
-        loadDashboard({ forceRefresh: true, skipMetricsAnimation: false });
-      });
       document.getElementById('alertRetryBtn').addEventListener('click', () => {
         loadDashboard({ forceRefresh: true, skipMetricsAnimation: false });
       });
@@ -3216,14 +3135,6 @@
       });
       document.getElementById('modalRefreshBtn').addEventListener('click', () => {
         loadDashboard({ forceRefresh: true, skipMetricsAnimation: false });
-      });
-
-      document.getElementById('themeToggleBtn')?.addEventListener('click', () => {
-        const isDark = document.documentElement.classList.toggle('dark');
-        try { localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light'); } catch (e) {}
-        const meta = document.querySelector('meta[name="color-scheme"]');
-        if (meta) meta.content = isDark ? 'dark' : 'light';
-        renderChart();
       });
 
       const apiModal = document.getElementById('apiModal');
@@ -3242,10 +3153,8 @@
         if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
       };
 
-      const apiSetupBtn = document.getElementById('apiSetupBtn');
       const previewBadgeBtn = document.getElementById('previewBadgeBtn');
       const alertDetailsBtn = document.getElementById('alertDetailsBtn');
-      apiSetupBtn?.addEventListener('click', () => openModal(apiSetupBtn));
       previewBadgeBtn?.addEventListener('click', () => openModal(previewBadgeBtn));
       alertDetailsBtn?.addEventListener('click', () => openModal(alertDetailsBtn));
       closeBtn.addEventListener('click', closeModal);
