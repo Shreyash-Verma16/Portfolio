@@ -28,7 +28,7 @@ const BLOCKED_STATIC_FILES = new Set([
   'package-lock.json',
   'server.mjs',
   'vercel.json',
-  'README.md',
+  'readme.md',
 ]);
 
 function loadDotEnv() {
@@ -108,13 +108,15 @@ const server = http.createServer(async (req, res) => {
 
   const relativePath = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
   const segments = relativePath.split(/[\\/]+/);
+  const topDir = (segments[0] || '').toLowerCase();
 
-  // Block hidden dotfiles (.env, .git, .github), backend dirs (api, scripts), and internal configs
+  // Block hidden dotfiles (.env, .git), backend/test dirs, and internal configs (case-insensitive for Windows)
   if (
     segments.some((seg) => seg.startsWith('.') || seg === '..') ||
-    segments[0] === 'api' ||
-    segments[0] === 'scripts' ||
-    BLOCKED_STATIC_FILES.has(relativePath)
+    topDir === 'api' ||
+    topDir === 'scripts' ||
+    topDir === 'tests' ||
+    BLOCKED_STATIC_FILES.has(relativePath.toLowerCase())
   ) {
     res.statusCode = 403;
     res.end('Forbidden');

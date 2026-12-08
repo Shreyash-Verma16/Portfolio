@@ -9,7 +9,7 @@ export function sanitizeSecrets(message) {
   return String(message || 'Unexpected error')
     .replace(/([?&](?:key|access_token|client_secret|refresh_token)=)[^&\s]+/gi, '$1[REDACTED]')
     .replace(/(Bearer\s+)[A-Za-z0-9._~+/=-]+/gi, '$1[REDACTED]')
-    .replace(/\b(AIza[0-9A-Za-z_-]{20,}|EAA[0-9A-Za-z]{20,}|IGAA[0-9A-Za-z]{20,})\b/g, '[REDACTED]');
+    .replace(/\b(AIza[0-9A-Za-z_-]{20,}|EAA[0-9A-Za-z_-]{20,}|IGAA[0-9A-Za-z_-]{20,})\b/g, '[REDACTED]');
 }
 
 function getAllowedOrigins(req) {
@@ -52,7 +52,7 @@ export function applyApiSecurityHeaders(req, res, methods = 'GET,OPTIONS') {
   }
 
   const allowed = getAllowedOrigins(req);
-  if (allowed.has(origin) || isLocalOrigin(origin)) {
+  if (allowed.has(origin) || (!process.env.VERCEL && isLocalOrigin(origin))) {
     res.setHeader('Access-Control-Allow-Origin', origin);
     return true;
   }
