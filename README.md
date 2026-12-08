@@ -38,6 +38,9 @@ flowchart LR
 
 ```text
 Portfolio/
+├── .github/
+│   ├── workflows/                 # CodeQL (security-and-quality) & CI security tests
+│   └── dependabot.yml             # Weekly GitHub Actions dependency updates
 ├── api/
 │   ├── _security.js               # CORS allowlist, rate limiter, secret redaction
 │   └── analytics.js               # /api/analytics handler (YouTube + Instagram)
@@ -47,6 +50,7 @@ Portfolio/
 │   └── security.test.mjs          # API, rate-limit, and server security tests
 ├── .env.example                   # Environment variable template
 ├── .gitignore                     # Ignores .env*, .vercel, node_modules
+├── SECURITY.md                    # Vulnerability disclosure policy
 ├── creator.html                   # Creator experience & live analytics
 ├── developer.html                 # Developer experience
 ├── google07ffa928433e943a.html    # Google Search Console verification
