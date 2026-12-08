@@ -29,7 +29,34 @@ const BLOCKED_STATIC_FILES = new Set([
   'server.mjs',
   'vercel.json',
   'readme.md',
+  'security.md',
 ]);
+
+const BLOCKED_TOP_DIRS = new Set(['api', 'scripts', 'tests']);
+
+/**
+ * Indexes servable static files at startup so request URLs never flow into fs paths.
+ */
+function buildStaticFileMap(dir = __dirname, prefix = '') {
+  const map = new Map();
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name.startsWith('.')) continue;
+    const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
+    const relLower = rel.toLowerCase();
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (!prefix && BLOCKED_TOP_DIRS.has(entry.name.toLowerCase())) continue;
+      for (const [k, v] of buildStaticFileMap(full, rel)) {
+        map.set(k, v);
+      }
+    } else if (entry.isFile() && !BLOCKED_STATIC_FILES.has(relLower)) {
+      map.set(relLower, full);
+    }
+  }
+  return map;
+}
+
+const STATIC_FILES = buildStaticFileMap();
 
 function loadDotEnv() {
   const envPath = path.join(__dirname, '.env');
@@ -113,9 +140,7 @@ const server = http.createServer(async (req, res) => {
   // Block hidden dotfiles (.env, .git), backend/test dirs, and internal configs (case-insensitive for Windows)
   if (
     segments.some((seg) => seg.startsWith('.') || seg === '..') ||
-    topDir === 'api' ||
-    topDir === 'scripts' ||
-    topDir === 'tests' ||
+    BLOCKED_TOP_DIRS.has(topDir) ||
     BLOCKED_STATIC_FILES.has(relativePath.toLowerCase())
   ) {
     res.statusCode = 403;
@@ -123,22 +148,16 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  const resolved = path.resolve(__dirname, relativePath);
-  if (resolved !== __dirname && !resolved.startsWith(__dirname + path.sep)) {
-    res.statusCode = 403;
-    res.end('Forbidden');
-    return;
-  }
-
-  if (!fs.existsSync(resolved) || fs.statSync(resolved).isDirectory()) {
+  const safePath = STATIC_FILES.get(relativePath.toLowerCase());
+  if (!safePath) {
     res.statusCode = 404;
     res.end('Not Found');
     return;
   }
 
-  const ext = path.extname(resolved).toLowerCase();
+  const ext = path.extname(safePath).toLowerCase();
   res.setHeader('Content-Type', MIME_TYPES[ext] || 'application/octet-stream');
-  fs.createReadStream(resolved).pipe(res);
+  fs.createReadStream(safePath).pipe(res);
 });
 
 server.listen(PORT, HOST, () => {

@@ -12,6 +12,14 @@ export function sanitizeSecrets(message) {
     .replace(/\b(AIza[0-9A-Za-z_-]{20,}|EAA[0-9A-Za-z_-]{20,}|IGAA[0-9A-Za-z_-]{20,})\b/g, '[REDACTED]');
 }
 
+function stripTrailingSlashes(value) {
+  let s = String(value || '').trim();
+  while (s.endsWith('/')) {
+    s = s.slice(0, -1);
+  }
+  return s;
+}
+
 function getAllowedOrigins(req) {
   const allowed = new Set();
   const host = String(req?.headers?.host || '').trim();
@@ -24,7 +32,7 @@ function getAllowedOrigins(req) {
   }
   if (process.env.ALLOWED_ORIGINS) {
     for (const entry of String(process.env.ALLOWED_ORIGINS).split(',')) {
-      const trimmed = entry.trim().replace(/\/+$/, '');
+      const trimmed = stripTrailingSlashes(entry);
       if (trimmed) allowed.add(trimmed);
     }
   }
@@ -45,7 +53,7 @@ export function applyApiSecurityHeaders(req, res, methods = 'GET,OPTIONS') {
   res.setHeader('Access-Control-Allow-Methods', methods);
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
-  const origin = String(req?.headers?.origin || '').trim().replace(/\/+$/, '');
+  const origin = stripTrailingSlashes(req?.headers?.origin);
   if (!origin) {
     // Same-origin navigation or server-to-server request without Origin header
     return true;

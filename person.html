@@ -1612,7 +1612,6 @@
         const baseAmp = height * 0.07;
 
         for (let r = 0; r < ribbonCount; r++) {
-          const rProg = r / (ribbonCount - 1);
           const ribPhase = r * 0.92;
           const ribFreq = 0.0016 + r * 0.0003;
           const ribAmp = baseAmp * (0.8 + 0.35 * Math.sin(time * 0.6 + r));
