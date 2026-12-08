@@ -2,7 +2,8 @@
 <html lang="en" class="scroll-smooth dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="icon" href="data:," />
   <title>Shreyash Verma — Tech Creator & Developer</title>
   <meta name="description" content="Shreyash Verma — Solo Tech Content Creator. Cinematic technology visualizations, AI/ML learner, and software developer." />
   <meta name="color-scheme" content="dark light" />
@@ -263,8 +264,24 @@
       .holo-item { width: 240px; }
     }
 
-    .holo-item:hover,
+    @media (hover: hover) {
+      .holo-item:hover { transform: scale(1.05) translateY(-10px); }
+      .holo-item:hover .holo-photo {
+        box-shadow: 0 0 60px rgba(var(--holo-rgb), 1), inset 0 0 30px rgba(var(--holo-rgb), 1);
+        background: rgba(var(--holo-rgb), 0.4);
+      }
+      .holo-item:hover .holo-photo img { mix-blend-mode: normal; opacity: 1; }
+      .holo-item:hover .holo-label {
+        color: #fff; text-shadow: 0 0 15px rgb(var(--holo-rgb)); border-color: rgba(var(--holo-rgb), 0.5);
+        background: rgba(var(--holo-rgb), 0.15); box-shadow: 0 0 20px rgba(var(--holo-rgb), 0.3);
+      }
+    }
     .holo-item:focus-visible { transform: scale(1.05) translateY(-10px); outline: none; }
+    .holo-item:active { transform: scale(0.97); }
+    @media (hover: none) {
+      .holo-photo img { mix-blend-mode: normal; opacity: 0.96; }
+      .holo-label { color: #f8fafc; border-color: rgba(var(--holo-rgb), 0.35); background: rgba(var(--holo-rgb), 0.1); }
+    }
 
     .holo-item:focus-visible .holo-label {
       color: #fff;
@@ -295,12 +312,38 @@
       mix-blend-mode: luminosity; transition: all 0.4s ease;
     }
 
-    .holo-item:hover .holo-photo {
-      box-shadow: 0 0 60px rgba(var(--holo-rgb), 1), inset 0 0 30px rgba(var(--holo-rgb), 1);
-      background: rgba(var(--holo-rgb), 0.4);
+    /* Touch-safe reduced motion & small-screen adaptations */
+    @media (max-width: 380px) {
+      .holo-item { width: min(192px, 72vw); }
+      .holo-photo { width: 148px; height: 148px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .holo-photo,
+      .apple-siri-shimmer,
+      .animate-pulse {
+        animation: none !important;
+      }
+      .holo-item,
+      .splash-logo-inner,
+      .splash-text-wrapper,
+      #splash-screen,
+      #holo-gateway {
+        transition-duration: 0.01ms !important;
+      }
+    }
+    /* Safe-area & touch target overrides */
+    #splash-screen,
+    #holo-gateway {
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+    }
+    .skip-gateway-btn {
+      min-height: 44px;
+      padding-top: 0.75rem;
+      padding-bottom: 0.75rem;
     }
 
-    .holo-item:hover .holo-photo img { mix-blend-mode: normal; opacity: 1; }
+    /* Desktop photo hover style handled in @media (hover: hover) above */
 
     @keyframes floatHolo {
       0%, 100% { transform: translateY(0px); }
@@ -353,10 +396,7 @@
       .holo-label { margin-top: 35px; font-size: 0.8rem; letter-spacing: 3px; padding: 6px 18px; }
     }
 
-    .holo-item:hover .holo-label {
-      color: #fff; text-shadow: 0 0 15px rgb(var(--holo-rgb)); border-color: rgba(var(--holo-rgb), 0.5);
-      background: rgba(var(--holo-rgb), 0.15); box-shadow: 0 0 20px rgba(var(--holo-rgb), 0.3);
-    }
+    /* Label hover styles handled above */
   </style>
 </head>
 <body class="antialiased">
@@ -381,7 +421,7 @@
       </div>
     </div>
 
-    <div class="absolute bottom-8 inset-x-0 px-6 z-20 text-[11px] sm:text-xs font-mono tracking-widest text-text-muted uppercase animate-pulse flex items-center justify-center text-center gap-2">
+    <div class="absolute bottom-[max(1.5rem,env(safe-area-inset-bottom))] inset-x-0 px-6 z-20 text-[11px] sm:text-xs font-mono tracking-widest text-text-muted uppercase animate-pulse flex items-center justify-center text-center gap-2">
       <i class="fa-solid fa-mouse-pointer text-accent shrink-0"></i>
       <span>Click or Tap Anywhere to Enter</span>
     </div>
@@ -389,7 +429,7 @@
 
   <!-- ── 3D HOLOGRAPHIC LAB GATEWAY ── -->
   <div id="holo-gateway" class="fixed inset-0 z-[99990] overflow-y-auto overscroll-contain opacity-0 pointer-events-none transition-all duration-700 ease-out">
-    <div class="min-h-full w-full flex flex-col items-center justify-start sm:justify-center py-10 sm:py-12 px-4 gap-9 sm:gap-14">
+    <div class="min-h-[100dvh] w-full flex flex-col items-center justify-start sm:justify-center pt-8 pb-[max(2.5rem,env(safe-area-inset-bottom))] sm:py-12 px-4 gap-8 sm:gap-14">
       <div class="flex flex-wrap justify-center gap-8 sm:gap-12 lg:gap-24 w-full max-w-6xl my-auto">
         
         <!-- DEVELOPER PEDESTAL -> developer.html -->
@@ -431,7 +471,7 @@
       </div>
 
       <!-- Fallback / Bypass Option -->
-      <a href="developer.html" class="inline-flex items-center px-6 py-3 glass-panel text-white text-xs font-mono uppercase tracking-widest rounded-full hover:border-accent transition-all shrink-0">
+      <a href="developer.html" class="skip-gateway-btn inline-flex items-center justify-center text-center px-5 sm:px-6 py-3 min-h-[44px] max-w-full glass-panel text-white text-xs font-mono uppercase tracking-widest rounded-full hover:border-accent transition-all shrink-0">
         Skip Gateway &amp; View Main Portfolio <i class="fa-solid fa-arrow-right ml-2"></i>
       </a>
     </div>

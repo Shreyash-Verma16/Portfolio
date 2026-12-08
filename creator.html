@@ -2,7 +2,8 @@
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="icon" href="data:,">
   <title>Shreyash Verma — Creator Portfolio</title>
   <meta name="color-scheme" content="dark light" />
   <script>
@@ -113,7 +114,7 @@
       width: 100%;
       display: grid;
       place-items: center;
-      padding: clamp(1.5rem, 4vw, 3.5rem);
+      padding: calc(5.5rem + env(safe-area-inset-top, 0px)) clamp(1.25rem, 4vw, 3.5rem) max(3.5rem, env(safe-area-inset-bottom, 0px));
       overflow: hidden;
       background-color: var(--bg-black);
     }
@@ -353,9 +354,9 @@
       align-items: center;
       justify-content: center;
       gap: 0.45rem;
-      min-block-size: 40px;
-      min-inline-size: 136px;
-      padding: 0.55rem 1.25rem;
+      min-block-size: 44px;
+      min-inline-size: min(100%, 148px);
+      padding: 0.65rem 1.35rem;
       border-radius: 999px;
       font-family: var(--font-body);
       font-size: clamp(0.82rem, 0.78rem + 0.2vw, 0.9rem);
@@ -389,10 +390,17 @@
       box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.65);
     }
 
-    .hero-btn--analytics:hover {
-      background-color: var(--btn-analytics-hover);
-      border-color: rgba(255, 255, 255, 0.3);
-      box-shadow: 0 16px 32px -10px rgba(53, 109, 255, 0.28);
+    @media (hover: hover) {
+      .hero-btn--analytics:hover {
+        background-color: var(--btn-analytics-hover);
+        border-color: rgba(255, 255, 255, 0.3);
+        box-shadow: 0 16px 32px -10px rgba(53, 109, 255, 0.28);
+      }
+
+      .hero-btn--work:hover {
+        background-color: #FFFFFF;
+        box-shadow: 0 16px 34px -8px rgba(243, 245, 248, 0.36);
+      }
     }
 
     .hero-btn--work {
@@ -402,12 +410,7 @@
       box-shadow: 0 10px 26px -8px rgba(243, 245, 248, 0.22);
     }
 
-    .hero-btn--work:hover {
-      background-color: #FFFFFF;
-      box-shadow: 0 16px 34px -8px rgba(243, 245, 248, 0.36);
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
       .hero-btn:hover {
         translate: 0 -2px;
       }
@@ -426,8 +429,14 @@
       transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .hero-stage:has(.social-slot:hover, .social-badge:focus-visible) .spotlight-backdrop {
+    .hero-stage:has(.social-badge:focus-visible) .spotlight-backdrop {
       opacity: 1;
+    }
+
+    @media (hover: hover) {
+      .hero-stage:has(.social-slot:hover) .spotlight-backdrop {
+        opacity: 1;
+      }
     }
 
     /* Floating Social Layer — Sculpted Brand Silhouettes (No Generic Gray Boxes) */
@@ -449,9 +458,16 @@
       transition: z-index 0s linear 0.32s;
     }
 
-    .social-slot:where(:hover, :has(.social-badge:focus-visible)) {
+    .social-slot:where(:has(.social-badge:focus-visible)) {
       z-index: 30;
       transition: z-index 0s linear 0s;
+    }
+
+    @media (hover: hover) {
+      .social-slot:hover {
+        z-index: 30;
+        transition: z-index 0s linear 0s;
+      }
     }
 
     .social-badge {
@@ -503,25 +519,45 @@
       filter: drop-shadow(0 14px 26px rgba(24, 119, 242, 0.36));
     }
 
-    /* Hover / Focus Spotlight State: icon comes forward and glows brightly */
-    .social-slot:where(:hover, :has(.social-badge:focus-visible)) .social-badge {
+    /* Focus / Desktop-Hover Spotlight State: icon comes forward and glows brightly */
+    .social-slot:has(.social-badge:focus-visible) .social-badge {
       animation-play-state: paused !important;
       scale: 1.32;
       translate: 0 -10px;
       rotate: 0deg;
     }
-
-    .social-instagram:where(:hover, :has(.social-badge:focus-visible)) .social-badge {
+    .social-instagram:has(.social-badge:focus-visible) .social-badge {
       filter: drop-shadow(0 24px 48px rgba(214, 41, 118, 0.68));
     }
-    .social-twitter:where(:hover, :has(.social-badge:focus-visible)) .social-badge {
+    .social-twitter:has(.social-badge:focus-visible) .social-badge {
       filter: drop-shadow(0 26px 56px rgba(29, 161, 242, 0.74));
     }
-    .social-youtube:where(:hover, :has(.social-badge:focus-visible)) .social-badge {
+    .social-youtube:has(.social-badge:focus-visible) .social-badge {
       filter: drop-shadow(0 26px 56px rgba(255, 24, 24, 0.74));
     }
-    .social-facebook:where(:hover, :has(.social-badge:focus-visible)) .social-badge {
+    .social-facebook:has(.social-badge:focus-visible) .social-badge {
       filter: drop-shadow(0 24px 48px rgba(24, 119, 242, 0.72));
+    }
+
+    @media (hover: hover) {
+      .social-slot:hover .social-badge {
+        animation-play-state: paused !important;
+        scale: 1.32;
+        translate: 0 -10px;
+        rotate: 0deg;
+      }
+      .social-instagram:hover .social-badge {
+        filter: drop-shadow(0 24px 48px rgba(214, 41, 118, 0.68));
+      }
+      .social-twitter:hover .social-badge {
+        filter: drop-shadow(0 26px 56px rgba(29, 161, 242, 0.74));
+      }
+      .social-youtube:hover .social-badge {
+        filter: drop-shadow(0 26px 56px rgba(255, 24, 24, 0.74));
+      }
+      .social-facebook:hover .social-badge {
+        filter: drop-shadow(0 24px 48px rgba(24, 119, 242, 0.72));
+      }
     }
 
     /* Top-Left: Instagram */
@@ -637,32 +673,32 @@
         translate: 0;
       }
       .tagline {
-        font-size: clamp(0.95rem, 0.45rem + 2.8vw, 1.5rem);
-        letter-spacing: -0.02em;
+        font-size: clamp(1.35rem, 0.55rem + 4.2vw, 2.15rem);
+        letter-spacing: -0.025em;
       }
       .social-instagram {
-        top: 5%;
+        top: clamp(74px, 13dvh, 96px);
         left: 6%;
-        width: 64px;
-        height: 64px;
+        width: 58px;
+        height: 58px;
       }
       .social-twitter {
-        top: 4%;
+        top: clamp(70px, 12dvh, 92px);
         right: 5%;
-        width: 98px;
-        height: 98px;
+        width: 84px;
+        height: 84px;
       }
       .social-youtube {
-        bottom: 10%;
+        bottom: clamp(44px, 9dvh, 72px);
         left: 5%;
-        width: 106px;
-        height: 76px;
+        width: 94px;
+        height: 68px;
       }
       .social-facebook {
-        bottom: 11%;
+        bottom: clamp(48px, 10dvh, 76px);
         right: 6%;
-        width: 64px;
-        height: 64px;
+        width: 58px;
+        height: 58px;
       }
     }
 
@@ -1107,8 +1143,10 @@
         box-shadow 0.22s ease;
     }
 
-    #creator-analytics .metric-card:hover {
-      transform: translateY(-2px);
+    @media (hover: hover) {
+      #creator-analytics .metric-card:hover {
+        transform: translateY(-2px);
+      }
     }
     /* ── Latest Work / iPhone Pro Mockup (from creator.html) ── */
     .iphone-pro-container {
@@ -1128,14 +1166,35 @@
         0 20px 45px -12px rgba(0, 0, 0, 0.35);
       transition: all 0.55s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .iphone-pro-container:hover {
-      transform: translateY(-10px) scale(1.02);
-      box-shadow:
-        inset 0 1px 1px rgba(255,255,255,0.3),
-        0 0 0 2px #27272a,
-        0 0 0 6px #09090b,
-        0 0 0 8px #18181b,
-        0 28px 55px -12px rgba(0, 0, 0, 0.45);
+    @media (hover: hover) {
+      .iphone-pro-container:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow:
+          inset 0 1px 1px rgba(255,255,255,0.3),
+          0 0 0 2px #27272a,
+          0 0 0 6px #09090b,
+          0 0 0 8px #18181b,
+          0 28px 55px -12px rgba(0, 0, 0, 0.45);
+      }
+    }
+    /* Creator mobile navigation drawer dialog */
+    #creator-mobile-drawer::backdrop {
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    #creator-mobile-drawer[open] {
+      display: flex;
+      margin: 0;
+      margin-left: auto;
+      padding: 0;
+      width: min(88vw, 360px);
+      max-width: 100vw;
+      height: 100dvh;
+      max-height: 100dvh;
+      border: 0;
+      background: #0b0b0e;
+      color: #ffffff;
     }
     .iphone-pro-screen {
       position: relative;
@@ -1170,67 +1229,121 @@
   <!-- Transparent Google Labs-style Hero Navigation Bar (mix-blend-difference stays readable on both black & white) -->
   <header
     id="site-navbar"
-    class="fixed top-0 inset-x-0 z-50 bg-transparent mix-blend-difference text-white transition-all duration-300 ease-out translate-y-0 opacity-100"
+    class="fixed top-0 inset-x-0 z-50 pt-[env(safe-area-inset-top,0px)] bg-transparent mix-blend-difference text-white transition-all duration-300 ease-out translate-y-0 opacity-100"
   >
     <nav
       aria-label="Primary navigation"
-      class="w-full max-w-[1440px] mx-auto px-5 sm:px-10 h-20 flex items-center justify-between gap-4"
+      class="w-full max-w-[1440px] mx-auto px-4 sm:px-10 h-20 flex items-center justify-between gap-3 sm:gap-4"
     >
       <!-- Left: Brand -->
-      <a href="index.html" class="no-underline inline-flex items-center gap-2.5 text-white shrink-0 hover:opacity-85 transition-opacity">
-        <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <a href="index.html" class="no-underline inline-flex items-center gap-2.5 min-h-[44px] py-2 text-white shrink-0 hover:opacity-85 transition-opacity">
+        <svg class="w-5 h-5 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4L12 3z" />
         </svg>
         <span class="text-base sm:text-lg font-semibold tracking-tight text-white" style="font-family: var(--font-display);">Shreyash</span>
       </a>
 
-      <!-- Center: Clean Links -->
-      <div class="flex items-center gap-4 sm:gap-8 text-xs sm:text-sm font-medium">
-        <a href="#creator-analytics" class="no-underline text-white/85 hover:text-white transition-colors">Analytics</a>
-        <a href="#latest-work" class="no-underline text-white/85 hover:text-white transition-colors">Work</a>
-        <a href="#lets-work" class="no-underline text-white/85 hover:text-white transition-colors">Contact</a>
-        <a href="developer.html" class="hidden md:inline-block no-underline text-white/65 hover:text-white transition-colors">Developer</a>
-        <a href="person.html" class="hidden md:inline-block no-underline text-white/65 hover:text-white transition-colors">Person</a>
+      <!-- Center: Clean Links (Desktop / Tablet inline) -->
+      <div class="hidden sm:flex items-center gap-3 lg:gap-7 text-xs sm:text-sm font-medium">
+        <a href="#creator-analytics" class="no-underline inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-2.5 text-white/85 hover:text-white transition-colors">Analytics</a>
+        <a href="#latest-work" class="no-underline inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-2.5 text-white/85 hover:text-white transition-colors">Work</a>
+        <a href="#lets-work" class="no-underline inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-2.5 text-white/85 hover:text-white transition-colors">Contact</a>
+        <a href="developer.html" class="hidden md:inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-2.5 no-underline text-white/65 hover:text-white transition-colors">Developer</a>
+        <a href="person.html" class="hidden md:inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-2.5 no-underline text-white/65 hover:text-white transition-colors">Person</a>
       </div>
 
-      <!-- Right: Circular Social Icon Buttons -->
-      <div class="hidden sm:flex items-center gap-2.5 shrink-0">
-        <a
-          href="https://www.youtube.com/channel/UC-n2JCyBM5b61_gSOdsQ3sA"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="YouTube"
-          class="w-10 h-10 rounded-full border border-solid border-white/25 hover:border-white/70 hover:bg-white/10 text-white flex items-center justify-center transition-all"
+      <!-- Right: Circular Social Icon Buttons + Mobile Menu Button -->
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <div class="hidden sm:flex items-center gap-2.5">
+          <a
+            href="https://www.youtube.com/channel/UC-n2JCyBM5b61_gSOdsQ3sA"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="YouTube"
+            class="w-11 h-11 rounded-full border border-solid border-white/25 hover:border-white/70 hover:bg-white/10 text-white flex items-center justify-center transition-all"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+            </svg>
+          </a>
+          <a
+            href="https://www.instagram.com/techwith_shreyash/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            class="w-11 h-11 rounded-full border border-solid border-white/25 hover:border-white/70 hover:bg-white/10 text-white flex items-center justify-center transition-all"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+            </svg>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/shreyash-verma-9b791b400"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            class="w-11 h-11 rounded-full border border-solid border-white/25 hover:border-white/70 hover:bg-white/10 text-white flex items-center justify-center transition-all"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452z" />
+            </svg>
+          </a>
+        </div>
+
+        <button
+          id="creator-menu-open"
+          type="button"
+          class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-solid border-white/25 hover:border-white/70 hover:bg-white/10 text-white transition-all cursor-pointer"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="creator-mobile-drawer"
         >
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
           </svg>
-        </a>
-        <a
-          href="https://www.instagram.com/techwith_shreyash/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Instagram"
-          class="w-10 h-10 rounded-full border border-solid border-white/25 hover:border-white/70 hover:bg-white/10 text-white flex items-center justify-center transition-all"
-        >
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-          </svg>
-        </a>
-        <a
-          href="https://www.linkedin.com/in/shreyash-verma-9b791b400"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="LinkedIn"
-          class="w-10 h-10 rounded-full border border-solid border-white/25 hover:border-white/70 hover:bg-white/10 text-white flex items-center justify-center transition-all"
-        >
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452z" />
-          </svg>
-        </a>
+        </button>
       </div>
     </nav>
   </header>
+
+  <!-- Creator Mobile Navigation Drawer (outside mix-blend-difference header) -->
+  <dialog id="creator-mobile-drawer" aria-label="Mobile navigation menu">
+    <nav class="flex flex-col justify-between w-full min-h-full p-6 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] overflow-y-auto border-l border-white/10" aria-label="Creator Mobile Navigation">
+      <div class="space-y-6">
+        <div class="flex items-center justify-between pb-4 border-b border-white/10">
+          <div>
+            <span class="block text-white font-bold tracking-tight text-base">Shreyash Verma</span>
+            <span class="block text-xs font-mono uppercase tracking-widest text-zinc-400 mt-1">The Creator</span>
+          </div>
+          <button id="creator-menu-close" type="button" class="w-11 h-11 rounded-full border border-white/15 bg-white/5 text-white flex items-center justify-center cursor-pointer" aria-label="Close navigation menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <ul class="space-y-1.5 list-none m-0 p-0">
+          <li><a href="#how-i-create" class="creator-drawer-link flex items-center min-h-[44px] px-3 py-2.5 rounded-xl text-sm font-semibold text-zinc-200 hover:bg-white/10 no-underline">How I Create</a></li>
+          <li><a href="#creator-analytics" class="creator-drawer-link flex items-center min-h-[44px] px-3 py-2.5 rounded-xl text-sm font-semibold text-zinc-200 hover:bg-white/10 no-underline">Channel Analytics</a></li>
+          <li><a href="#latest-work" class="creator-drawer-link flex items-center min-h-[44px] px-3 py-2.5 rounded-xl text-sm font-semibold text-zinc-200 hover:bg-white/10 no-underline">Latest Work</a></li>
+          <li><a href="#lets-work" class="creator-drawer-link flex items-center min-h-[44px] px-3 py-2.5 rounded-xl text-sm font-semibold text-zinc-200 hover:bg-white/10 no-underline">Let's Work</a></li>
+        </ul>
+
+        <div class="pt-4 border-t border-white/10 space-y-2">
+          <p class="text-[11px] font-mono uppercase tracking-widest text-zinc-400 px-3">Portals</p>
+          <a href="index.html" class="creator-drawer-link flex items-center min-h-[44px] px-3 py-2 rounded-xl text-sm font-semibold text-zinc-200 hover:bg-white/10 no-underline">Portfolio Gateway</a>
+          <a href="developer.html" class="creator-drawer-link flex items-center min-h-[44px] px-3 py-2 rounded-xl text-sm font-semibold text-zinc-200 hover:bg-white/10 no-underline">As a Developer</a>
+          <a href="person.html" class="creator-drawer-link flex items-center min-h-[44px] px-3 py-2 rounded-xl text-sm font-semibold text-zinc-200 hover:bg-white/10 no-underline">As a Person</a>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-white/10 flex flex-wrap gap-2">
+        <a href="https://www.youtube.com/channel/UC-n2JCyBM5b61_gSOdsQ3sA" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white/10 text-white text-xs font-semibold no-underline">YouTube</a>
+        <a href="https://www.instagram.com/techwith_shreyash/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white/10 text-white text-xs font-semibold no-underline">Instagram</a>
+        <a href="https://www.linkedin.com/in/shreyash-verma-9b791b400" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white/10 text-white text-xs font-semibold no-underline">LinkedIn</a>
+      </div>
+    </nav>
+  </dialog>
 
   <main>
     <section class="hero-stage">
@@ -1685,7 +1798,7 @@
                 id="previewBadgeBtn"
                 type="button"
                 aria-label="API connection status details"
-                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-zinc-200/70 dark:bg-white/[0.06] text-zinc-700 dark:text-zinc-300 border border-zinc-300/60 dark:border-white/[0.1] hover:opacity-90 transition-colors cursor-pointer"
+                class="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-full text-xs font-medium bg-zinc-200/70 dark:bg-white/[0.06] text-zinc-700 dark:text-zinc-300 border border-zinc-300/60 dark:border-white/[0.1] hover:opacity-90 transition-colors cursor-pointer"
               >
                 <span id="syncBadgeDot" class="w-1.5 h-1.5 rounded-full bg-zinc-400 animate-pulse"></span>
                 <span id="syncBadgeText">Syncing Official APIs...</span>
@@ -1707,7 +1820,7 @@
                 aria-selected="true"
                 aria-controls="dashboard-panel"
                 data-platform="youtube"
-                class="platform-tab group relative flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 cursor-pointer"
+                class="platform-tab group relative flex items-center gap-2 min-h-[44px] px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 cursor-pointer"
               >
                 <svg class="w-4 h-4 transition-colors" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
@@ -1722,7 +1835,7 @@
                 aria-selected="false"
                 aria-controls="dashboard-panel"
                 data-platform="instagram"
-                class="platform-tab group relative flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 cursor-pointer"
+                class="platform-tab group relative flex items-center gap-2 min-h-[44px] px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 cursor-pointer"
               >
                 <svg class="w-4 h-4 transition-colors" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
@@ -1754,12 +1867,12 @@
               <button
                 id="alertRetryBtn"
                 type="button"
-                class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 hover:opacity-90 transition-opacity cursor-pointer"
+                class="min-h-[44px] px-3.5 py-2 rounded-lg text-xs font-semibold bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 hover:opacity-90 transition-opacity cursor-pointer"
               >Retry Sync</button>
               <button
                 id="alertDetailsBtn"
                 type="button"
-                class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-zinc-300 dark:border-white/15 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+                class="min-h-[44px] px-3.5 py-2 rounded-lg text-xs font-semibold border border-zinc-300 dark:border-white/15 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
               >Details</button>
             </div>
           </div>
@@ -1843,20 +1956,20 @@
 
               <div class="flex flex-wrap items-center gap-2">
                 <div role="group" aria-label="Select chart metric" class="inline-flex items-center p-0.5 rounded-xl bg-zinc-100 dark:bg-[#09090B] border border-zinc-200/80 dark:border-white/[0.08]">
-                  <button id="metric-views" type="button" data-metric="views" class="metric-toggle px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">Views</button>
-                  <button id="metric-growth" type="button" data-metric="growth" class="metric-toggle px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">Engagement</button>
+                  <button id="metric-views" type="button" data-metric="views" class="metric-toggle min-h-[44px] px-3 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer">Views</button>
+                  <button id="metric-growth" type="button" data-metric="growth" class="metric-toggle min-h-[44px] px-3 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer">Engagement</button>
                 </div>
 
                 <div id="rangeGroup" role="group" aria-label="Select time range" class="inline-flex items-center p-0.5 rounded-xl bg-zinc-100 dark:bg-[#09090B] border border-zinc-200/80 dark:border-white/[0.08]">
-                  <button type="button" data-range="7d" class="range-pill px-2.5 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all cursor-pointer">7D</button>
-                  <button type="button" data-range="30d" class="range-pill px-2.5 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all cursor-pointer">30D</button>
-                  <button type="button" data-range="90d" class="range-pill px-2.5 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all cursor-pointer">90D</button>
-                  <button type="button" data-range="1y" class="range-pill px-2.5 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all cursor-pointer">1Y</button>
+                  <button type="button" data-range="7d" class="range-pill min-h-[44px] px-2.5 sm:px-3 py-2 rounded-lg text-xs font-mono font-semibold transition-all cursor-pointer">7D</button>
+                  <button type="button" data-range="30d" class="range-pill min-h-[44px] px-2.5 sm:px-3 py-2 rounded-lg text-xs font-mono font-semibold transition-all cursor-pointer">30D</button>
+                  <button type="button" data-range="90d" class="range-pill min-h-[44px] px-2.5 sm:px-3 py-2 rounded-lg text-xs font-mono font-semibold transition-all cursor-pointer">90D</button>
+                  <button type="button" data-range="1y" class="range-pill min-h-[44px] px-2.5 sm:px-3 py-2 rounded-lg text-xs font-mono font-semibold transition-all cursor-pointer">1Y</button>
                 </div>
               </div>
             </div>
 
-            <div id="chartContainer" class="relative w-full h-[300px] sm:h-[360px] my-5">
+            <div id="chartContainer" class="relative w-full h-[250px] sm:h-[360px] my-5">
               <canvas id="analyticsChart"></canvas>
               <div
                 id="chartOverlay"
@@ -1867,7 +1980,7 @@
                 <button
                   id="chartOverlayRetryBtn"
                   type="button"
-                  class="hidden mt-1 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 hover:opacity-90 transition-opacity cursor-pointer"
+                  class="hidden mt-1 min-h-[44px] px-4 py-2 rounded-lg text-xs font-semibold bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 hover:opacity-90 transition-opacity cursor-pointer"
                 >Retry API Sync</button>
               </div>
             </div>
@@ -2131,11 +2244,11 @@
       </div>
 
       <!-- Google Labs-style Full-Bleed Footer -->
-      <footer id="site-footer" class="relative z-10 w-full bg-white pb-10 sm:pb-14">
+      <footer id="site-footer" class="relative z-10 w-full bg-white pb-[max(2.5rem,env(safe-area-inset-bottom,0px))] sm:pb-14">
         <div id="footerTopLine" class="w-full border-0 border-t border-solid border-zinc-900"></div>
 
         <div class="w-full px-3 sm:px-6 lg:px-10 pt-8 sm:pt-12 pb-6 sm:pb-10 overflow-hidden">
-          <h2 class="w-full text-[clamp(1.15rem,5.15vw,6.25rem)] font-black tracking-[-0.04em] uppercase text-zinc-950 leading-[0.95] whitespace-nowrap text-center">
+          <h2 class="w-full text-[clamp(1.65rem,5.5vw,2.6rem)] sm:text-[clamp(2.1rem,5vw,5.2rem)] font-black tracking-[-0.04em] uppercase text-zinc-950 leading-[0.98] sm:whitespace-nowrap text-center text-balance">
             STAY CURIOUS. KEEP CREATING.
           </h2>
         </div>
@@ -2143,16 +2256,16 @@
         <div class="w-full border-0 border-t border-solid border-zinc-900"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 flex flex-col md:flex-row items-center justify-between gap-6">
-          <p class="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-900">
+          <p class="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-900 text-center md:text-left">
             INDEPENDENTLY CREATED. INTENTIONALLY DESIGNED.
           </p>
 
-          <nav aria-label="Social and contact links" class="flex flex-wrap items-center justify-center gap-5 sm:gap-7">
+          <nav aria-label="Social and contact links" class="flex flex-wrap items-center justify-center gap-4 sm:gap-7">
             <a
               href="https://www.youtube.com/channel/UC-n2JCyBM5b61_gSOdsQ3sA"
               target="_blank"
               rel="noopener noreferrer"
-              class="group inline-flex items-center gap-2.5 no-underline text-xs font-mono font-bold uppercase tracking-wider text-zinc-800 hover:text-red-600 transition-colors"
+              class="group inline-flex items-center gap-2.5 min-h-[44px] py-1 no-underline text-xs font-mono font-bold uppercase tracking-wider text-zinc-800 hover:text-red-600 transition-colors"
             >
               <span class="w-9 h-9 rounded-xl bg-red-50 border border-red-200/70 flex items-center justify-center shadow-sm transition-transform duration-200 group-hover:scale-110">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
@@ -2167,7 +2280,7 @@
               href="https://www.instagram.com/techwith_shreyash/"
               target="_blank"
               rel="noopener noreferrer"
-              class="group inline-flex items-center gap-2.5 no-underline text-xs font-mono font-bold uppercase tracking-wider text-zinc-800 hover:text-pink-600 transition-colors"
+              class="group inline-flex items-center gap-2.5 min-h-[44px] py-1 no-underline text-xs font-mono font-bold uppercase tracking-wider text-zinc-800 hover:text-pink-600 transition-colors"
             >
               <span class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] flex items-center justify-center shadow-sm transition-transform duration-200 group-hover:scale-110">
                 <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -2181,7 +2294,7 @@
               href="https://mail.google.com/mail/?view=cm&fs=1"
               target="_blank"
               rel="noopener noreferrer"
-              class="group inline-flex items-center gap-2.5 no-underline text-xs font-mono font-bold uppercase tracking-wider text-zinc-800 hover:text-red-500 transition-colors"
+              class="group inline-flex items-center gap-2.5 min-h-[44px] py-1 no-underline text-xs font-mono font-bold uppercase tracking-wider text-zinc-800 hover:text-red-500 transition-colors"
             >
               <span class="w-9 h-9 rounded-xl bg-white border border-zinc-200 flex items-center justify-center shadow-sm transition-transform duration-200 group-hover:scale-110">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
@@ -2199,7 +2312,7 @@
               href="https://www.linkedin.com/in/shreyash-verma-9b791b400"
               target="_blank"
               rel="noopener noreferrer"
-              class="group inline-flex items-center gap-2.5 no-underline text-xs font-mono font-bold uppercase tracking-wider text-zinc-800 hover:text-[#0A66C2] transition-colors"
+              class="group inline-flex items-center gap-2.5 min-h-[44px] py-1 no-underline text-xs font-mono font-bold uppercase tracking-wider text-zinc-800 hover:text-[#0A66C2] transition-colors"
             >
               <span class="w-9 h-9 rounded-xl bg-[#0A66C2] flex items-center justify-center shadow-sm transition-transform duration-200 group-hover:scale-110">
                 <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -2228,7 +2341,7 @@
           <span id="modalHeaderDot" class="w-2 h-2 rounded-full bg-zinc-400"></span>
           <h3 id="apiModalTitle" class="text-base font-bold text-zinc-950 dark:text-white">Backend API Connection Status</h3>
         </div>
-        <button id="closeApiModalBtn" type="button" aria-label="Close modal" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-700 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer">
+        <button id="closeApiModalBtn" type="button" aria-label="Close modal" class="w-11 h-11 inline-flex items-center justify-center rounded-lg text-zinc-400 hover:text-zinc-700 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -2261,8 +2374,8 @@
       </div>
 
       <div class="px-6 py-3.5 bg-zinc-50 dark:bg-white/[0.02] border-t border-zinc-200 dark:border-white/[0.08] flex justify-end gap-2">
-        <button id="modalRefreshBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold border border-zinc-300 dark:border-white/15 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer">Re-sync Now</button>
-        <button id="confirmApiModalBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 hover:opacity-90 transition-opacity cursor-pointer">Close</button>
+        <button id="modalRefreshBtn" type="button" class="min-h-[44px] px-4 py-2 rounded-xl text-xs font-semibold border border-zinc-300 dark:border-white/15 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer">Re-sync Now</button>
+        <button id="confirmApiModalBtn" type="button" class="min-h-[44px] px-4 py-2 rounded-xl text-xs font-semibold bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 hover:opacity-90 transition-opacity cursor-pointer">Close</button>
       </div>
     </div>
   </div>
@@ -2555,11 +2668,11 @@
           const isActive = btn.dataset.platform === state.platform;
           btn.setAttribute('aria-selected', String(isActive));
           if (isActive) {
-            btn.className = 'platform-tab group relative flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 cursor-pointer bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-sm';
+            btn.className = 'platform-tab group relative flex items-center justify-center gap-2 min-h-[44px] min-w-[44px] px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 cursor-pointer bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-sm';
             const svg = btn.querySelector('svg');
             if (svg) svg.style.color = state.platform === 'youtube' ? '#FF3B30' : '#E1306C';
           } else {
-            btn.className = 'platform-tab group relative flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 cursor-pointer text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200';
+            btn.className = 'platform-tab group relative flex items-center justify-center gap-2 min-h-[44px] min-w-[44px] px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 cursor-pointer text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200';
             const svg = btn.querySelector('svg');
             if (svg) svg.style.color = '';
           }
@@ -2591,15 +2704,15 @@
         document.querySelectorAll('.metric-toggle').forEach((btn) => {
           const isActive = btn.dataset.metric === state.metric;
           btn.className = isActive
-            ? 'metric-toggle px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-sm'
-            : 'metric-toggle px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200';
+            ? 'metric-toggle min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-sm'
+            : 'metric-toggle min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200';
         });
 
         document.querySelectorAll('.range-pill').forEach((btn) => {
           const isActive = btn.dataset.range === state.range;
           btn.className = isActive
-            ? 'range-pill px-2.5 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all cursor-pointer bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-sm'
-            : 'range-pill px-2.5 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all cursor-pointer text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200';
+            ? 'range-pill min-h-[44px] min-w-[44px] px-2.5 sm:px-3 py-2 rounded-lg text-xs font-mono font-semibold transition-all cursor-pointer bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-sm'
+            : 'range-pill min-h-[44px] min-w-[44px] px-2.5 sm:px-3 py-2 rounded-lg text-xs font-mono font-semibold transition-all cursor-pointer text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200';
         });
       }
 
@@ -3247,6 +3360,7 @@
         const W = stageW;
         const H = stageH;
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
         const scale = W < 640 ? 0.55 : (W < 1024 ? 0.78 : 1);
 
         stage.innerHTML = '';
@@ -3263,8 +3377,8 @@
           el.style.borderRadius = cfg.borderRadius;
           el.style.background = cfg.bg;
           el.style.boxShadow = '0 18px 38px -10px rgba(0, 0, 0, 0.24), inset 0 3px 8px rgba(255, 255, 255, 0.45)';
-          el.style.cursor = 'grab';
-          el.style.touchAction = 'none';
+          el.style.cursor = isCoarsePointer ? 'pointer' : 'grab';
+          el.style.touchAction = isCoarsePointer ? 'pan-y' : 'none';
           el.style.willChange = 'transform';
           stage.appendChild(el);
 
@@ -3284,6 +3398,13 @@
           };
 
           el.addEventListener('pointerdown', (e) => {
+            if (isCoarsePointer && e.pointerType === 'touch') {
+              // Give a playful upward bounce on tap without hijacking vertical page scroll
+              body.active = true;
+              body.vy = -8;
+              body.vx = (Math.random() - 0.5) * 4;
+              return;
+            }
             e.preventDefault();
             dragBody = body;
             body.active = true;
@@ -3537,6 +3658,44 @@
       }, { passive: true });
       window.addEventListener('resize', updateParallax, { passive: true });
       updateParallax();
+    })();
+
+    /* ── Creator Mobile Navigation Drawer ── */
+    (() => {
+      const openBtn = document.getElementById('creator-menu-open');
+      const closeBtn = document.getElementById('creator-menu-close');
+      const drawer = document.getElementById('creator-mobile-drawer');
+      if (!openBtn || !drawer) return;
+
+      const openDrawer = () => {
+        if (typeof drawer.showModal === 'function') {
+          if (!drawer.open) drawer.showModal();
+        } else {
+          drawer.setAttribute('open', '');
+        }
+        openBtn.setAttribute('aria-expanded', 'true');
+      };
+
+      const closeDrawer = () => {
+        if (typeof drawer.close === 'function') {
+          if (drawer.open) drawer.close();
+        } else {
+          drawer.removeAttribute('open');
+        }
+        openBtn.setAttribute('aria-expanded', 'false');
+      };
+
+      openBtn.addEventListener('click', openDrawer);
+      closeBtn?.addEventListener('click', closeDrawer);
+      drawer.addEventListener('click', (e) => {
+        if (e.target === drawer) closeDrawer();
+      });
+      drawer.addEventListener('close', () => {
+        openBtn.setAttribute('aria-expanded', 'false');
+      });
+      drawer.querySelectorAll('.creator-drawer-link').forEach((link) => {
+        link.addEventListener('click', closeDrawer);
+      });
     })();
   </script>
 </body>
