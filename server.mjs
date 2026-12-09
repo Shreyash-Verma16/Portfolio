@@ -21,6 +21,8 @@ const MIME_TYPES = {
   '.svg': 'image/svg+xml',
   '.webp': 'image/webp',
   '.ico': 'image/x-icon',
+  '.mp4': 'video/mp4',
+  '.webm': 'video/webm',
 };
 
 const BLOCKED_STATIC_FILES = new Set([
@@ -156,7 +158,38 @@ const server = http.createServer(async (req, res) => {
   }
 
   const ext = path.extname(safePath).toLowerCase();
-  res.setHeader('Content-Type', MIME_TYPES[ext] || 'application/octet-stream');
+  const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+  const stat = fs.statSync(safePath);
+  const totalSize = stat.size;
+  const rangeHeader = req.headers.range;
+
+  res.setHeader('Content-Type', contentType);
+  res.setHeader('Accept-Ranges', 'bytes');
+
+  if (rangeHeader && totalSize > 0) {
+    const match = /^bytes=(\d*)-(\d*)$/.exec(String(rangeHeader).trim());
+    if (match) {
+      let start = match[1] ? Number(match[1]) : 0;
+      let end = match[2] ? Number(match[2]) : totalSize - 1;
+      if (!match[1] && match[2]) {
+        start = Math.max(0, totalSize - Number(match[2]));
+        end = totalSize - 1;
+      }
+      if (start < 0 || end >= totalSize || start > end) {
+        res.statusCode = 416;
+        res.setHeader('Content-Range', `bytes */${totalSize}`);
+        res.end();
+        return;
+      }
+      res.statusCode = 206;
+      res.setHeader('Content-Range', `bytes ${start}-${end}/${totalSize}`);
+      res.setHeader('Content-Length', String(end - start + 1));
+      fs.createReadStream(safePath, { start, end }).pipe(res);
+      return;
+    }
+  }
+
+  res.setHeader('Content-Length', String(totalSize));
   fs.createReadStream(safePath).pipe(res);
 });
 

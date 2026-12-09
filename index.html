@@ -290,10 +290,10 @@
     }
 
     .holo-photo {
-      width: 108px; height: 108px;
+      width: 82px; height: 82px;
       border-radius: 50%;
       border: 3px solid rgb(var(--holo-rgb));
-      box-shadow: 0 0 32px rgba(var(--holo-rgb), 0.75), inset 0 0 20px rgba(var(--holo-rgb), 0.75);
+      box-shadow: 0 0 28px rgba(var(--holo-rgb), 0.75), inset 0 0 18px rgba(var(--holo-rgb), 0.75);
       padding: 3px; background: rgba(var(--holo-rgb), 0.2);
       animation: floatHolo 3.5s ease-in-out infinite;
       position: relative; z-index: 10; backdrop-filter: blur(5px);
@@ -313,9 +313,8 @@
     }
 
     /* Touch-safe reduced motion & small-screen adaptations */
-    @media (max-width: 380px) {
-      .holo-item { width: min(192px, 72vw); }
-      .holo-photo { width: 148px; height: 148px; }
+    @media (max-width: 639px) {
+      .holo-item { width: min(176px, 68vw); }
     }
     @media (prefers-reduced-motion: reduce) {
       .holo-photo,
@@ -351,10 +350,10 @@
     }
 
     .holo-beam {
-      width: 108px; height: 82px;
+      width: 82px; height: 52px;
       background: linear-gradient(to top, rgba(var(--holo-rgb), 0.6) 0%, rgba(var(--holo-rgb), 0.1) 60%, transparent 100%);
       clip-path: polygon(25% 0, 75% 0, 100% 100%, 0 100%);
-      margin-top: -26px; position: relative; z-index: 5;
+      margin-top: -18px; position: relative; z-index: 5;
     }
 
     @media (min-width: 640px) {
@@ -362,7 +361,7 @@
     }
     
     .holo-base-container {
-      position: relative; width: 144px; height: 54px; margin-top: -16px; transform-style: preserve-3d; perspective: 800px;
+      position: relative; width: 120px; height: 38px; margin-top: -12px; transform-style: preserve-3d; perspective: 800px;
     }
 
     @media (min-width: 640px) {
@@ -387,9 +386,9 @@
     .holo-base-core { position: absolute; inset: 0; background: #ffffff; filter: blur(8px); opacity: 0.4; }
 
     .holo-label {
-      margin-top: 24px; color: #cbd5e1; font-weight: 900; text-transform: uppercase; letter-spacing: 2.5px; font-size: 0.74rem;
+      margin-top: 14px; color: #cbd5e1; font-weight: 900; text-transform: uppercase; letter-spacing: 2.2px; font-size: 0.72rem;
       font-family: 'JetBrains Mono', monospace; display: flex; align-items: center; gap: 8px;
-      background: rgba(15, 23, 42, 0.72); padding: 6px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); transition: all 0.4s ease;
+      background: rgba(15, 23, 42, 0.72); padding: 6px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); transition: all 0.4s ease;
     }
 
     @media (min-width: 640px) {
@@ -429,8 +428,8 @@
 
   <!-- ── 3D HOLOGRAPHIC LAB GATEWAY ── -->
   <div id="holo-gateway" class="fixed inset-0 z-[99990] overflow-y-auto overscroll-contain opacity-0 pointer-events-none transition-all duration-700 ease-out">
-    <div class="min-h-[100dvh] w-full flex flex-col items-center justify-start sm:justify-center pt-8 pb-[max(2.5rem,env(safe-area-inset-bottom))] sm:py-12 px-4 gap-8 sm:gap-14">
-      <div class="flex flex-wrap justify-center gap-8 sm:gap-12 lg:gap-24 w-full max-w-6xl my-auto">
+    <div class="min-h-[100dvh] w-full flex flex-col items-center justify-start sm:justify-center pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:py-12 px-4 gap-5 sm:gap-14">
+      <div class="flex flex-wrap justify-center gap-5 sm:gap-12 lg:gap-24 w-full max-w-6xl my-auto">
         
         <!-- DEVELOPER PEDESTAL -> developer.html -->
         <a href="developer.html" class="holo-item" style="--holo-rgb: 34, 211, 238;" aria-label="Enter Developer Portfolio">

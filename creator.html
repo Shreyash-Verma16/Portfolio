@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <link rel="icon" href="data:,">
+  <link rel="icon" type="image/jpeg" href="assets/Creator%20Portfolio%20Assest/channels4_profile.jpg" />
+  <link rel="apple-touch-icon" href="assets/Creator%20Portfolio%20Assest/channels4_profile.jpg" />
   <title>Shreyash Verma — Creator Portfolio</title>
   <meta name="color-scheme" content="dark light" />
   <script>
@@ -96,9 +97,13 @@
       color: var(--text-white);
       font-family: var(--font-body);
       line-height: 1.5;
-      overflow-x: hidden;
+      overflow-wrap: break-word;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
+    }
+
+    img, video, svg, canvas {
+      max-inline-size: 100%;
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -319,6 +324,7 @@
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
+      width: 100%;
       gap: clamp(0.6rem, 1.4vw, 0.9rem);
       margin-top: clamp(0.35rem, 1.2vh, 0.75rem);
       opacity: 0;
@@ -355,7 +361,7 @@
       justify-content: center;
       gap: 0.45rem;
       min-block-size: 44px;
-      min-inline-size: min(100%, 148px);
+      min-inline-size: 148px;
       padding: 0.65rem 1.35rem;
       border-radius: 999px;
       font-family: var(--font-body);
@@ -380,7 +386,7 @@
     }
 
     .hero-btn:active {
-      scale: 0.98;
+      scale: 0.97;
     }
 
     .hero-btn--analytics {
@@ -667,38 +673,70 @@
       50%      { translate: -6px 14px; rotate: -4deg; }
     }
 
-    /* Mobile safety spacing */
+    /* Mobile safety spacing & native app-like scaling */
     @media (max-width: 640px) {
+      .hero-stage {
+        padding: calc(5rem + env(safe-area-inset-top, 0px)) 0.875rem max(2.75rem, env(safe-area-inset-bottom, 0px));
+      }
       .hero-center {
+        max-width: 100%;
+        width: 100%;
+        padding-inline: 0.25rem;
+        gap: 1rem;
         translate: 0;
       }
       .tagline {
-        font-size: clamp(1.35rem, 0.55rem + 4.2vw, 2.15rem);
+        font-size: clamp(1.85rem, 1.05rem + 4.4vw, 2.75rem);
+        line-height: 1.08;
         letter-spacing: -0.025em;
+        text-wrap: balance;
+      }
+      .identity-wrap {
+        min-block-size: 2.35rem;
+      }
+      .identity-name {
+        font-size: clamp(1.4rem, 0.95rem + 2.4vw, 2rem);
+      }
+      .hero-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.55rem;
+        width: 100%;
+        max-width: 376px;
+        margin-top: 0.45rem;
+      }
+      .hero-btn {
+        width: 100%;
+        min-inline-size: 0;
+        min-block-size: 46px;
+        padding: 0.65rem 0.5rem;
+        font-size: clamp(0.75rem, 0.58rem + 0.95vw, 0.88rem);
+        line-height: 1.15;
+        text-align: center;
       }
       .social-instagram {
-        top: clamp(74px, 13dvh, 96px);
+        top: clamp(78px, 13dvh, 108px);
         left: 6%;
-        width: 58px;
-        height: 58px;
+        width: 52px;
+        height: 52px;
       }
       .social-twitter {
-        top: clamp(70px, 12dvh, 92px);
-        right: 5%;
-        width: 84px;
-        height: 84px;
+        top: clamp(74px, 12dvh, 102px);
+        right: 5.5%;
+        width: 66px;
+        height: 66px;
       }
       .social-youtube {
-        bottom: clamp(44px, 9dvh, 72px);
-        left: 5%;
-        width: 94px;
-        height: 68px;
+        bottom: clamp(46px, 9dvh, 84px);
+        left: 5.5%;
+        width: 76px;
+        height: 54px;
       }
       .social-facebook {
-        bottom: clamp(48px, 10dvh, 76px);
+        bottom: clamp(48px, 9.5dvh, 88px);
         right: 6%;
-        width: 58px;
-        height: 58px;
+        width: 52px;
+        height: 52px;
       }
     }
 
@@ -772,6 +810,8 @@
 
     .geo-parallax {
       position: absolute;
+      width: var(--geo-size, 420px);
+      height: var(--geo-size, 420px);
       will-change: transform;
       transform: translate3d(0, 0, 0);
     }
@@ -813,7 +853,7 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 1240px;
+      max-width: 1364px;
       margin-inline: auto;
       display: flex;
       flex-direction: column;
@@ -831,6 +871,8 @@
 
     .process-title {
       margin: 0;
+      display: inline-grid;
+      place-items: center;
       font-family: var(--font-display);
       font-weight: 700;
       font-size: clamp(2.1rem, 1.3rem + 2.8vw, 3.85rem);
@@ -841,7 +883,63 @@
       text-wrap: balance;
     }
 
-    /* 5-Step Editorial Split List (Text Left, Rounded Image Holder Right) */
+    .process-title-ghost,
+    .tw-ghost {
+      grid-area: 1 / 1;
+      visibility: hidden;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .process-title-typed-wrap,
+    .tw-live-wrap {
+      grid-area: 1 / 1;
+    }
+
+    .tw-box {
+      display: grid;
+    }
+
+    .tw-box--center {
+      display: grid;
+      place-items: center;
+    }
+
+    .process-type-caret {
+      display: inline-block;
+      width: 0.085em;
+      height: 0.86em;
+      margin-left: 0.08em;
+      vertical-align: -0.06em;
+      border-radius: 2px;
+      background-color: var(--electric-blue-ink);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .process-type-caret.is-typing {
+        opacity: 1;
+        animation: processCaretBlink 0.72s steps(2, start) infinite;
+      }
+
+      .process-type-caret.is-done {
+        opacity: 0;
+        animation: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .process-type-caret {
+        display: none;
+      }
+    }
+
+    @keyframes processCaretBlink {
+      50% { opacity: 0.15; }
+    }
+
+    /* 5-Step Editorial Split List (Text Left, Rounded Video Showcase Right) */
     .process-list {
       list-style: none;
       margin: 0;
@@ -853,7 +951,7 @@
 
     .process-row {
       display: grid;
-      grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
       align-items: center;
       gap: clamp(2rem, 5vw, 5.25rem);
     }
@@ -894,68 +992,220 @@
       text-wrap: pretty;
     }
 
-    /* Right-side Rounded Image Holder */
+    /* Right-side Rounded Video Showcase Holder + Loading Skeleton Effect */
     .process-media-holder {
+      --skeleton-tone: color-mix(in oklab, #0f172a 10%, #eef2f6);
+      --skeleton-highlight: color-mix(in oklab, #ffffff 68%, var(--skeleton-tone));
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 16 / 9;
       border-radius: 26px;
-      background: #F3F5F8;
-      border: 1.5px dashed #CBD5E1;
+      background-color: var(--skeleton-tone);
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 20px 48px -22px rgba(15, 23, 42, 0.2);
       overflow: hidden;
       display: grid;
       place-items: center;
-      padding: 1.5rem;
+      padding: 0;
       text-align: center;
-      transition: border-color 0.25s ease, background-color 0.25s ease;
+      transition: border-color 0.25s ease, box-shadow 0.3s ease;
     }
 
-    .process-media-holder:hover {
-      border-color: rgba(53, 109, 255, 0.55);
-      background: #EEF2F8;
+    @media (min-width: 861px) {
+      .process-media-holder {
+        translate: clamp(0.75rem, 2.2vw, 2.5rem) 0;
+      }
     }
 
-    .process-media-holder img {
-      position: absolute;
-      inset: 0;
+    @media (hover: hover) {
+      .process-media-holder:hover {
+        border-color: rgba(53, 109, 255, 0.55);
+        box-shadow: 0 24px 52px -18px rgba(53, 109, 255, 0.22);
+      }
+    }
+
+    .process-media-holder .process-video {
+      position: relative;
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+      opacity: 1;
+      transform: scale(1);
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
     }
 
-    .media-placeholder-ui {
+    .process-media-holder[aria-busy="true"] .process-video {
+      opacity: 0;
+      transform: scale(1.025);
+    }
+
+    .process-media-loader {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.75rem;
-      color: #64748B;
+      justify-content: center;
+      gap: 0.65rem;
+      background-color: var(--skeleton-tone);
+      color: #475569;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.32s ease, visibility 0.32s ease;
+    }
+
+    .process-media-holder[aria-busy="true"] .process-media-loader {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .process-media-holder[aria-busy="true"] .process-media-loader {
+        background-image: linear-gradient(
+          110deg,
+          transparent 18%,
+          var(--skeleton-highlight) 42%,
+          transparent 66%
+        );
+        background-size: 220% 100%;
+        animation: videoSkeletonSweep 1.6s linear infinite;
+      }
+
+      .process-loader-ring {
+        animation: spinSlow 0.9s linear infinite;
+      }
+    }
+
+    @keyframes videoSkeletonSweep {
+      0% { background-position: 120% 0; }
+      100% { background-position: -100% 0; }
+    }
+
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+
+    .process-loader-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.14);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #334155;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .process-loader-ring {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid rgba(53, 109, 255, 0.25);
+      border-top-color: var(--electric-blue-ink);
+    }
+
+    .process-video-toggle {
+      position: absolute;
+      right: 0.75rem;
+      bottom: 0.75rem;
+      z-index: 4;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(9, 11, 16, 0.62);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0.88;
+      transition: opacity 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    @media (hover: hover) {
+      .process-media-holder .process-video-toggle {
+        opacity: 0;
+      }
+      .process-media-holder:hover .process-video-toggle,
+      .process-media-holder:focus-within .process-video-toggle {
+        opacity: 1;
+      }
+      .process-video-toggle:hover {
+        background: rgba(9, 11, 16, 0.86);
+        transform: scale(1.06);
+      }
+    }
+
+    @media (hover: none) {
+      .process-video-toggle {
+        opacity: 0.92;
+      }
+    }
+
+    .process-video-toggle:focus-visible {
+      outline: 2px solid var(--electric-blue);
+      outline-offset: 2px;
+      opacity: 1;
+    }
+
+    .process-media-holder[aria-busy="true"] .process-video-toggle {
+      opacity: 0;
       pointer-events: none;
     }
 
-    .media-placeholder-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      display: grid;
-      place-items: center;
-      color: var(--electric-blue-ink);
-      box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.08);
+    @media (forced-colors: active) {
+      .process-media-holder[aria-busy="true"] {
+        --skeleton-tone: GrayText;
+        --skeleton-highlight: GrayText;
+      }
+      .process-media-holder[aria-busy="true"] :is(video, .process-media-loader) {
+        forced-color-adjust: none;
+      }
     }
 
-    .media-placeholder-label {
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: #475569;
+    /* Top page-loading bar (purely compositor transform + opacity) */
+    #page-load-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      z-index: 95;
+      pointer-events: none;
+      transform-origin: left center;
+      transform: scaleX(0.18);
+      opacity: 1;
+      background: linear-gradient(90deg, #356DFF, #60A5FA, #22D3EE);
+      box-shadow: 0 0 12px rgba(53, 109, 255, 0.65);
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
     }
 
-    .media-placeholder-hint {
-      font-size: 0.82rem;
-      color: #64748B;
+    #page-load-bar.is-done {
+      transform: scaleX(1);
+      opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #page-load-bar {
+        display: none;
+      }
+      .process-media-holder .process-video {
+        transition: none;
+      }
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -1002,12 +1252,71 @@
     }
 
     @media (max-width: 860px) {
+      .geo-parallax {
+        width: clamp(150px, 42vw, 240px);
+        height: clamp(150px, 42vw, 240px);
+        opacity: 0.32;
+      }
       .process-row {
         grid-template-columns: 1fr;
-        gap: 1.75rem;
+        gap: 1.5rem;
       }
       .process-step-body {
         max-width: 60ch;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .section-fade-transition {
+        height: clamp(88px, 14dvh, 130px);
+      }
+      .section-fade-to-analytics {
+        height: clamp(72px, 12dvh, 110px);
+      }
+      .process-section {
+        padding: clamp(2.5rem, 6dvh, 3.75rem) 1.125rem clamp(3.5rem, 8dvh, 5rem);
+      }
+      .process-container {
+        gap: 3rem;
+      }
+      .process-title {
+        font-size: clamp(1.85rem, 1.15rem + 3.2vw, 2.5rem);
+        line-height: 1.08;
+      }
+      .process-list {
+        gap: clamp(4.25rem, 11dvh, 5.5rem);
+      }
+      .process-row {
+        gap: 1.35rem;
+        padding-block: 0.35rem;
+      }
+      .process-copy {
+        gap: 0.7rem;
+      }
+      .process-step-heading {
+        font-size: clamp(1.65rem, 1.05rem + 2.8vw, 2.15rem);
+        line-height: 1.14;
+      }
+      .process-step-body {
+        font-size: 1rem;
+        line-height: 1.65;
+        color: #374151;
+      }
+      .process-media-holder {
+        border-radius: 18px;
+      }
+      .closing-statement {
+        font-size: clamp(1.45rem, 0.95rem + 2.4vw, 2.15rem);
+        line-height: 1.15;
+        letter-spacing: 0.005em;
+        word-spacing: 0.04em;
+        padding-block: 1.5rem 2.25rem;
+        text-wrap: balance;
+      }
+      #creator-analytics .fog-plume {
+        width: min(88vw, 340px);
+        height: min(44dvh, 260px);
+        filter: blur(68px);
       }
     }
 
@@ -1226,6 +1535,7 @@
   </style>
 </head>
 <body>
+  <div id="page-load-bar" aria-hidden="true"></div>
   <!-- Transparent Google Labs-style Hero Navigation Bar (mix-blend-difference stays readable on both black & white) -->
   <header
     id="site-navbar"
@@ -1486,7 +1796,7 @@
           data-px="-22"
           data-py="55"
           data-rot="16"
-          style="top: 1%; left: -16%; width: clamp(360px, 44vw, 640px); height: clamp(360px, 44vw, 640px);"
+          style="top: 1%; left: -16%; --geo-size: clamp(360px, 44vw, 640px);"
         >
           <svg class="geo-float" style="--float-dur: 10s; --float-delay: -2s; --fx: 68px; --fy: -74px; --frot: 18deg;" viewBox="0 0 200 200" fill="none">
             <defs>
@@ -1506,7 +1816,7 @@
           data-px="24"
           data-py="-60"
           data-rot="22"
-          style="top: 12%; right: -15%; width: clamp(380px, 46vw, 660px); height: clamp(380px, 46vw, 660px);"
+          style="top: 12%; right: -15%; --geo-size: clamp(380px, 46vw, 660px);"
         >
           <svg class="geo-float" style="--float-dur: 11s; --float-delay: -5s; --fx: -72px; --fy: 66px; --frot: -22deg;" viewBox="0 0 200 200" fill="none">
             <defs>
@@ -1526,7 +1836,7 @@
           data-px="-24"
           data-py="62"
           data-rot="-20"
-          style="top: 34%; left: -17%; width: clamp(390px, 48vw, 680px); height: clamp(390px, 48vw, 680px);"
+          style="top: 34%; left: -17%; --geo-size: clamp(390px, 48vw, 680px);"
         >
           <svg class="geo-float" style="--float-dur: 12s; --float-delay: -7s; --fx: 76px; --fy: -64px; --frot: 24deg;" viewBox="0 0 200 200" fill="none">
             <defs>
@@ -1546,7 +1856,7 @@
           data-px="20"
           data-py="52"
           data-rot="-16"
-          style="top: 52%; right: -14%; width: clamp(340px, 42vw, 600px); height: clamp(340px, 42vw, 600px);"
+          style="top: 52%; right: -14%; --geo-size: clamp(340px, 42vw, 600px);"
         >
           <svg class="geo-float" style="--float-dur: 9.5s; --float-delay: -4s; --fx: -64px; --fy: -78px; --frot: -18deg;" viewBox="0 0 200 200" fill="none">
             <defs>
@@ -1566,7 +1876,7 @@
           data-px="-20"
           data-py="-55"
           data-rot="20"
-          style="top: 70%; left: -14%; width: clamp(350px, 42vw, 610px); height: clamp(350px, 42vw, 610px);"
+          style="top: 70%; left: -14%; --geo-size: clamp(350px, 42vw, 610px);"
         >
           <svg class="geo-float" style="--float-dur: 10.5s; --float-delay: -6s; --fx: 68px; --fy: 72px; --frot: 20deg;" viewBox="0 0 200 200" fill="none">
             <defs>
@@ -1586,7 +1896,7 @@
           data-px="22"
           data-py="58"
           data-rot="-18"
-          style="top: 81%; right: -16%; width: clamp(370px, 45vw, 650px); height: clamp(370px, 45vw, 650px);"
+          style="top: 81%; right: -16%; --geo-size: clamp(370px, 45vw, 650px);"
         >
           <svg class="geo-float" style="--float-dur: 11.5s; --float-delay: -3s; --fx: -74px; --fy: -66px; --frot: -22deg;" viewBox="0 0 200 200" fill="none">
             <defs>
@@ -1603,8 +1913,14 @@
 
       <div class="process-container">
         <header class="process-header">
-          <h2 class="process-title">HOW I CREATE CONTENT</h2>
+          <h2 class="process-title" id="how-create-heading">
+            <span class="sr-only">HOW I CREATE CONTENT</span>
+            <span class="process-title-ghost" aria-hidden="true">HOW I CREATE CONTENT</span>
+            <span class="process-title-typed-wrap" aria-hidden="true"><span id="how-create-typed">HOW I CREATE CONTENT</span><span id="how-create-caret" class="process-type-caret"></span></span>
+          </h2>
         </header>
+
+        <p id="process-loading-status" class="sr-only" role="status"></p>
 
         <ol class="process-list" role="list">
           <!-- Step 01 -->
@@ -1616,19 +1932,30 @@
                 I explore technology, social media, digital discoveries and everyday things that people often overlook. I'm always looking for interesting angles that can turn an ordinary topic into something worth watching.
               </p>
             </div>
-            <div class="process-media-holder">
-              <!-- Replace placeholder with: <img src="assets/discover.jpg" alt="Discovering tech and digital ideas" width="800" height="600" loading="lazy" /> -->
-              <div class="media-placeholder-ui">
-                <div class="media-placeholder-icon" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="3" width="18" height="18" rx="4" />
-                    <circle cx="8.5" cy="8.5" r="1.5" />
-                    <path d="m21 15-5-5L5 21" />
-                  </svg>
+            <div class="process-media-holder skeleton" aria-busy="true">
+              <video
+                class="process-video"
+                loading="lazy"
+                loop
+                muted
+                playsinline
+                preload="none"
+                width="1920"
+                height="1080"
+                aria-label="Step 01 Discover: Finding ideas worth exploring"
+              >
+                <source data-src="assets/Creator%20Portfolio%20Assest/Finding%20ideas%20worth%20exploring..mp4" src="assets/Creator%20Portfolio%20Assest/Finding%20ideas%20worth%20exploring..mp4" type="video/mp4" />
+              </video>
+              <div class="process-media-loader" aria-hidden="true">
+                <div class="process-loader-pill">
+                  <span class="process-loader-ring"></span>
+                  <span>Loading 01 Discover...</span>
                 </div>
-                <span class="media-placeholder-label">IMAGE HOLDER — 01 DISCOVER</span>
-                <span class="media-placeholder-hint">Paste your image here later</span>
               </div>
+              <button type="button" class="process-video-toggle" aria-label="Pause video">
+                <svg class="w-4 h-4 icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                <svg class="w-4 h-4 icon-play hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              </button>
             </div>
           </li>
 
@@ -1641,19 +1968,30 @@
                 Every interesting idea needs a solid foundation. I explore the topic, gather relevant information, verify details and look for the facts that make the story meaningful.
               </p>
             </div>
-            <div class="process-media-holder">
-              <!-- Replace placeholder with: <img src="assets/research.jpg" alt="Researching and verifying details" width="800" height="600" loading="lazy" /> -->
-              <div class="media-placeholder-ui">
-                <div class="media-placeholder-icon" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="3" width="18" height="18" rx="4" />
-                    <circle cx="8.5" cy="8.5" r="1.5" />
-                    <path d="m21 15-5-5L5 21" />
-                  </svg>
+            <div class="process-media-holder skeleton" aria-busy="true">
+              <video
+                class="process-video"
+                loading="lazy"
+                loop
+                muted
+                playsinline
+                preload="none"
+                width="1280"
+                height="720"
+                aria-label="Step 02 Research: Understanding before explaining"
+              >
+                <source data-src="assets/Creator%20Portfolio%20Assest/Understanding%20before%20explaining..mp4" src="assets/Creator%20Portfolio%20Assest/Understanding%20before%20explaining..mp4" type="video/mp4" />
+              </video>
+              <div class="process-media-loader" aria-hidden="true">
+                <div class="process-loader-pill">
+                  <span class="process-loader-ring"></span>
+                  <span>Loading 02 Research...</span>
                 </div>
-                <span class="media-placeholder-label">IMAGE HOLDER — 02 RESEARCH</span>
-                <span class="media-placeholder-hint">Paste your image here later</span>
               </div>
+              <button type="button" class="process-video-toggle" aria-label="Pause video">
+                <svg class="w-4 h-4 icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                <svg class="w-4 h-4 icon-play hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              </button>
             </div>
           </li>
 
@@ -1666,19 +2004,30 @@
                 An interesting topic needs an interesting presentation. I develop the concept, build attention-grabbing hooks and structure the information into a clear, engaging narrative.
               </p>
             </div>
-            <div class="process-media-holder">
-              <!-- Replace placeholder with: <img src="assets/script.jpg" alt="Ideating hooks and writing scripts" width="800" height="600" loading="lazy" /> -->
-              <div class="media-placeholder-ui">
-                <div class="media-placeholder-icon" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="3" width="18" height="18" rx="4" />
-                    <circle cx="8.5" cy="8.5" r="1.5" />
-                    <path d="m21 15-5-5L5 21" />
-                  </svg>
+            <div class="process-media-holder skeleton" aria-busy="true">
+              <video
+                class="process-video"
+                loading="lazy"
+                loop
+                muted
+                playsinline
+                preload="none"
+                width="1920"
+                height="1080"
+                aria-label="Step 03 Ideate and Script: Turning information into a story"
+              >
+                <source data-src="assets/Creator%20Portfolio%20Assest/Turning%20information%20into%20a%20story..mp4" src="assets/Creator%20Portfolio%20Assest/Turning%20information%20into%20a%20story..mp4" type="video/mp4" />
+              </video>
+              <div class="process-media-loader" aria-hidden="true">
+                <div class="process-loader-pill">
+                  <span class="process-loader-ring"></span>
+                  <span>Loading 03 Ideate &amp; Script...</span>
                 </div>
-                <span class="media-placeholder-label">IMAGE HOLDER — 03 IDEATE &amp; SCRIPT</span>
-                <span class="media-placeholder-hint">Paste your image here later</span>
               </div>
+              <button type="button" class="process-video-toggle" aria-label="Pause video">
+                <svg class="w-4 h-4 icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                <svg class="w-4 h-4 icon-play hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              </button>
             </div>
           </li>
 
@@ -1691,19 +2040,30 @@
                 This is where research becomes reality. I work with visuals, editing, sound and creative elements to transform a script into a video that communicates effectively and keeps viewers engaged.
               </p>
             </div>
-            <div class="process-media-holder">
-              <!-- Replace placeholder with: <img src="assets/create.jpg" alt="Editing video, visuals and sound" width="800" height="600" loading="lazy" /> -->
-              <div class="media-placeholder-ui">
-                <div class="media-placeholder-icon" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="3" width="18" height="18" rx="4" />
-                    <circle cx="8.5" cy="8.5" r="1.5" />
-                    <path d="m21 15-5-5L5 21" />
-                  </svg>
+            <div class="process-media-holder skeleton" aria-busy="true">
+              <video
+                class="process-video"
+                loading="lazy"
+                loop
+                muted
+                playsinline
+                preload="none"
+                width="1280"
+                height="720"
+                aria-label="Step 04 Create and Edit: Bringing ideas to life"
+              >
+                <source data-src="assets/Creator%20Portfolio%20Assest/Bringing%20ideas%20to%20life..mp4" src="assets/Creator%20Portfolio%20Assest/Bringing%20ideas%20to%20life..mp4" type="video/mp4" />
+              </video>
+              <div class="process-media-loader" aria-hidden="true">
+                <div class="process-loader-pill">
+                  <span class="process-loader-ring"></span>
+                  <span>Loading 04 Create &amp; Edit...</span>
                 </div>
-                <span class="media-placeholder-label">IMAGE HOLDER — 04 CREATE &amp; EDIT</span>
-                <span class="media-placeholder-hint">Paste your image here later</span>
               </div>
+              <button type="button" class="process-video-toggle" aria-label="Pause video">
+                <svg class="w-4 h-4 icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                <svg class="w-4 h-4 icon-play hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              </button>
             </div>
           </li>
 
@@ -1716,19 +2076,30 @@
                 Publishing isn't the finish line. I observe audience engagement, views, retention and overall performance to understand what works, what doesn't, and what I can improve in the next video.
               </p>
             </div>
-            <div class="process-media-holder">
-              <!-- Replace placeholder with: <img src="assets/analyze.jpg" alt="Publishing and analyzing retention" width="800" height="600" loading="lazy" /> -->
-              <div class="media-placeholder-ui">
-                <div class="media-placeholder-icon" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="3" width="18" height="18" rx="4" />
-                    <circle cx="8.5" cy="8.5" r="1.5" />
-                    <path d="m21 15-5-5L5 21" />
-                  </svg>
+            <div class="process-media-holder skeleton" aria-busy="true">
+              <video
+                class="process-video"
+                loading="lazy"
+                loop
+                muted
+                playsinline
+                preload="none"
+                width="1280"
+                height="720"
+                aria-label="Step 05 Publish and Analyze: Learning from every upload"
+              >
+                <source data-src="assets/Creator%20Portfolio%20Assest/Learning%20from%20every%20upload..mp4" src="assets/Creator%20Portfolio%20Assest/Learning%20from%20every%20upload..mp4" type="video/mp4" />
+              </video>
+              <div class="process-media-loader" aria-hidden="true">
+                <div class="process-loader-pill">
+                  <span class="process-loader-ring"></span>
+                  <span>Loading 05 Publish &amp; Analyze...</span>
                 </div>
-                <span class="media-placeholder-label">IMAGE HOLDER — 05 PUBLISH &amp; ANALYZE</span>
-                <span class="media-placeholder-hint">Paste your image here later</span>
               </div>
+              <button type="button" class="process-video-toggle" aria-label="Pause video">
+                <svg class="w-4 h-4 icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                <svg class="w-4 h-4 icon-play hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              </button>
             </div>
           </li>
         </ol>
@@ -2026,7 +2397,7 @@
           data-px="-22"
           data-py="54"
           data-rot="18"
-          style="top: 6%; left: -14%; width: clamp(320px, 38vw, 540px); height: clamp(320px, 38vw, 540px);"
+          style="top: 6%; left: -14%; --geo-size: clamp(320px, 38vw, 540px);"
         >
           <svg class="geo-float" style="--float-dur: 10.5s; --float-delay: -3s; --fx: 64px; --fy: -70px; --frot: 20deg;" viewBox="0 0 200 200" fill="none">
             <defs>
@@ -2046,7 +2417,7 @@
           data-px="24"
           data-py="-56"
           data-rot="-20"
-          style="bottom: 4%; right: -13%; width: clamp(330px, 40vw, 560px); height: clamp(330px, 40vw, 560px);"
+          style="bottom: 4%; right: -13%; --geo-size: clamp(330px, 40vw, 560px);"
         >
           <svg class="geo-float" style="--float-dur: 11.5s; --float-delay: -6s; --fx: -68px; --fy: 62px; --frot: -22deg;" viewBox="0 0 200 200" fill="none">
             <defs>
@@ -2217,7 +2588,7 @@
       class="relative w-full bg-white text-zinc-950 overflow-hidden"
     >
       <!-- Physics Stage: 6 massive Google Labs-style shapes drop & settle on the black divider line -->
-      <div class="relative w-full pt-28 sm:pt-36 pb-56 sm:pb-72">
+      <div class="relative w-full pt-20 sm:pt-36 pb-40 sm:pb-72">
         <div
           id="labsPhysicsStage"
           aria-hidden="true"
@@ -2225,8 +2596,8 @@
         ></div>
 
         <!-- Centered Bold CTA (above physics shapes) -->
-        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8 pointer-events-none">
-          <h2 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight uppercase text-zinc-950 leading-[1.06]">
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6 sm:space-y-8 pointer-events-none">
+          <h2 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight uppercase text-zinc-950 leading-[1.06] text-balance">
             HAVE SOMETHING IN MIND? LET'S CREATE SOMETHING MEANINGFUL.
           </h2>
           <div class="pointer-events-auto inline-block">
@@ -2234,7 +2605,7 @@
               href="https://mail.google.com/mail/?view=cm&fs=1"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-3 px-9 py-4 rounded-none bg-zinc-950 text-white no-underline text-sm font-bold uppercase tracking-widest hover:bg-zinc-800 transition-all duration-200 hover:-translate-y-0.5 shadow-lg"
+              class="inline-flex items-center justify-center gap-3 min-h-[48px] px-9 py-4 rounded-none bg-zinc-950 text-white no-underline text-sm font-bold uppercase tracking-widest hover:bg-zinc-800 transition-all duration-200 hover:-translate-y-0.5 shadow-lg"
             >
               <span>Let's Work</span>
               <span aria-hidden="true" class="text-base leading-none">↗</span>
@@ -3361,7 +3732,7 @@
         const H = stageH;
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
-        const scale = W < 640 ? 0.55 : (W < 1024 ? 0.78 : 1);
+        const scale = W < 640 ? 0.34 : (W < 1024 ? 0.78 : 1);
 
         stage.innerHTML = '';
         bodies = shapesConfig.map((cfg, idx) => {
@@ -3695,6 +4066,361 @@
       });
       drawer.querySelectorAll('.creator-drawer-link').forEach((link) => {
         link.addEventListener('click', closeDrawer);
+      });
+    })();
+
+    /* ── Top Page Loading Progress Effect ── */
+    (() => {
+      const bar = document.getElementById('page-load-bar');
+      if (!bar) return;
+
+      requestAnimationFrame(() => {
+        bar.style.transform = 'scaleX(0.76)';
+      });
+
+      const completeBar = () => {
+        bar.classList.add('is-done');
+        window.setTimeout(() => {
+          bar.style.display = 'none';
+        }, 600);
+      };
+
+      if (document.readyState === 'complete') {
+        completeBar();
+      } else {
+        window.addEventListener('load', completeBar, { once: true });
+        window.setTimeout(completeBar, 2500);
+      }
+    })();
+
+    /* ── Lazy Process Videos + Skeleton Loading Shimmer + Reduced-Motion Sync ── */
+    (() => {
+      const holders = Array.from(document.querySelectorAll('#how-i-create .process-media-holder'));
+      if (!holders.length) return;
+
+      const statusEl = document.getElementById('process-loading-status');
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const supportsLazyMedia = Object.hasOwn(HTMLMediaElement.prototype, 'loading');
+      let lastStatusMsg = '';
+
+      const setStatus = (msg) => {
+        if (!statusEl) return;
+        if (!msg) {
+          statusEl.textContent = '';
+          return;
+        }
+        const next = msg === lastStatusMsg ? `${msg}\u00A0` : msg;
+        lastStatusMsg = next;
+        statusEl.textContent = next;
+      };
+
+      const syncToggleUi = (btn, video) => {
+        if (!btn || !video) return;
+        const isPaused = video.paused;
+        btn.setAttribute('aria-label', isPaused ? 'Play video' : 'Pause video');
+        btn.querySelector('.icon-pause')?.classList.toggle('hidden', isPaused);
+        btn.querySelector('.icon-play')?.classList.toggle('hidden', !isPaused);
+      };
+
+      const markBusy = (holder, busy) => {
+        holder.setAttribute('aria-busy', busy ? 'true' : 'false');
+        if (busy) {
+          setStatus('Loading creator process videos');
+        } else if (holders.every((h) => h.getAttribute('aria-busy') === 'false')) {
+          setStatus('');
+        }
+      };
+
+      const activateVideo = (video) => {
+        if (video.dataset.activated === '1') return;
+        video.dataset.activated = '1';
+        let restored = false;
+        for (const source of video.querySelectorAll('source[data-src]')) {
+          source.src = source.dataset.src;
+          delete source.dataset.src;
+          restored = true;
+        }
+        video.preload = reducedMotionQuery.matches ? 'metadata' : 'auto';
+        if (restored || video.readyState === 0) {
+          video.load();
+        }
+      };
+
+      const maybeAutoPlay = (holder, video) => {
+        if (holder.dataset.inView === '1' && !reducedMotionQuery.matches && !video.dataset.userPaused && video.paused) {
+          video.play().catch(() => {});
+        }
+      };
+
+      const syncReducedMotion = (prefersReduced) => {
+        for (const holder of holders) {
+          const video = holder.querySelector('video.process-video');
+          const toggleBtn = holder.querySelector('.process-video-toggle');
+          if (!video) continue;
+          if (prefersReduced) {
+            video.removeAttribute('autoplay');
+            video.pause();
+          } else {
+            maybeAutoPlay(holder, video);
+          }
+          syncToggleUi(toggleBtn, video);
+        }
+      };
+
+      reducedMotionQuery.addEventListener('change', (e) => {
+        syncReducedMotion(e.matches);
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            const holder = entry.target;
+            const video = holder.querySelector('video.process-video');
+            const toggleBtn = holder.querySelector('.process-video-toggle');
+            if (!video) continue;
+
+            if (entry.isIntersecting) {
+              holder.dataset.inView = '1';
+              activateVideo(video);
+              maybeAutoPlay(holder, video);
+            } else {
+              holder.dataset.inView = '0';
+              if (video.dataset.activated === '1' && !video.paused) {
+                video.pause();
+              }
+            }
+            syncToggleUi(toggleBtn, video);
+          }
+        },
+        { rootMargin: '260px 0px', threshold: 0.05 },
+      );
+
+      for (const holder of holders) {
+        const video = holder.querySelector('video.process-video');
+        const toggleBtn = holder.querySelector('.process-video-toggle');
+        if (!video) continue;
+
+        if (!supportsLazyMedia && video.readyState < 2) {
+          // Hold back fetches in browsers without native media lazy loading until near viewport
+          for (const source of video.querySelectorAll('source[src]')) {
+            if (!source.dataset.src) source.dataset.src = source.getAttribute('src');
+            source.removeAttribute('src');
+          }
+          video.preload = 'none';
+        }
+
+        const markReady = () => {
+          if (video.readyState >= 2) {
+            markBusy(holder, false);
+            maybeAutoPlay(holder, video);
+            syncToggleUi(toggleBtn, video);
+          }
+        };
+
+        if (video.readyState >= 2) {
+          markReady();
+        }
+        video.addEventListener('loadeddata', markReady);
+        video.addEventListener('canplay', markReady);
+
+        video.addEventListener('waiting', () => {
+          if (holder.dataset.inView === '1' && video.readyState < 3) {
+            markBusy(holder, true);
+          }
+        });
+        video.addEventListener('playing', () => {
+          markBusy(holder, false);
+          syncToggleUi(toggleBtn, video);
+        });
+        video.addEventListener('pause', () => syncToggleUi(toggleBtn, video));
+        video.addEventListener('play', () => syncToggleUi(toggleBtn, video));
+        video.addEventListener('error', () => {
+          holder.setAttribute('aria-busy', 'false');
+        });
+
+        toggleBtn?.addEventListener('click', () => {
+          activateVideo(video);
+          if (video.paused) {
+            delete video.dataset.userPaused;
+            video.play().catch(() => {});
+          } else {
+            video.dataset.userPaused = '1';
+            video.pause();
+          }
+          syncToggleUi(toggleBtn, video);
+        });
+
+        if (reducedMotionQuery.matches) {
+          video.removeAttribute('autoplay');
+        }
+        syncToggleUi(toggleBtn, video);
+        observer.observe(holder);
+      }
+    })();
+
+    /* ── Page 2 (#how-i-create) Typewriter Effect across Heading, All 5 Steps & Statement ── */
+    (() => {
+      const section = document.getElementById('how-i-create');
+      if (!section) return;
+
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (reducedMotionQuery.matches || !('IntersectionObserver' in window)) return;
+
+      const prepareTarget = (el, { centered = false } = {}) => {
+        if (!el) return null;
+        const fullText = el.textContent.trim().replace(/\s+/g, ' ');
+        if (!fullText) return null;
+
+        el.textContent = '';
+        el.classList.add('tw-box');
+        if (centered) el.classList.add('tw-box--center');
+
+        const srSpan = document.createElement('span');
+        srSpan.className = 'sr-only';
+        srSpan.textContent = fullText;
+
+        const ghostSpan = document.createElement('span');
+        ghostSpan.className = 'tw-ghost';
+        ghostSpan.setAttribute('aria-hidden', 'true');
+        ghostSpan.textContent = fullText;
+
+        const liveWrap = document.createElement('span');
+        liveWrap.className = 'tw-live-wrap';
+        liveWrap.setAttribute('aria-hidden', 'true');
+
+        const liveSpan = document.createElement('span');
+        const caretSpan = document.createElement('span');
+        caretSpan.className = 'process-type-caret';
+
+        liveWrap.append(liveSpan, caretSpan);
+        el.append(srSpan, ghostSpan, liveWrap);
+
+        return { el, fullText, liveSpan, caretSpan, done: false };
+      };
+
+      const header = section.querySelector('.process-header');
+      const typedEl = document.getElementById('how-create-typed');
+      const caretEl = document.getElementById('how-create-caret');
+      const rows = Array.from(section.querySelectorAll('.process-row'));
+      const closingEl = section.querySelector('.closing-statement');
+
+      const animateTarget = (target, charDelayMs, onDone) => {
+        if (!target || target.done) {
+          onDone?.();
+          return;
+        }
+        target.done = true;
+
+        if (reducedMotionQuery.matches) {
+          target.liveSpan.textContent = target.fullText;
+          target.caretSpan.classList.remove('is-typing');
+          target.caretSpan.classList.add('is-done');
+          onDone?.();
+          return;
+        }
+
+        target.caretSpan.classList.add('is-typing');
+        const text = target.fullText;
+        let idx = 0;
+
+        const step = () => {
+          idx += charDelayMs <= 10 ? 2 : 1;
+          if (idx > text.length) idx = text.length;
+          target.liveSpan.textContent = text.slice(0, idx);
+
+          if (idx < text.length) {
+            window.setTimeout(step, charDelayMs);
+          } else {
+            window.setTimeout(() => {
+              target.caretSpan.classList.remove('is-typing');
+              target.caretSpan.classList.add('is-done');
+              onDone?.();
+            }, 350);
+          }
+        };
+        window.setTimeout(step, 40);
+      };
+
+      // 1. Main Section Heading (#how-create-heading)
+      if (header && typedEl && caretEl) {
+        const headingTarget = {
+          fullText: 'HOW I CREATE CONTENT',
+          liveSpan: typedEl,
+          caretSpan: caretEl,
+          done: false,
+        };
+        typedEl.textContent = '';
+
+        const headerObs = new IntersectionObserver(
+          (entries, obs) => {
+            if (entries.some((e) => e.isIntersecting)) {
+              obs.disconnect();
+              animateTarget(headingTarget, 46);
+            }
+          },
+          { rootMargin: '0px 0px -10% 0px', threshold: 0.2 }
+        );
+        headerObs.observe(header);
+      }
+
+      // 2. All 5 Process Steps (Step Tag -> Heading -> Body)
+      const rowTargets = rows.map((row) => ({
+        row,
+        started: false,
+        num: prepareTarget(row.querySelector('.process-step-num')),
+        heading: prepareTarget(row.querySelector('.process-step-heading')),
+        body: prepareTarget(row.querySelector('.process-step-body')),
+      }));
+
+      const rowObs = new IntersectionObserver(
+        (entries, obs) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const item = rowTargets.find((r) => r.row === entry.target);
+            if (!item || item.started) continue;
+            item.started = true;
+            obs.unobserve(entry.target);
+
+            animateTarget(item.num, 24, () => {
+              animateTarget(item.heading, 26, () => {
+                animateTarget(item.body, 8);
+              });
+            });
+          }
+        },
+        { rootMargin: '0px 0px -8% 0px', threshold: 0.15 }
+      );
+      rowTargets.forEach((r) => rowObs.observe(r.row));
+
+      // 3. Closing statement inside #how-i-create
+      const closingTarget = prepareTarget(closingEl, { centered: true });
+      if (closingTarget) {
+        const closingObs = new IntersectionObserver(
+          (entries, obs) => {
+            if (entries.some((e) => e.isIntersecting)) {
+              obs.disconnect();
+              animateTarget(closingTarget, 34);
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.2 }
+        );
+        closingObs.observe(closingTarget.el);
+      }
+
+      reducedMotionQuery.addEventListener('change', (e) => {
+        if (!e.matches) return;
+        for (const r of rowTargets) {
+          [r.num, r.heading, r.body].forEach((t) => {
+            if (t) {
+              t.liveSpan.textContent = t.fullText;
+              t.done = true;
+            }
+          });
+        }
+        if (closingTarget) {
+          closingTarget.liveSpan.textContent = closingTarget.fullText;
+          closingTarget.done = true;
+        }
       });
     })();
   </script>
