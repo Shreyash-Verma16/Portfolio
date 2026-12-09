@@ -158,36 +158,65 @@ async function getYouTubeData() {
     let latestVideoTitle = null;
     let latestVideoDate = null;
     let latestVideos = [];
+    let topVideos = [];
     let videoSeries = [];
 
     if (uploadsPlaylistId) {
-      const playlistUrl = `${YOUTUBE_API_BASE}/playlistItems?part=contentDetails&playlistId=${encodeURIComponent(uploadsPlaylistId)}&maxResults=25&key=${encodeURIComponent(apiKey)}`;
-      const playlistRes = await fetchJson(playlistUrl);
-      const videoIds = (playlistRes?.items || [])
-        .map((item) => item?.contentDetails?.videoId)
-        .filter(Boolean);
+      const allVideoIds = [];
+      let nextPageToken = '';
+      for (let page = 0; page < 4; page += 1) {
+        const pageParam = nextPageToken ? `&pageToken=${encodeURIComponent(nextPageToken)}` : '';
+        const playlistUrl = `${YOUTUBE_API_BASE}/playlistItems?part=contentDetails&playlistId=${encodeURIComponent(uploadsPlaylistId)}&maxResults=50${pageParam}&key=${encodeURIComponent(apiKey)}`;
+        const playlistRes = await fetchJson(playlistUrl);
+        for (const item of playlistRes?.items || []) {
+          const vid = item?.contentDetails?.videoId;
+          if (vid) allVideoIds.push(vid);
+        }
+        nextPageToken = playlistRes?.nextPageToken || '';
+        if (!nextPageToken) break;
+      }
 
-      if (videoIds.length > 0) {
-        const videosUrl = `${YOUTUBE_API_BASE}/videos?part=snippet,statistics&id=${encodeURIComponent(videoIds.join(','))}&key=${encodeURIComponent(apiKey)}`;
-        const videosRes = await fetchJson(videosUrl);
-        const videos = Array.isArray(videosRes?.items) ? videosRes.items : [];
+      if (allVideoIds.length > 0) {
+        const chunks = [];
+        for (let i = 0; i < allVideoIds.length; i += 50) {
+          chunks.push(allVideoIds.slice(i, i + 50));
+        }
+        const chunkResults = await Promise.all(
+          chunks.map((chunkIds) =>
+            fetchJson(
+              `${YOUTUBE_API_BASE}/videos?part=snippet,statistics&id=${encodeURIComponent(chunkIds.join(','))}&key=${encodeURIComponent(apiKey)}`
+            )
+          )
+        );
+        const allVideos = chunkResults.flatMap((res) => (Array.isArray(res?.items) ? res.items : []));
+        const recentVideos = allVideos.slice(0, 25);
 
-        if (videos.length > 0) {
-          latestVideoViews = toNumberOrNull(videos[0]?.statistics?.viewCount);
-          latestVideoTitle = videos[0]?.snippet?.title || null;
-          latestVideoDate = videos[0]?.snippet?.publishedAt ? String(videos[0].snippet.publishedAt).slice(0, 10) : null;
-          latestVideos = videos.slice(0, 2).map((v) => ({
+        if (allVideos.length > 0) {
+          latestVideoViews = toNumberOrNull(allVideos[0]?.statistics?.viewCount);
+          latestVideoTitle = allVideos[0]?.snippet?.title || null;
+          latestVideoDate = allVideos[0]?.snippet?.publishedAt ? String(allVideos[0].snippet.publishedAt).slice(0, 10) : null;
+          const mapVideoSummary = (v) => ({
             id: v?.id || null,
+            title: v?.snippet?.title || null,
             url: v?.id ? `https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}` : null,
             thumbnail:
               v?.snippet?.thumbnails?.maxres?.url ||
+              v?.snippet?.thumbnails?.standard?.url ||
               v?.snippet?.thumbnails?.high?.url ||
               v?.snippet?.thumbnails?.medium?.url ||
               v?.snippet?.thumbnails?.default?.url ||
-              null
-          }));
+              null,
+            views: toNumberOrNull(v?.statistics?.viewCount),
+            likes: toNumberOrNull(v?.statistics?.likeCount),
+            comments: toNumberOrNull(v?.statistics?.commentCount)
+          });
+          latestVideos = allVideos.slice(0, 2).map(mapVideoSummary);
+          topVideos = [...allVideos]
+            .sort((a, b) => (toNumberOrNull(b?.statistics?.viewCount) ?? 0) - (toNumberOrNull(a?.statistics?.viewCount) ?? 0))
+            .slice(0, 3)
+            .map(mapVideoSummary);
 
-          videoSeries = [...videos].reverse().map((v) => {
+          videoSeries = [...recentVideos].reverse().map((v) => {
             const views = toNumberOrNull(v?.statistics?.viewCount) ?? 0;
             const likes = toNumberOrNull(v?.statistics?.likeCount) ?? 0;
             const comments = toNumberOrNull(v?.statistics?.commentCount) ?? 0;
@@ -249,6 +278,7 @@ async function getYouTubeData() {
         latestVideoDate
       },
       latestVideos,
+      topVideos,
       series: analyticsSeries.length > 0 ? analyticsSeries : videoSeries,
       seriesSource
     };
@@ -352,36 +382,93 @@ async function getInstagramData() {
       }
     }
 
-    const mediaRes = await fetchJson(
-      `${graphBase}/${encodeURIComponent(igUserId)}/media?fields=id,caption,media_type,media_product_type,permalink,thumbnail_url,media_url,timestamp,like_count,comments_count&limit=25`,
-      { headers: igHeaders }
-    );
-    const mediaItems = Array.isArray(mediaRes?.data) ? mediaRes.data : [];
+    const isTrustedGraphNextUrl = (rawNext) => {
+      if (typeof rawNext !== 'string' || !rawNext.trim()) return false;
+      try {
+        const parsed = new URL(rawNext);
+        return (
+          parsed.protocol === 'https:' &&
+          (parsed.hostname === 'graph.instagram.com' || parsed.hostname === 'graph.facebook.com')
+        );
+      } catch {
+        return false;
+      }
+    };
+
+    const mediaItems = [];
+    let nextMediaUrl = `${graphBase}/${encodeURIComponent(igUserId)}/media?fields=id,caption,media_type,media_product_type,permalink,thumbnail_url,media_url,timestamp,like_count,comments_count&limit=100`;
+    for (let page = 0; page < 2 && isTrustedGraphNextUrl(nextMediaUrl); page += 1) {
+      const mediaRes = await fetchJson(nextMediaUrl, { headers: igHeaders });
+      if (Array.isArray(mediaRes?.data)) {
+        mediaItems.push(...mediaRes.data);
+      }
+      nextMediaUrl = isTrustedGraphNextUrl(mediaRes?.paging?.next) ? mediaRes.paging.next : '';
+    }
     const reels = mediaItems.filter((m) => m.media_product_type === 'REELS' || m.media_type === 'VIDEO');
 
     let latestReelViews = null;
     let latestReelTitle = null;
     let latestReelDate = null;
     let latestReel = null;
+    let topReels = [];
 
     if (reels.length > 0) {
-      latestReelTitle = reels[0]?.caption ? String(reels[0].caption).split('\n')[0].slice(0, 60) : 'Latest Reel';
+      const fetchReelInsights = async (reel) => {
+        let views = null;
+        let shares = null;
+        try {
+          const mediaInsights = await fetchJson(
+            `${graphBase}/${encodeURIComponent(reel.id)}/insights?metric=views,shares`,
+            { headers: igHeaders }
+          );
+          const data = mediaInsights?.data || [];
+          views = toNumberOrNull(data.find((m) => m.name === 'views')?.values?.[0]?.value);
+          shares = toNumberOrNull(data.find((m) => m.name === 'shares')?.values?.[0]?.value);
+        } catch {
+          try {
+            const fallbackInsights = await fetchJson(
+              `${graphBase}/${encodeURIComponent(reel.id)}/insights?metric=views`,
+              { headers: igHeaders }
+            );
+            views = toNumberOrNull((fallbackInsights?.data || []).find((m) => m.name === 'views')?.values?.[0]?.value);
+          } catch {
+            views = null;
+          }
+        }
+        return {
+          id: reel?.id || null,
+          title: reel?.caption ? String(reel.caption).split('\n')[0].slice(0, 60) : 'Instagram Reel',
+          url: reel?.permalink || null,
+          thumbnail: reel?.thumbnail_url || reel?.media_url || null,
+          views,
+          likes: toNumberOrNull(reel?.like_count),
+          comments: toNumberOrNull(reel?.comments_count),
+          shares
+        };
+      };
+
+      const enrichedReels = [];
+      for (let i = 0; i < reels.length; i += 15) {
+        const batch = await Promise.all(reels.slice(i, i + 15).map(fetchReelInsights));
+        enrichedReels.push(...batch);
+      }
+      const firstReel = enrichedReels[0];
+      latestReelTitle = firstReel?.title || 'Latest Reel';
       latestReelDate = reels[0]?.timestamp ? String(reels[0].timestamp).slice(0, 10) : null;
       latestReel = {
-        id: reels[0]?.id || null,
-        url: reels[0]?.permalink || null,
-        thumbnail: reels[0]?.thumbnail_url || reels[0]?.media_url || null
+        id: firstReel?.id || null,
+        url: firstReel?.url || null,
+        thumbnail: firstReel?.thumbnail || null
       };
-      try {
-        const mediaInsights = await fetchJson(
-          `${graphBase}/${encodeURIComponent(reels[0].id)}/insights?metric=views`,
-          { headers: igHeaders }
-        );
-        const viewsObj = (mediaInsights?.data || []).find((m) => m.name === 'views');
-        latestReelViews = toNumberOrNull(viewsObj?.values?.[0]?.value);
-      } catch {
-        latestReelViews = null;
-      }
+      latestReelViews = firstReel?.views ?? null;
+
+      topReels = [...enrichedReels]
+        .sort((a, b) => {
+          const aScore = a.views ?? ((a.likes ?? 0) + (a.comments ?? 0));
+          const bScore = b.views ?? ((b.likes ?? 0) + (b.comments ?? 0));
+          return bScore - aScore;
+        })
+        .slice(0, 3);
     }
 
     const nowSec = Math.floor(Date.now() / 1000);
@@ -458,6 +545,7 @@ async function getInstagramData() {
         latestReelDate
       },
       latestReel,
+      topReels,
       series,
       seriesSource: series.length > 0 ? 'instagram_graph_api_insights' : null
     };

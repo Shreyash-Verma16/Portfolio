@@ -1532,6 +1532,294 @@
       pointer-events: none;
       z-index: 25;
     }
+
+    /* ── Latest Work Apple-Style Floating Pill Control & 3-Mode Showcase ── */
+    #latest-work {
+      overflow-x: clip;
+      overflow-y: visible;
+    }
+
+    .latest-work-heading {
+      perspective: 700px;
+    }
+
+    .lw-roll-word {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .lw-roll-mask {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+      line-height: 1.15;
+      padding-bottom: 0.04em;
+    }
+
+    .lw-roll-char {
+      display: inline-block;
+      transform-origin: center bottom;
+      will-change: transform, opacity;
+      transition:
+        transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.36s ease;
+    }
+
+    .lw-roll-char.is-entering {
+      opacity: 0;
+      transform: translateY(110%) rotateX(-40deg);
+      transition: none;
+    }
+
+    .lw-roll-char.is-leaving {
+      opacity: 0;
+      transform: translateY(-110%) rotateX(35deg);
+      transition:
+        transform 0.28s cubic-bezier(0.55, 0, 1, 0.45),
+        opacity 0.22s ease;
+    }
+
+    .latest-work-metrics {
+      width: 100%;
+      max-width: 264px;
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      align-items: center;
+      border-radius: 9999px;
+      background: rgba(244, 244, 245, 0.94);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow:
+        0 10px 24px -8px rgba(0, 0, 0, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      color: #09090b;
+      opacity: 0;
+      max-height: 0;
+      margin-top: 0;
+      padding: 0 12px;
+      overflow: hidden;
+      transform: translateY(-6px) scale(0.92);
+      pointer-events: none;
+      transition:
+        opacity 0.35s ease,
+        transform 0.48s cubic-bezier(0.34, 1.35, 0.64, 1),
+        max-height 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        margin-top 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        padding 0.35s ease;
+    }
+
+    .latest-work-metrics.is-visible {
+      opacity: 1;
+      max-height: 64px;
+      margin-top: 14px;
+      padding: 8px 12px;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .latest-work-metric-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-width: 0;
+      padding: 0 6px;
+    }
+
+    .latest-work-metric-item + .latest-work-metric-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 18%;
+      bottom: 18%;
+      width: 1px;
+      background: rgba(0, 0, 0, 0.09);
+    }
+
+    .latest-work-metric-val {
+      font-family: var(--font-mono, ui-monospace, monospace);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: #09090b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .latest-work-metric-lbl {
+      font-size: 8.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #52525b;
+      margin-top: 2px;
+    }
+
+    .latest-work-pill-wrap {
+      position: sticky;
+      bottom: 28px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: fit-content;
+      margin: 2.75rem auto 0;
+      min-height: 52px;
+      pointer-events: none;
+    }
+
+    .latest-work-pill {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 52px;
+      width: 118px;
+      padding: 0 20px;
+      border-radius: 9999px;
+      background: rgba(229, 229, 234, 0.9);
+      backdrop-filter: blur(26px) saturate(190%);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      box-shadow:
+        0 16px 38px -8px rgba(0, 0, 0, 0.18),
+        0 4px 12px -2px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      overflow: hidden;
+      pointer-events: auto;
+      will-change: transform, opacity, clip-path;
+      clip-path: inset(0 0 0 0 round 9999px);
+    }
+
+    .latest-work-dots {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      will-change: transform, opacity;
+    }
+
+    .latest-work-dot {
+      position: relative;
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border: 0;
+      border-radius: 9999px;
+      background: rgba(29, 29, 31, 0.28);
+      cursor: pointer;
+      overflow: hidden;
+      flex-shrink: 0;
+      transition: width 0.52s cubic-bezier(0.34, 1.35, 0.64, 1), background-color 0.25s ease;
+    }
+
+    .latest-work-dot:hover {
+      background: rgba(29, 29, 31, 0.48);
+    }
+
+    .latest-work-dot:focus-visible,
+    .latest-work-nav:focus-visible {
+      outline: 2px solid #18181b;
+      outline-offset: 3px;
+    }
+
+    .latest-work-dot.is-active {
+      width: 34px;
+      background: #1d1d1f;
+    }
+
+    .latest-work-nav {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 9999px;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      background: rgba(229, 229, 234, 0.9);
+      backdrop-filter: blur(26px) saturate(190%);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
+      color: #1d1d1f;
+      cursor: pointer;
+      pointer-events: auto;
+      will-change: transform, opacity;
+      box-shadow:
+        0 16px 38px -8px rgba(0, 0, 0, 0.18),
+        0 4px 12px -2px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      transition: transform 0.34s cubic-bezier(0.34, 1.45, 0.64, 1), background-color 0.22s ease;
+    }
+
+    .latest-work-nav:hover {
+      background: rgba(220, 220, 226, 0.98);
+      transform: scale(1.08);
+    }
+
+    .latest-work-nav:active {
+      transform: scale(0.92);
+    }
+
+    /* Active phone subtle highlight when synced with pill */
+    .latest-work-phone-card .iphone-pro-container {
+      transition: transform 0.62s cubic-bezier(0.34, 1.35, 0.64, 1), box-shadow 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      /* Stage 1: Compact 52x52 bubble ready to pop up with spring bounce */
+      .latest-work-pill-wrap:not(.is-revealed) .latest-work-pill {
+        opacity: 0;
+        transform: translateY(34px) scale(0.32);
+        clip-path: inset(0 33px 0 33px round 9999px);
+      }
+
+      .latest-work-pill-wrap:not(.is-revealed) .latest-work-dots {
+        opacity: 0;
+        transform: scale(0.55);
+      }
+
+      /* Left & Right buttons start tucked behind the pill */
+      .latest-work-pill-wrap:not(.is-revealed) .latest-work-nav--prev {
+        opacity: 0;
+        transform: translateX(64px) scale(0.55);
+        pointer-events: none;
+      }
+
+      .latest-work-pill-wrap:not(.is-revealed) .latest-work-nav--next {
+        opacity: 0;
+        transform: translateX(-64px) scale(0.55);
+        pointer-events: none;
+      }
+
+      /* Bouncy, ultra-smooth 3-stage spring choreography */
+      .latest-work-pill-wrap .latest-work-pill {
+        transition:
+          opacity 0.24s ease-out,
+          transform 0.58s cubic-bezier(0.34, 1.48, 0.64, 1),
+          clip-path 0.62s cubic-bezier(0.22, 1.18, 0.36, 1) 0.3s;
+      }
+
+      .latest-work-pill-wrap .latest-work-dots {
+        transition:
+          opacity 0.3s ease 0.46s,
+          transform 0.48s cubic-bezier(0.34, 1.4, 0.64, 1) 0.44s;
+      }
+
+      .latest-work-pill-wrap .latest-work-nav {
+        transition:
+          opacity 0.26s ease 0.4s,
+          transform 0.62s cubic-bezier(0.34, 1.52, 0.64, 1) 0.4s,
+          background-color 0.22s ease;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2387,7 +2675,7 @@
     <section
       id="latest-work"
       aria-label="Our Latest Work"
-      class="relative w-full bg-white text-zinc-950 py-14 sm:py-20 overflow-hidden"
+      class="relative w-full bg-white text-zinc-950 py-14 sm:py-20 overflow-x-clip"
     >
       <!-- Ambient + Scroll-Linked Geometric Background Shapes (2 unique shapes & colors) -->
       <div class="process-geo-bg" aria-hidden="true">
@@ -2434,14 +2722,14 @@
 
       <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-12 sm:mb-16">
-          <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-zinc-950">
+          <h2 id="latest-work-heading" class="latest-work-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-zinc-950">
             Our Latest Work
           </h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10 items-start">
           <!-- Phone 1: Latest YouTube Video -->
-          <div class="flex flex-col items-center">
+          <div class="flex flex-col items-center latest-work-phone-card" data-work-index="0">
             <a
               id="workPhoneYt1"
               href="#"
@@ -2458,18 +2746,21 @@
                     id="workThumbYt1"
                     src=""
                     alt="Latest YouTube video thumbnail"
-                    class="w-full h-full object-cover opacity-0 group-hover:scale-105 transition-all duration-700"
+                    class="w-full h-full object-cover object-center opacity-0 group-hover:scale-105 transition-all duration-700"
                     loading="lazy"
+                    decoding="async"
+                    referrerpolicy="no-referrer"
                   />
-                  <div class="absolute inset-0 flex items-center justify-center bg-black/25 group-hover:bg-black/10 transition-all duration-500 z-10">
-                    <div class="w-14 h-14 rounded-full bg-[#F7F2E7] text-[#09090b] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                  <div class="absolute inset-0 flex items-center justify-center bg-black/10 group-hover:bg-transparent transition-all duration-500 z-10">
+                    <div class="w-12 h-12 rounded-full bg-[#F7F2E7]/95 text-[#09090b] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
                       <svg class="w-5 h-5 ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M8 5v14l11-7z" />
                       </svg>
                     </div>
                   </div>
+                  <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/55 via-black/20 to-transparent pointer-events-none z-10" aria-hidden="true"></div>
                   <div class="absolute bottom-5 inset-x-4 z-20 flex items-center justify-between gap-2">
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-red-600 text-white shadow-sm">
+                    <span id="workBadge0" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-red-600 text-white shadow-sm">
                       <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
                       </svg>
@@ -2484,10 +2775,11 @@
                 </div>
               </div>
             </a>
+            <div id="workMetrics0" class="latest-work-metrics"></div>
           </div>
 
           <!-- Phone 2: 2nd Latest YouTube Video -->
-          <div class="flex flex-col items-center">
+          <div class="flex flex-col items-center latest-work-phone-card" data-work-index="1">
             <a
               id="workPhoneYt2"
               href="#"
@@ -2504,18 +2796,21 @@
                     id="workThumbYt2"
                     src=""
                     alt="Second latest YouTube video thumbnail"
-                    class="w-full h-full object-cover opacity-0 group-hover:scale-105 transition-all duration-700"
+                    class="w-full h-full object-cover object-center opacity-0 group-hover:scale-105 transition-all duration-700"
                     loading="lazy"
+                    decoding="async"
+                    referrerpolicy="no-referrer"
                   />
-                  <div class="absolute inset-0 flex items-center justify-center bg-black/25 group-hover:bg-black/10 transition-all duration-500 z-10">
-                    <div class="w-14 h-14 rounded-full bg-[#F7F2E7] text-[#09090b] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                  <div class="absolute inset-0 flex items-center justify-center bg-black/10 group-hover:bg-transparent transition-all duration-500 z-10">
+                    <div class="w-12 h-12 rounded-full bg-[#F7F2E7]/95 text-[#09090b] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
                       <svg class="w-5 h-5 ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M8 5v14l11-7z" />
                       </svg>
                     </div>
                   </div>
+                  <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/55 via-black/20 to-transparent pointer-events-none z-10" aria-hidden="true"></div>
                   <div class="absolute bottom-5 inset-x-4 z-20 flex items-center justify-between gap-2">
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-red-600 text-white shadow-sm">
+                    <span id="workBadge1" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-red-600 text-white shadow-sm">
                       <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
                       </svg>
@@ -2530,10 +2825,11 @@
                 </div>
               </div>
             </a>
+            <div id="workMetrics1" class="latest-work-metrics"></div>
           </div>
 
           <!-- Phone 3: Latest Instagram Reel -->
-          <div class="flex flex-col items-center">
+          <div class="flex flex-col items-center latest-work-phone-card" data-work-index="2">
             <a
               id="workPhoneIg1"
               href="#"
@@ -2550,18 +2846,21 @@
                     id="workThumbIg1"
                     src=""
                     alt="Latest Instagram reel thumbnail"
-                    class="w-full h-full object-cover opacity-0 group-hover:scale-105 transition-all duration-700"
+                    class="w-full h-full object-cover object-center opacity-0 group-hover:scale-105 transition-all duration-700"
                     loading="lazy"
+                    decoding="async"
+                    referrerpolicy="no-referrer"
                   />
-                  <div class="absolute inset-0 flex items-center justify-center bg-black/25 group-hover:bg-black/10 transition-all duration-500 z-10">
-                    <div class="w-14 h-14 rounded-full bg-[#F7F2E7] text-[#09090b] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                  <div class="absolute inset-0 flex items-center justify-center bg-black/10 group-hover:bg-transparent transition-all duration-500 z-10">
+                    <div class="w-12 h-12 rounded-full bg-[#F7F2E7]/95 text-[#09090b] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
                       <svg class="w-5 h-5 ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M8 5v14l11-7z" />
                       </svg>
                     </div>
                   </div>
+                  <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/55 via-black/20 to-transparent pointer-events-none z-10" aria-hidden="true"></div>
                   <div class="absolute bottom-5 inset-x-4 z-20 flex items-center justify-between gap-2">
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-gradient-to-r from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white shadow-sm">
+                    <span id="workBadge2" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-gradient-to-r from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white shadow-sm">
                       <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
                       </svg>
@@ -2576,8 +2875,68 @@
                 </div>
               </div>
             </a>
+            <div id="workMetrics2" class="latest-work-metrics"></div>
           </div>
         </div>
+      </div>
+
+      <!-- Apple-style Floating Pill Control (sticky within #latest-work, docks at section end) -->
+      <div
+        id="latest-work-pill-wrap"
+        class="latest-work-pill-wrap"
+        role="region"
+        aria-label="Latest work showcase controls"
+      >
+        <button
+          type="button"
+          id="latest-work-prev"
+          class="latest-work-nav latest-work-nav--prev"
+          aria-label="Previous slide"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+
+        <div class="latest-work-pill" role="tablist" aria-label="Select featured showcase">
+          <div class="latest-work-dots">
+            <button
+              type="button"
+              class="latest-work-dot is-active"
+              role="tab"
+              aria-selected="true"
+              aria-label="Our Latest Work"
+              data-dot-index="0"
+            ></button>
+            <button
+              type="button"
+              class="latest-work-dot"
+              role="tab"
+              aria-selected="false"
+              aria-label="My Best Performances on YouTube"
+              data-dot-index="1"
+            ></button>
+            <button
+              type="button"
+              class="latest-work-dot"
+              role="tab"
+              aria-selected="false"
+              aria-label="My Best Performances on Instagram"
+              data-dot-index="2"
+            ></button>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="latest-work-next"
+          class="latest-work-nav latest-work-nav--next"
+          aria-label="Next slide"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
       </div>
     </section>
 
@@ -3562,25 +3921,151 @@
         }
       }
 
-      function renderLatestWork(payload) {
-        if (!payload) return;
-        const setPhone = (linkId, imgId, item) => {
-          const linkEl = document.getElementById(linkId);
-          const imgEl = document.getElementById(imgId);
-          if (!linkEl || !imgEl || !item) return;
-          if (isSafeHttpsUrl(item.url)) {
+      function formatWorkMetric(val) {
+        if (val === null || val === undefined || Number.isNaN(Number(val))) return '—';
+        return formatCompact(Number(val));
+      }
+
+      function renderWorkMetricsBar(el, stats) {
+        if (!el) return;
+        el.replaceChildren();
+        if (!Array.isArray(stats) || stats.length === 0) {
+          el.classList.remove('is-visible');
+          return;
+        }
+        for (const stat of stats) {
+          const item = document.createElement('div');
+          item.className = 'latest-work-metric-item';
+          const val = document.createElement('span');
+          val.className = 'latest-work-metric-val';
+          val.textContent = stat.value;
+          const lbl = document.createElement('span');
+          lbl.className = 'latest-work-metric-lbl';
+          lbl.textContent = stat.label;
+          item.append(val, lbl);
+          el.appendChild(item);
+        }
+        el.classList.add('is-visible');
+      }
+
+      function setPhoneBadge(badgeEl, platform) {
+        if (!badgeEl) return;
+        const isYt = platform === 'youtube';
+        badgeEl.className = isYt
+          ? 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-red-600 text-white shadow-sm'
+          : 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-gradient-to-r from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white shadow-sm';
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('class', 'w-3.5 h-3.5');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'currentColor');
+        svg.setAttribute('aria-hidden', 'true');
+        const path = document.createElementNS(svgNS, 'path');
+        path.setAttribute(
+          'd',
+          isYt
+            ? 'M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z'
+            : 'M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z'
+        );
+        svg.appendChild(path);
+        badgeEl.replaceChildren(svg, document.createTextNode(isYt ? ' YouTube' : ' Instagram'));
+      }
+
+      function renderLatestWork(payload, mode = window.__latestWorkMode ?? 0) {
+        if (payload) {
+          window.__latestWorkPayload = payload;
+        }
+        const data = payload || window.__latestWorkPayload;
+        if (!data) return;
+
+        const phoneSlots = [
+          { linkId: 'workPhoneYt1', imgId: 'workThumbYt1', metricsId: 'workMetrics0', badgeId: 'workBadge0' },
+          { linkId: 'workPhoneYt2', imgId: 'workThumbYt2', metricsId: 'workMetrics1', badgeId: 'workBadge1' },
+          { linkId: 'workPhoneIg1', imgId: 'workThumbIg1', metricsId: 'workMetrics2', badgeId: 'workBadge2' },
+        ];
+
+        const ytLatest = Array.isArray(data.youtube?.latestVideos) ? data.youtube.latestVideos : [];
+        const ytTop = Array.isArray(data.youtube?.topVideos) && data.youtube.topVideos.length > 0
+          ? data.youtube.topVideos
+          : ytLatest;
+        const igTop = Array.isArray(data.instagram?.topReels) && data.instagram.topReels.length > 0
+          ? data.instagram.topReels
+          : (data.instagram?.latestReel ? [data.instagram.latestReel] : []);
+
+        const items = mode === 1
+          ? [
+              { item: ytTop[0], platform: 'youtube' },
+              { item: ytTop[1], platform: 'youtube' },
+              { item: ytTop[2], platform: 'youtube' },
+            ]
+          : mode === 2
+            ? [
+                { item: igTop[0], platform: 'instagram' },
+                { item: igTop[1], platform: 'instagram' },
+                { item: igTop[2], platform: 'instagram' },
+              ]
+            : [
+                { item: ytLatest[0], platform: 'youtube' },
+                { item: ytLatest[1], platform: 'youtube' },
+                { item: data.instagram?.latestReel, platform: 'instagram' },
+              ];
+
+        phoneSlots.forEach((slot, idx) => {
+          const linkEl = document.getElementById(slot.linkId);
+          const imgEl = document.getElementById(slot.imgId);
+          const metricsEl = document.getElementById(slot.metricsId);
+          const badgeEl = document.getElementById(slot.badgeId);
+          const entry = items[idx];
+          const item = entry?.item;
+
+          setPhoneBadge(badgeEl, entry?.platform || 'youtube');
+
+          if (linkEl && item && isSafeHttpsUrl(item.url)) {
             linkEl.href = item.url;
+            if (item.title) {
+              linkEl.setAttribute('aria-label', `Watch ${item.title}`);
+            }
+          } else if (linkEl) {
+            linkEl.href = '#';
           }
-          if (isSafeHttpsUrl(item.thumbnail)) {
+
+          if (imgEl && item && isSafeHttpsUrl(item.thumbnail)) {
+            imgEl.alt = item.title ? `${item.title} thumbnail` : 'Featured work thumbnail';
+            imgEl.onerror = () => {
+              if (imgEl.src.includes('/maxresdefault.jpg')) {
+                imgEl.src = imgEl.src.replace('/maxresdefault.jpg', '/hqdefault.jpg');
+                return;
+              }
+              imgEl.onerror = null;
+            };
             imgEl.src = item.thumbnail;
             imgEl.classList.remove('opacity-0');
+          } else if (imgEl) {
+            imgEl.onerror = null;
+            imgEl.removeAttribute('src');
+            imgEl.classList.add('opacity-0');
           }
-        };
-        const ytVideos = Array.isArray(payload.youtube?.latestVideos) ? payload.youtube.latestVideos : [];
-        setPhone('workPhoneYt1', 'workThumbYt1', ytVideos[0]);
-        setPhone('workPhoneYt2', 'workThumbYt2', ytVideos[1]);
-        setPhone('workPhoneIg1', 'workThumbIg1', payload.instagram?.latestReel);
+
+          if (mode === 1 && item) {
+            const ytStats = [{ label: 'Views', value: formatWorkMetric(item.views) }];
+            if (item.likes !== null && item.likes !== undefined) {
+              ytStats.push({ label: 'Likes', value: formatWorkMetric(item.likes) });
+            }
+            ytStats.push({ label: 'Comments', value: formatWorkMetric(item.comments) });
+            renderWorkMetricsBar(metricsEl, ytStats);
+          } else if (mode === 2 && item) {
+            renderWorkMetricsBar(metricsEl, [
+              { label: 'Views', value: formatWorkMetric(item.views) },
+              { label: 'Likes', value: formatWorkMetric(item.likes) },
+              { label: 'Comments', value: formatWorkMetric(item.comments) },
+              { label: 'Shares', value: formatWorkMetric(item.shares) },
+            ]);
+          } else {
+            renderWorkMetricsBar(metricsEl, null);
+          }
+        });
       }
+      window.__renderLatestWorkView = renderLatestWork;
 
       document.querySelectorAll('.platform-tab').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -4422,6 +4907,167 @@
           closingTarget.done = true;
         }
       });
+    })();
+
+    /* ── Page 4 (#latest-work) Apple-Style Pill Reveal & 3-Mode Showcase Controller ── */
+    (() => {
+      const section = document.getElementById('latest-work');
+      const heading = document.getElementById('latest-work-heading');
+      const wrap = document.getElementById('latest-work-pill-wrap');
+      const prevBtn = document.getElementById('latest-work-prev');
+      const nextBtn = document.getElementById('latest-work-next');
+      if (!section || !heading || !wrap || !prevBtn || !nextBtn) return;
+
+      const dots = Array.from(wrap.querySelectorAll('.latest-work-dot'));
+      if (!dots.length) return;
+
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const MODES = [
+        { title: 'Our Latest Work' },
+        { title: 'My Best Performances on YouTube' },
+        { title: 'My Best Performances on Instagram' },
+      ];
+
+      let activeMode = 0;
+      let isRevealed = false;
+      let rollSwapTimer = null;
+
+      const buildRollHeading = (text, { startEntering = false } = {}) => {
+        const sr = document.createElement('span');
+        sr.className = 'sr-only';
+        sr.textContent = text;
+
+        const visual = document.createElement('span');
+        visual.setAttribute('aria-hidden', 'true');
+
+        const chars = [];
+        let charIndex = 0;
+        const words = text.split(' ');
+        words.forEach((word, wIdx) => {
+          const wordSpan = document.createElement('span');
+          wordSpan.className = 'lw-roll-word';
+
+          for (const ch of word) {
+            const mask = document.createElement('span');
+            mask.className = 'lw-roll-mask';
+            const span = document.createElement('span');
+            span.className = startEntering ? 'lw-roll-char is-entering' : 'lw-roll-char';
+            span.textContent = ch;
+            span.style.transitionDelay = `${Math.min(charIndex * 18, 420)}ms`;
+            charIndex += 1;
+            mask.appendChild(span);
+            wordSpan.appendChild(mask);
+            chars.push(span);
+          }
+
+          visual.appendChild(wordSpan);
+          if (wIdx < words.length - 1) {
+            visual.appendChild(document.createTextNode(' '));
+          }
+        });
+
+        heading.replaceChildren(sr, visual);
+        return chars;
+      };
+
+      const setHeadingRoll = (nextText, animate = true) => {
+        if (rollSwapTimer) {
+          window.clearTimeout(rollSwapTimer);
+          rollSwapTimer = null;
+        }
+
+        if (!animate || reducedMotionQuery.matches) {
+          heading.textContent = nextText;
+          return;
+        }
+
+        const currentChars = Array.from(heading.querySelectorAll('.lw-roll-char'));
+        const renderIncoming = () => {
+          const incomingChars = buildRollHeading(nextText, { startEntering: true });
+          void heading.offsetWidth;
+          window.requestAnimationFrame(() => {
+            incomingChars.forEach((ch) => ch.classList.remove('is-entering'));
+          });
+        };
+
+        if (currentChars.length === 0) {
+          // First time splitting existing plain text before rolling out
+          const seedChars = buildRollHeading(heading.textContent.trim().replace(/\s+/g, ' '), { startEntering: false });
+          void heading.offsetWidth;
+          seedChars.forEach((ch, idx) => {
+            ch.style.transitionDelay = `${Math.min(idx * 8, 180)}ms`;
+            ch.classList.add('is-leaving');
+          });
+          rollSwapTimer = window.setTimeout(renderIncoming, 260);
+        } else {
+          currentChars.forEach((ch, idx) => {
+            ch.style.transitionDelay = `${Math.min(idx * 8, 180)}ms`;
+            ch.classList.add('is-leaving');
+          });
+          rollSwapTimer = window.setTimeout(renderIncoming, 260);
+        }
+      };
+
+      const applyMode = (nextIndex, { animateHeading = true } = {}) => {
+        const prevMode = activeMode;
+        activeMode = ((nextIndex % MODES.length) + MODES.length) % MODES.length;
+        window.__latestWorkMode = activeMode;
+        const mode = MODES[activeMode];
+
+        dots.forEach((dot, idx) => {
+          const active = idx === activeMode;
+          dot.classList.toggle('is-active', active);
+          dot.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        if (animateHeading && prevMode !== activeMode) {
+          setHeadingRoll(mode.title, true);
+        } else if (!animateHeading) {
+          setHeadingRoll(mode.title, false);
+        }
+
+        if (typeof window.__renderLatestWorkView === 'function') {
+          window.__renderLatestWorkView(null, activeMode);
+        }
+      };
+
+      dots.forEach((dot, idx) => {
+        dot.addEventListener('click', () => applyMode(idx));
+      });
+
+      prevBtn.addEventListener('click', () => applyMode(activeMode - 1));
+      nextBtn.addEventListener('click', () => applyMode(activeMode + 1));
+
+      const reveal = () => {
+        if (isRevealed) return;
+        isRevealed = true;
+
+        if (reducedMotionQuery.matches) {
+          wrap.classList.add('is-revealed');
+          applyMode(0, { animateHeading: false });
+          return;
+        }
+
+        window.setTimeout(() => {
+          wrap.classList.add('is-revealed');
+          applyMode(0, { animateHeading: false });
+        }, 120);
+      };
+
+      if (reducedMotionQuery.matches || !('IntersectionObserver' in window)) {
+        reveal();
+      } else {
+        const obs = new IntersectionObserver(
+          (entries, observer) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+              observer.disconnect();
+              reveal();
+            }
+          },
+          { rootMargin: '0px', threshold: 0.42 }
+        );
+        obs.observe(section);
+      }
     })();
   </script>
 </body>
