@@ -52,7 +52,7 @@
     }
 
     @layer components {
-      /* Ambient Concentric Ripple Gradient + Diagonal Micro-Dot Overlay */
+      /* Dual Background Layers: Pure Black + Shader on Hero/#connect, Concentric Ripple in Middle */
       .ambient-bg {
         position: fixed;
         inset: 0;
@@ -60,12 +60,33 @@
         overflow: hidden;
         pointer-events: none;
         isolation: isolate;
+        background-color: #000000;
+      }
+
+      .ambient-ripple-layer {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+        opacity: 0;
         background: radial-gradient(
           circle at 50% 50% var(--in-oklab),
           var(--bg-core-inner) 0%,
           var(--bg-core-outer) 42%,
           color-mix(in oklab, var(--bg-slate-mid) 45%, var(--bg-core-outer)) 78%,
           color-mix(in oklab, var(--bg-lavender-edge) 22%, var(--bg-core-outer)) 100%
+        );
+      }
+
+      .ambient-ripple-layer::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        background: radial-gradient(
+          ellipse at center,
+          transparent 52%,
+          rgb(12 13 18 / 0.65) 100%
         );
       }
 
@@ -106,15 +127,15 @@
         background-size: calc(var(--dot-step) * 2) calc(var(--dot-step) * 2);
       }
 
-      .ambient-bg::after {
-        content: "";
+      .ambient-shader-bg {
         position: absolute;
         inset: 0;
-        background: radial-gradient(
-          ellipse at center,
-          transparent 52%,
-          rgb(12 13 18 / 0.65) 100%
-        );
+        z-index: 1;
+        inline-size: 100%;
+        block-size: 100%;
+        display: block;
+        pointer-events: none;
+        opacity: 0;
       }
 
       /* Navigation Bar */
@@ -1058,6 +1079,7 @@
         font-weight: 700;
         letter-spacing: -0.03em;
         line-height: 1.15;
+        text-shadow: 0 2px 24px rgb(8 9 13 / 0.65);
       }
 
       .closing-phrase {
@@ -1581,10 +1603,13 @@
   </style>
 </head>
 <body>
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="ambient-ring"></div>
-    <div class="ambient-ring ambient-ring--delayed"></div>
-    <div class="ambient-dots"></div>
+  <div class="ambient-bg" id="ambient-bg" aria-hidden="true">
+    <div class="ambient-ripple-layer">
+      <div class="ambient-ring"></div>
+      <div class="ambient-ring ambient-ring--delayed"></div>
+      <div class="ambient-dots"></div>
+    </div>
+    <canvas class="ambient-shader-bg" id="ambient-shader-canvas"></canvas>
   </div>
 
   <header class="site-header" id="site-header">
@@ -2459,6 +2484,442 @@
       } else if (closingSection) {
         startClosingLoop();
       }
+    })();
+
+    // Option 3 Bookend Background Controller (Hero + #connect Corner Reveal, 20s Lifecycle, Calm Ripple in Middle)
+    (() => {
+      const container = document.getElementById('ambient-bg');
+      const rippleLayer = container ? container.querySelector('.ambient-ripple-layer') : null;
+      const canvas = document.getElementById('ambient-shader-canvas');
+      const heroSection = document.getElementById('intro-stage');
+      const closingSection = document.getElementById('connect');
+      if (!container || !canvas) return;
+
+      const gl = canvas.getContext('webgl', {
+        antialias: true,
+        alpha: true,
+        premultipliedAlpha: true,
+        powerPreference: 'high-performance'
+      });
+      if (!gl) return;
+
+      const vertexShaderSource = `
+        attribute vec2 a_position;
+        varying vec2 v_uv;
+
+        void main() {
+          v_uv = a_position;
+          gl_Position = vec4(a_position, 0.0, 1.0);
+        }
+      `;
+
+      const fragmentShaderSource = `
+        precision highp float;
+
+        varying vec2 v_uv;
+        uniform float u_time;
+        uniform vec2 u_resolution;
+        uniform float u_entry;
+        uniform float u_exit;
+
+        const float PI = 3.14159265359;
+        const float TWO_PI = 6.28318530718;
+
+        const float LOOP_DURATION = 5.0;
+        const float GRID_DENSITY  = 54.0;
+        const float WAVE_FREQ     = 2.42;
+
+        const mat2 ROT45     = mat2( 0.70710678, -0.70710678,  0.70710678,  0.70710678);
+        const mat2 INV_ROT45 = mat2( 0.70710678,  0.70710678, -0.70710678,  0.70710678);
+
+        void getWaveState(float theta, out float alpha, out float phi) {
+          float c = cos(theta + 0.16) + 0.36;
+          float shaped = (2.6 * c) / sqrt(1.0 + 6.76 * c * c);
+          alpha = PI * 0.5 - (PI * 0.25) * shaped;
+
+          phi = (theta - PI - 0.05)
+              + 2.85 * sin(theta + 0.05)
+              - 0.50 * sin(2.0 * theta + 0.75);
+        }
+
+        float evalWaveField(vec2 uv, float theta, float alpha, float phi, float phaseOffset) {
+          float r2 = dot(uv, uv);
+          vec2 p = uv * (1.0 + 0.13 * r2);
+
+          vec2 n = vec2(cos(alpha), sin(alpha));
+          vec2 t = vec2(-sin(alpha), cos(alpha));
+
+          float along = dot(p, n);
+          float across = dot(p, t);
+
+          float bend = 0.23 * sin(across * 2.25 + theta + 0.55)
+                     + 0.14 * cos(across * 3.40 - 2.0 * theta + along * 1.35)
+                     + 0.11 * sin(p.x * 2.6 - p.y * 2.3 + theta - 0.4);
+
+          float edgePinch = 0.16 * smoothstep(0.35, 1.0, p.x) * sin(p.y * 3.1 - theta * 2.0 + 0.8);
+
+          float wavePhase = WAVE_FREQ * (along + bend + edgePinch) - phi + phaseOffset;
+          float baseCos = 0.5 + 0.5 * cos(wavePhase);
+
+          float core = pow(baseCos, 2.35);
+          float sheen = pow(baseCos, 1.25) * 0.16;
+
+          return clamp(core * 0.92 + sheen, 0.0, 1.0);
+        }
+
+        float sampleHalftoneChannel(
+          vec2 uvWave,
+          vec2 waveToDotsRatio,
+          vec2 gridPos,
+          vec2 subpixelOffset,
+          vec2 macroDispersion,
+          float phaseOffset,
+          float theta,
+          float alpha,
+          float phi,
+          float minDim,
+          out float smoothLum
+        ) {
+          vec2 shiftedGrid = gridPos + subpixelOffset;
+          vec2 cellId = floor(shiftedGrid);
+          vec2 cellLocal = fract(shiftedGrid) - 0.5;
+
+          vec2 cellCenterDots = INV_ROT45 * ((cellId + 0.5 - subpixelOffset) / GRID_DENSITY);
+          vec2 cellCenterWave = cellCenterDots * waveToDotsRatio;
+
+          float val = evalWaveField(cellCenterWave + macroDispersion, theta, alpha, phi, phaseOffset);
+          smoothLum = evalWaveField(uvWave + macroDispersion, theta, alpha, phi, phaseOffset);
+
+          float dist = length(cellLocal);
+          float radius = mix(0.05, 0.435, pow(val, 0.72));
+
+          float aa = max(0.085, (GRID_DENSITY / minDim) * 1.45);
+          float dotMask = smoothstep(radius + aa, radius - aa, dist);
+
+          return dotMask * pow(val, 0.88) * 0.94 + smoothLum * 0.105;
+        }
+
+        void main() {
+          // Smooth corner reveal & 20s exit from bottom-left corner (-1, -1) -> top-right (+1, +1)
+          vec2 fromCorner = (v_uv - vec2(-1.0, -1.0)) * 0.5;
+          float cornerDist = length(fromCorner) * 0.70710678;
+          float edgeWave = 0.04 * sin(v_uv.x * 3.2 - v_uv.y * 2.8 + u_time * 1.4);
+
+          float entryFront = mix(-0.35, 1.32, u_entry);
+          float entryMask = 1.0 - smoothstep(entryFront - 0.28, entryFront + 0.04, cornerDist + edgeWave);
+
+          float exitFront = mix(-0.38, 1.28, u_exit);
+          float exitMask = smoothstep(exitFront - 0.04, exitFront + 0.30, cornerDist + edgeWave);
+
+          float visibility = entryMask * exitMask;
+          if (visibility <= 0.001) {
+            gl_FragColor = vec4(0.0);
+            return;
+          }
+
+          float minDim = max(min(u_resolution.x, u_resolution.y), 1.0);
+          vec2 aspect = u_resolution / minDim;
+          vec2 waveScale = mix(vec2(1.0), aspect, 0.45);
+          vec2 waveToDotsRatio = waveScale / aspect;
+
+          vec2 uvDots = v_uv * aspect;
+          vec2 uvWave = v_uv * waveScale;
+
+          float theta = mod(u_time, LOOP_DURATION) / LOOP_DURATION * TWO_PI;
+
+          float alpha, phi;
+          getWaveState(theta, alpha, phi);
+
+          vec2 gridPos = ROT45 * uvDots * GRID_DENSITY;
+
+          vec2 waveNormal = vec2(cos(alpha), sin(alpha));
+          vec2 dispVec = uvWave * 0.042 + waveNormal * 0.028;
+
+          vec2 offR = vec2(-0.16,  0.10);
+          vec2 offG = vec2( 0.00, -0.15);
+          vec2 offB = vec2( 0.16,  0.10);
+
+          float lumR, lumG, lumB;
+          float dotR = sampleHalftoneChannel(uvWave, waveToDotsRatio, gridPos, offR, -dispVec * 0.85, -0.20, theta, alpha, phi, minDim, lumR);
+          float dotG = sampleHalftoneChannel(uvWave, waveToDotsRatio, gridPos, offG,  vec2(0.0),       0.00, theta, alpha, phi, minDim, lumG);
+          float dotB = sampleHalftoneChannel(uvWave, waveToDotsRatio, gridPos, offB,  dispVec * 1.35,  0.30, theta, alpha, phi, minDim, lumB);
+
+          vec3 halftoneRGB = vec3(dotR, dotG, dotB);
+
+          float avg = (halftoneRGB.r + halftoneRGB.g + halftoneRGB.b) / 3.0;
+          vec3 chromaDiff = halftoneRGB - vec3(avg);
+          halftoneRGB = vec3(avg) + chromaDiff * 1.38;
+
+          float blueFringe = max(0.0, lumB - lumR) * smoothstep(0.55, 0.08, lumG);
+          halftoneRGB += vec3(0.06, 0.10, 0.34) * blueFringe * 0.65;
+
+          vec3 finalColor = max(halftoneRGB, 0.0) * vec3(0.78, 0.80, 0.86);
+
+          gl_FragColor = vec4(finalColor * visibility, visibility);
+        }
+      `;
+
+      function compileShader(type, source) {
+        const shader = gl.createShader(type);
+        if (!shader) return null;
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+          console.error('Shader compile error:', gl.getShaderInfoLog(shader));
+          gl.deleteShader(shader);
+          return null;
+        }
+        return shader;
+      }
+
+      const vShader = compileShader(gl.VERTEX_SHADER, vertexShaderSource);
+      const fShader = compileShader(gl.FRAGMENT_SHADER, fragmentShaderSource);
+      if (!vShader || !fShader) return;
+
+      const program = gl.createProgram();
+      if (!program) return;
+      gl.attachShader(program, vShader);
+      gl.attachShader(program, fShader);
+      gl.linkProgram(program);
+
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        console.error('Program link error:', gl.getProgramInfoLog(program));
+        return;
+      }
+
+      gl.useProgram(program);
+
+      const buffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.bufferData(
+        gl.ARRAY_BUFFER,
+        new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
+        gl.STATIC_DRAW
+      );
+
+      const posLoc = gl.getAttribLocation(program, 'a_position');
+      gl.enableVertexAttribArray(posLoc);
+      gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+      const timeLoc = gl.getUniformLocation(program, 'u_time');
+      const resLoc = gl.getUniformLocation(program, 'u_resolution');
+      const entryLoc = gl.getUniformLocation(program, 'u_entry');
+      const exitLoc = gl.getUniformLocation(program, 'u_exit');
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        const width = Math.max(1, Math.round(rect.width * dpr));
+        const height = Math.max(1, Math.round(rect.height * dpr));
+        if (canvas.width !== width || canvas.height !== height) {
+          canvas.width = width;
+          canvas.height = height;
+          gl.viewport(0, 0, width, height);
+        }
+      }
+
+      const DURATION_SEC = 20.0;
+      const ENTRY_SEC = 2.0;
+      const EXIT_START_SEC = 17.8;
+      const EXIT_SEC = DURATION_SEC - EXIT_START_SEC;
+      const INITIAL_PHASE_OFFSET = 0.85;
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      const heroRun = { active: false, completed: false, elapsed: 0, lastFrameTime: 0 };
+      const connectRun = { active: false, completed: false, elapsed: 0, lastFrameTime: 0 };
+
+      let rafId = 0;
+      let resizeRafId = 0;
+      let scrollRafId = 0;
+
+      function clamp01(val) {
+        return Math.min(1, Math.max(0, val));
+      }
+
+      function easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
+      }
+
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function getZoneWeights() {
+        const vh = Math.max(window.innerHeight, 1);
+        let heroWeight = 0;
+        if (heroSection) {
+          const heroRect = heroSection.getBoundingClientRect();
+          heroWeight = clamp01((heroRect.bottom - vh * 0.15) / (vh * 0.6));
+        }
+
+        let connectWeight = 0;
+        if (closingSection) {
+          const connectRect = closingSection.getBoundingClientRect();
+          connectWeight = clamp01((vh - connectRect.top) / (vh * 0.65));
+        }
+
+        return { heroWeight, connectWeight };
+      }
+
+      function getActiveZone(now) {
+        const { heroWeight, connectWeight } = getZoneWeights();
+        const bookendWeight = Math.max(heroWeight, connectWeight);
+
+        if (rippleLayer) {
+          rippleLayer.style.opacity = (1 - bookendWeight).toFixed(3);
+        }
+
+        if (heroWeight <= 0.01) {
+          heroRun.active = false;
+          heroRun.completed = false;
+          heroRun.elapsed = 0;
+        } else if (heroWeight > 0.12 && !heroRun.active && !heroRun.completed) {
+          // Wait until opening fade-in begins (or start immediately if wave is already active)
+          if (document.body.classList.contains('is-wave-active')) {
+            heroRun.active = true;
+            heroRun.elapsed = 0;
+            heroRun.lastFrameTime = now;
+          }
+        }
+
+        if (connectWeight <= 0.01) {
+          connectRun.active = false;
+          connectRun.completed = false;
+          connectRun.elapsed = 0;
+        } else if (connectWeight > 0.12 && !connectRun.active && !connectRun.completed) {
+          document.body.classList.add('is-wave-active');
+          connectRun.active = true;
+          connectRun.elapsed = 0;
+          connectRun.lastFrameTime = now;
+        }
+
+        if (connectWeight >= heroWeight && connectWeight > 0.01) {
+          return { zone: connectRun, weight: connectWeight };
+        }
+        if (heroWeight > 0.01) {
+          return { zone: heroRun, weight: heroWeight };
+        }
+        return { zone: null, weight: 0 };
+      }
+
+      function drawState(elapsedSec, entryProgress, exitProgress) {
+        gl.uniform1f(timeLoc, elapsedSec + INITIAL_PHASE_OFFSET);
+        gl.uniform2f(resLoc, canvas.width, canvas.height);
+        gl.uniform1f(entryLoc, entryProgress);
+        gl.uniform1f(exitLoc, exitProgress);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+      }
+
+      function syncFrame(now) {
+        rafId = 0;
+        if (document.hidden || reducedMotionQuery.matches) return;
+
+        const { zone, weight } = getActiveZone(now);
+        if (!zone || !zone.active || zone.completed || weight <= 0.005) {
+          canvas.style.opacity = '0';
+          return;
+        }
+
+        const dt = zone.lastFrameTime ? Math.min(0.1, (now - zone.lastFrameTime) / 1000) : 0;
+        zone.lastFrameTime = now;
+        zone.elapsed += dt;
+
+        if (zone.elapsed >= DURATION_SEC) {
+          zone.elapsed = DURATION_SEC;
+          zone.active = false;
+          zone.completed = true;
+          drawState(zone.elapsed, 1.0, 1.0);
+          canvas.style.opacity = '0';
+          return;
+        }
+
+        const entryProgress = easeOutCubic(clamp01(zone.elapsed / ENTRY_SEC));
+        const exitProgress = zone.elapsed > EXIT_START_SEC
+          ? easeInOutCubic(clamp01((zone.elapsed - EXIT_START_SEC) / EXIT_SEC))
+          : 0.0;
+
+        canvas.style.opacity = weight.toFixed(3);
+        drawState(zone.elapsed, entryProgress, exitProgress);
+        rafId = requestAnimationFrame(syncFrame);
+      }
+
+      function kickLoop() {
+        if (reducedMotionQuery.matches) {
+          const { heroWeight, connectWeight } = getZoneWeights();
+          if (rippleLayer) {
+            rippleLayer.style.opacity = (1 - Math.max(heroWeight, connectWeight)).toFixed(3);
+          }
+          canvas.style.opacity = '0';
+          return;
+        }
+        const now = performance.now();
+        const { zone, weight } = getActiveZone(now);
+        if (zone && zone.active && !zone.completed && weight > 0.005) {
+          zone.lastFrameTime = now;
+          if (!rafId && !document.hidden) {
+            rafId = requestAnimationFrame(syncFrame);
+          }
+        } else {
+          canvas.style.opacity = '0';
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+        }
+      }
+
+      // Hook into the opening wave trigger so Hero corner reveal starts right as wave becomes visible
+      if (window.location.hash === '#connect') {
+        document.body.classList.add('is-wave-active');
+      } else {
+        window.setTimeout(() => {
+          kickLoop();
+        }, 620);
+      }
+
+      window.addEventListener('scroll', () => {
+        if (scrollRafId) return;
+        scrollRafId = requestAnimationFrame(() => {
+          scrollRafId = 0;
+          kickLoop();
+        });
+      }, { passive: true });
+
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(() => {
+          if (resizeRafId) return;
+          resizeRafId = requestAnimationFrame(() => {
+            resizeRafId = 0;
+            resize();
+            kickLoop();
+          });
+        }).observe(container);
+      } else {
+        window.addEventListener('resize', () => {
+          resize();
+          kickLoop();
+        });
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+        } else {
+          kickLoop();
+        }
+      });
+
+      if (typeof reducedMotionQuery.addEventListener === 'function') {
+        reducedMotionQuery.addEventListener('change', () => {
+          kickLoop();
+        });
+      }
+
+      resize();
+      kickLoop();
     })();
   </script>
 </body>
