@@ -11,10 +11,10 @@ Personal portfolio showcasing my work as a **software developer**, **tech conten
 
 | Route | Experience | Key Highlights |
 | :--- | :--- | :--- |
-| `index.html` | **Gateway** | Animated 3D flipping logo splash screen and holographic pedestal selector. |
-| `developer.html` | **Developer** | Pure CSS/JS portfolio with staggered text-roll hero, CBSE/RATM academics, 8-card **Proof of Work** arc carousel, and orbital tech/AI stack. |
-| `creator.html` | **Creator** | Glitch-scramble hero, 5-step creation workflow, live **Creator Analytics** (`GET /api/analytics` + Chart.js), **Our Latest Work** mockups, and 2D physics CTA. |
-| `person.html` | **Person** | Magnetic silk-wave canvas, Dynamic Island nav, interactive 4-tab hobbies stage, values/principles, and Formspree contact form. |
+| `index.html` (`Code/index.html`) | **Gateway** | Animated 3D flipping logo splash screen and holographic pedestal selector. |
+| `developer.html` (`Code/developer.html`) | **Developer** | Pure CSS/JS portfolio with staggered text-roll hero, CBSE/RATM academics, 8-card **Proof of Work** arc carousel, and orbital tech/AI stack. |
+| `creator.html` (`Code/creator.html`) | **Creator** | Glitch-scramble hero, 5-step creation workflow, live **Creator Analytics** (`GET /api/analytics` + Chart.js), **Our Latest Work** mockups, and 2D physics CTA. |
+| `person.html` (`Code/person.html`) | **Person** | Interactive kinetic typography (hover morphing + 240 Hz spring drag), **A Few Things About Me**, **Things I Love** showcase carousel, **Failure from me**, **Who Inspire me the most**, and **Still Becoming** colliding-particle ending + **Let's Work** dialog. |
 
 ---
 
@@ -22,15 +22,14 @@ Personal portfolio showcasing my work as a **software developer**, **tech conten
 
 ```mermaid
 flowchart LR
-    GW["index.html (Gateway)"] --> DEV["developer.html"] & CRE["creator.html"] & PER["person.html"]
+    GW["Code/index.html (Gateway)"] --> DEV["Code/developer.html"] & CRE["Code/creator.html"] & PER["Code/person.html"]
     CRE -- "GET /api/analytics" --> SEC["api/_security.js"] --> API["api/analytics.js"]
     API --> YT["YouTube Data v3 & Analytics v2"] & IG["Instagram Graph v21.0"]
-    PER -- "POST" --> FS["Formspree"]
 ```
 
-- **Frontend:** HTML5, CSS3 (`@layer`, `in oklab`, Popover API), Vanilla JS, Tailwind CSS CDN (`index.html`, `creator.html`, `person.html`), Chart.js `4.4.1` (`creator.html`), Font Awesome `6.5.1` (`index.html`, `person.html`).
-- **Backend & Security:** Node.js `v20+` (zero npm dependencies), Vercel Serverless Function ([api/analytics.js](api/analytics.js)), origin-allowlist CORS, 30 req/min IP rate limiter, secret redaction ([api/_security.js](api/_security.js)), and strict CSP/HSTS headers ([vercel.json](vercel.json)).
-- **Hosting:** Vercel serves static files + `/api/analytics`; GitHub Pages serves static pages only (`/api/analytics` shows `Unavailable` there).
+- **Frontend:** HTML5, CSS3 (`@layer`, `in oklab`, `linear()` spring easing, Popover & Dialog APIs), Vanilla JS, Tailwind CSS CDN (`Code/index.html`, `Code/creator.html`), Chart.js `4.4.1` (`Code/creator.html`), Font Awesome `6.5.1` (`Code/index.html`).
+- **Backend & Security:** Node.js `v20+` (zero npm dependencies), Vercel Serverless Function ([api/analytics.js](api/analytics.js)), origin-allowlist CORS, 30 req/min IP rate limiter, secret redaction ([api/_security.js](api/_security.js)), and strict CSP/HSTS headers + `/Code/*` rewrites ([vercel.json](vercel.json)).
+- **Hosting:** Vercel serves `Code/*` routes + `/api/analytics`; GitHub Pages serves static pages only (`/api/analytics` shows `Unavailable` there).
 
 ---
 
@@ -41,24 +40,32 @@ Portfolio/
 ├── .github/
 │   ├── workflows/                 # CodeQL (security-and-quality) & CI security tests
 │   └── dependabot.yml             # Weekly GitHub Actions dependency updates
+├── Assest/
+│   ├── Creator/                   # Channel icon & 5 creator process videos (.mp4)
+│   ├── Person/                    # Personal photos (Me.jpg, Timeless.jpg, VK.jpg)
+│   └── logo-avatar.jpg            # Header avatar used in Code/developer.html
+├── Code/
+│   ├── creator.html               # Creator experience & live analytics
+│   ├── developer.html             # Developer experience
+│   ├── index.html                 # Splash screen & 3D gateway
+│   ├── person.css                 # Styles for Personal Portfolio (person.html)
+│   ├── person.html                # Personal Portfolio experience
+│   └── person.js                  # Kinetic typography, carousel & particle physics
+├── Unused/
+│   ├── gemini-code-1796988303533.html
+│   └── google07ffa928433e943a.html
 ├── api/
 │   ├── _security.js               # CORS allowlist, rate limiter, secret redaction
 │   └── analytics.js               # /api/analytics handler (YouTube + Instagram)
-├── assets/
-│   └── logo-avatar.jpg            # Header avatar used in developer.html
 ├── tests/
 │   └── security.test.mjs          # API, rate-limit, and server security tests
 ├── .env.example                   # Environment variable template
 ├── .gitignore                     # Ignores .env*, .vercel, node_modules
+├── README.md                      # Project documentation
 ├── SECURITY.md                    # Vulnerability disclosure policy
-├── creator.html                   # Creator experience & live analytics
-├── developer.html                 # Developer experience
-├── google07ffa928433e943a.html    # Google Search Console verification
-├── index.html                     # Splash screen & 3D gateway
 ├── package.json                   # ESM config & start/dev scripts
-├── person.html                    # Personal profile & Formspree contact
-├── server.mjs                     # Local static + /api/analytics server
-└── vercel.json                    # Security headers & CSP
+├── server.mjs                     # Local static + /api/analytics server (blocks Unused/)
+└── vercel.json                    # Security headers, CSP & /Code/* route rewrites
 ```
 
 ---
