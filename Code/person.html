@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="icon" type="image/jpeg" href="../Assest/Person/Me.jpg" />
+  <link rel="apple-touch-icon" href="../Assest/Person/Me.jpg" />
+  <title>Personal Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Playfair+Display:ital,wght@0,800;1,800&family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Space+Mono:wght@700&family=Syne:wght@800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="person.css" />
+  <script defer src="person.js"></script>
+</head>
+<body>
+  <main id="top">
+    <section class="stage" aria-labelledby="kinetic-headline">
+      <h1 class="statement" id="kinetic-headline">
+        More to <span class="word-me">me</span> than what I <span class="word-build">build</span> and <span class="word-create">create</span>.
+      </h1>
+
+      <div class="corner-icons">
+        <!-- Top-Left: Music -->
+        <button type="button" class="corner-item corner-tl corner-photo" data-accent="music">
+          <img class="corner-img" src="../Assest/Person/Timeless.jpg" alt="" />
+          <span class="corner-label">Music</span>
+        </button>
+
+        <!-- Bottom-Left: Fitness -->
+        <button type="button" class="corner-item corner-bl" data-accent="fitness">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6.5 6.5v11" />
+            <path d="M17.5 6.5v11" />
+            <path d="M3.5 8.5v7" />
+            <path d="M20.5 8.5v7" />
+            <path d="M6.5 12h11" />
+          </svg>
+          <span class="corner-label">Fitness</span>
+        </button>
+
+        <!-- Top-Right: Idol's face -->
+        <a href="#inspire" class="corner-item corner-tr corner-photo" data-accent="idol">
+          <img class="corner-img corner-img-idol" src="../Assest/Person/VK.jpg" alt="" />
+          <span class="corner-label">Idol</span>
+        </a>
+
+        <!-- Bottom-Right: Your photograph -->
+        <a href="#about" class="corner-item corner-br corner-photo" data-accent="photo">
+          <img class="corner-img corner-img-me" src="../Assest/Person/Me.jpg" alt="" />
+          <span class="corner-label">Photograph</span>
+        </a>
+      </div>
+
+      <a class="about-cta" href="#about">
+        <span>A Few Things About Me</span>
+        <span aria-hidden="true">&darr;</span>
+      </a>
+    </section>
+
+    <section class="about-section" id="about" aria-labelledby="about-heading">
+      <article class="about-article">
+        <h2 class="about-title" id="about-heading">
+          A Few Things <span class="word-me">About Me</span>
+        </h2>
+
+        <div class="about-body">
+          <p>
+            Hey! I'm Shreyash, an 18-year-old BCA student from Mathura, India. I'm a curious, observant and ambitious person who enjoys exploring new ideas, learning unfamiliar things and discovering what the world has to offer. I find excitement in little things, meaningful conversations and experiences that give me a different perspective on life.
+          </p>
+
+          <p>
+            Beyond technology, development and content creation, I enjoy listening to music, watching cricket, working on my fitness and exploring different interests. I'm a huge admirer of Virat Kohli, particularly his discipline, determination and constant desire to improve. I also believe that growth isn't limited to academics or professional achievements; it's about improving yourself physically, mentally and personally.
+          </p>
+
+          <p>
+            I'm still discovering new interests, figuring things out and learning more about myself along the way. I have plenty of dreams, things I want to experience and goals I'm working towards. After all, there's much more to life than what we build, create or achieve. This is just a little glimpse of the person behind it all.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <section class="love-section" id="love" aria-labelledby="love-heading">
+      <header class="love-header">
+        <h2 class="love-title" id="love-heading">
+          Things I <span class="word-love">Love</span>.
+        </h2>
+        <p class="love-subhead" id="love-subheading">
+          Beyond What I <span class="word-do">Do</span>.
+        </p>
+      </header>
+
+      <div class="love-carousel" role="region" aria-roledescription="carousel" aria-label="Things I Love">
+        <div class="love-controls">
+          <button type="button" class="love-nav-btn" data-love-dir="previous" aria-label="Previous card">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+          <button type="button" class="love-nav-btn" data-love-dir="next" aria-label="Next card">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="love-track" tabindex="0" role="group" aria-label="Interests">
+          <!-- 01. Cricket -->
+          <article
+            class="love-card"
+            data-theme="cricket"
+            tabindex="0"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="1 of 5: Cricket"
+            data-marker-name="Go to card 1: Cricket"
+          >
+            <span class="love-pill">01 &middot; Cricket</span>
+            <div class="love-art" aria-hidden="true">
+              <svg viewBox="0 0 200 200" fill="none">
+                <circle cx="100" cy="100" r="70" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.2" stroke-dasharray="4 6" />
+                <circle cx="100" cy="100" r="46" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2" />
+                <!-- Cricket bat -->
+                <g transform="translate(100 100) rotate(-32)">
+                  <rect x="-13" y="-44" width="26" height="68" rx="7" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2.2" />
+                  <path d="M-4 -44v-26a4 4 0 0 1 8 0v26" stroke="currentColor" stroke-width="2.2" />
+                  <path d="M0 -34v50" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.6" />
+                </g>
+                <!-- Cricket ball with seam -->
+                <circle cx="136" cy="64" r="15" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2.2" />
+                <path d="M126 55c5 6 13 12 20 18" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.5 2.5" />
+                <!-- Minimal stumps -->
+                <path d="M52 134v24M62 134v24M72 134v24M49 134h26" stroke="currentColor" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="love-content">
+              <h3 class="love-card-title">01. Cricket</h3>
+              <div class="love-desc-wrap">
+                <p class="love-desc-inner">
+                  Cricket has always been more than just a sport to me. I don't just enjoy watching it; I love playing it myself. Being on the field, playing with others and experiencing the game is something I genuinely enjoy.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02. Fitness -->
+          <article
+            class="love-card"
+            data-theme="fitness"
+            tabindex="0"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="2 of 5: Fitness"
+            data-marker-name="Go to card 2: Fitness"
+          >
+            <span class="love-pill">02 &middot; Fitness</span>
+            <div class="love-art" aria-hidden="true">
+              <svg viewBox="0 0 200 200" fill="none">
+                <circle cx="100" cy="100" r="68" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.2" />
+                <path d="M40 132c22-40 98-40 120 0" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="4 5" />
+                <!-- Sculptural dumbbell -->
+                <g transform="translate(100 96) rotate(-14)">
+                  <rect x="-52" y="-14" width="12" height="28" rx="4" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2.2" />
+                  <rect x="-38" y="-22" width="14" height="44" rx="5" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2.2" />
+                  <rect x="-24" y="-5" width="48" height="10" rx="4" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2.2" />
+                  <rect x="24" y="-22" width="14" height="44" rx="5" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2.2" />
+                  <rect x="40" y="-14" width="12" height="28" rx="4" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2.2" />
+                </g>
+                <!-- Pulse / progression line -->
+                <path d="M44 146h26l10-16 14 28 14-20 10 8h38" stroke="currentColor" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="love-content">
+              <h3 class="love-card-title">02. Fitness</h3>
+              <div class="love-desc-wrap">
+                <p class="love-desc-inner">
+                  Fitness has a personal meaning for me. I've been skinny since childhood, and it's something I've never really liked about myself. I want to become stronger, build a healthier body and see how far consistency and discipline can take me.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03. Music -->
+          <article
+            class="love-card"
+            data-theme="music"
+            tabindex="0"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="3 of 5: Music"
+            data-marker-name="Go to card 3: Music"
+          >
+            <span class="love-pill">03 &middot; Music</span>
+            <div class="love-art" aria-hidden="true">
+              <svg viewBox="0 0 200 200" fill="none">
+                <circle cx="100" cy="100" r="70" stroke="currentColor" stroke-opacity="0.14" stroke-width="1.2" />
+                <circle cx="100" cy="100" r="48" stroke="currentColor" stroke-opacity="0.2" stroke-width="1.2" stroke-dasharray="3 5" />
+                <!-- Headphones -->
+                <path d="M56 106v-8a44 44 0 0 1 88 0v8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+                <rect x="46" y="102" width="18" height="34" rx="8" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2.2" />
+                <rect x="136" y="102" width="18" height="34" rx="8" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2.2" />
+                <!-- Waveform bars -->
+                <path d="M80 116v-12M90 122v-24M100 126v-32M110 120v-20M120 115v-10" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="love-content">
+              <h3 class="love-card-title">03. Music</h3>
+              <div class="love-desc-wrap">
+                <p class="love-desc-inner">
+                  Music is a constant part of my free time. Whether I'm relaxing, thinking about something or simply taking a break, I love putting on my headphones and listening to music.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04. Bike Riding & Automobiles -->
+          <article
+            class="love-card"
+            data-theme="auto"
+            tabindex="0"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="4 of 5: Bike Riding and Automobiles"
+            data-marker-name="Go to card 4: Bike Riding and Automobiles"
+          >
+            <span class="love-pill">04 &middot; Automobiles</span>
+            <div class="love-art" aria-hidden="true">
+              <svg viewBox="0 0 200 200" fill="none">
+                <!-- Speedometer dial -->
+                <path d="M44 134a66 66 0 1 1 112 0" stroke="currentColor" stroke-opacity="0.24" stroke-width="2" stroke-linecap="round" />
+                <path d="M56 126a52 52 0 1 1 88 0" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.6" stroke-dasharray="3 7" stroke-linecap="round" />
+                <!-- Needle -->
+                <line x1="100" y1="106" x2="138" y2="68" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                <circle cx="100" cy="106" r="8" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="2.2" />
+                <!-- Wheels / bike silhouette accent -->
+                <circle cx="70" cy="144" r="14" stroke="currentColor" stroke-width="2" stroke-opacity="0.75" />
+                <circle cx="130" cy="144" r="14" stroke="currentColor" stroke-width="2" stroke-opacity="0.75" />
+                <path d="M70 144l20-18h22l18 18M92 126l-6-10h-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.75" />
+              </svg>
+            </div>
+            <div class="love-content">
+              <h3 class="love-card-title">04. Bike Riding &amp; Automobiles</h3>
+              <div class="love-desc-wrap">
+                <p class="love-desc-inner">
+                  I've always been fascinated by bikes and cars. I love the machines themselves, but I especially enjoy driving and riding them. It's one of those interests I don't think needs much explanation.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 05. Exploration -->
+          <article
+            class="love-card"
+            data-theme="explore"
+            tabindex="0"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="5 of 5: Exploration"
+            data-marker-name="Go to card 5: Exploration"
+          >
+            <span class="love-pill">05 &middot; Exploration</span>
+            <div class="love-art" aria-hidden="true">
+              <svg viewBox="0 0 200 200" fill="none">
+                <!-- Globe & meridians -->
+                <circle cx="100" cy="96" r="54" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="2.2" />
+                <ellipse cx="100" cy="96" rx="26" ry="54" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" />
+                <path d="M48 96h104M56 72h88M56 120h88" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5" />
+                <!-- Route nodes -->
+                <circle cx="78" cy="72" r="4.5" fill="currentColor" />
+                <circle cx="122" cy="120" r="4.5" fill="currentColor" />
+                <path d="M78 72c24 8 28 32 44 48" stroke="currentColor" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round" />
+                <!-- Compass ring -->
+                <circle cx="144" cy="52" r="14" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.5" />
+                <path d="M144 43l3 9-3 9-3-9 3-9z" fill="currentColor" fill-opacity="0.7" />
+              </svg>
+            </div>
+            <div class="love-content">
+              <h3 class="love-card-title">05. Exploration</h3>
+              <div class="love-desc-wrap">
+                <p class="love-desc-inner">
+                  I love going places. It doesn't always have to be a planned trip or a special destination. Sometimes, the idea of going somewhere new, seeing different places and experiencing something different is exciting enough.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="visually-hidden" role="status" aria-live="polite" id="love-status"></p>
+        <nav class="love-markers" aria-label="Choose a card"></nav>
+      </div>
+    </section>
+
+    <section class="failure-section" id="failure" aria-labelledby="failure-heading">
+      <article class="failure-wrap">
+        <header class="failure-header">
+          <h2 class="failure-title" id="failure-heading">
+            <span class="word-failure">Failure</span> from <span class="word-me">me</span>
+          </h2>
+          <p class="failure-subhead" id="failure-subheading">
+            My Academic Journey &mdash; Taking Responsibility.
+          </p>
+        </header>
+
+        <div class="failure-body">
+          <p class="failure-lead">
+            My academic journey hasn't always been smooth, and I have no intention of hiding that.
+          </p>
+
+          <div class="failure-chapter">
+            <h3 class="chapter-heading">Class 10 &mdash; Where Things Went Wrong</h3>
+            <p>
+              During Class 10, I struggled with Mathematics and failed it on my first attempt. Eventually, I cleared it, but that experience was an early indication that my academic performance needed serious attention.
+            </p>
+          </div>
+
+          <div class="failure-chapter">
+            <h3 class="chapter-heading">Class 12 &mdash; A Result I Couldn't Be Proud Of</h3>
+            <p>
+              I scored approximately 60% in Class 12. Looking back, I know I could have done much better.
+            </p>
+            <p>
+              I made mistakes, lacked the discipline and seriousness I should have had, and didn't take my academics as seriously as I needed to.
+            </p>
+            <p>
+              I don't blame anyone else for those results. I was responsible for my decisions, and accepting that responsibility is something I consider important.
+            </p>
+          </div>
+
+          <div class="failure-chapter">
+            <h3 class="chapter-heading">BCA &mdash; An Effort to Improve</h3>
+            <p>
+              Things started changing during my BCA journey.
+            </p>
+            <p>
+              I scored 72% in my first semester and improved to 75% in my second semester.
+            </p>
+            <p>
+              These aren't extraordinary results, and I don't want to present them as something they aren't. But they represent progress compared to where I started.
+            </p>
+            <p>
+              I've started taking my academics more seriously, working on my technical knowledge and becoming more conscious of how I use my time.
+            </p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="inspire-section" id="inspire" aria-labelledby="inspire-heading">
+      <div class="inspire-wrap">
+        <header class="inspire-header">
+          <h2 class="inspire-title" id="inspire-heading">
+            Who <span class="word-inspire">Inspire</span> <span class="word-me">me</span> the most
+          </h2>
+          <p class="inspire-subhead" id="inspire-subheading">
+            Why Virat Kohli Inspires Me
+          </p>
+        </header>
+
+        <div class="inspire-grid">
+          <ol class="inspire-points">
+            <li class="inspire-point">
+              <h3 class="inspire-point-title">1. Discipline over motivation</h3>
+              <p class="inspire-point-text">
+                Virat represents the idea that success isn't built by feeling motivated every day. It's built by showing up, putting in the work and maintaining standards even when nobody is watching.
+              </p>
+            </li>
+
+            <li class="inspire-point">
+              <h3 class="inspire-point-title">2. His hunger to improve</h3>
+              <p class="inspire-point-text">
+                Despite achieving so much, he continues to work on himself. His fitness, technique, mindset and approach to the game have evolved over the years. He doesn't treat past achievements as an excuse to stop improving.
+              </p>
+            </li>
+
+            <li class="inspire-point">
+              <h3 class="inspire-point-title">3. How he handles failure</h3>
+              <p class="inspire-point-text">
+                His journey hasn't been perfect. He has experienced criticism, poor performances and difficult phases. What makes his journey inspiring is his ability to confront those phases and work towards finding his way back.
+              </p>
+            </li>
+
+            <li class="inspire-point">
+              <h3 class="inspire-point-title">4. His self-belief</h3>
+              <p class="inspire-point-text">
+                He doesn't wait for everyone to believe in him. He backs himself, takes responsibility and has the courage to set extremely high standards.
+              </p>
+            </li>
+
+            <li class="inspire-point">
+              <h3 class="inspire-point-title">5. His approach towards life</h3>
+              <p class="inspire-point-text">
+                What stands out is his intensity. Whether it's cricket, fitness or personal development, he approaches things with commitment. He shows that being talented is important, but having the discipline to develop that talent matters even more.
+              </p>
+            </li>
+          </ol>
+
+          <aside class="inspire-portrait-col">
+            <figure class="idol-frame">
+              <img class="idol-photo" src="../Assest/Person/VK.jpg" alt="Portrait of Virat Kohli" />
+              <figcaption class="idol-caption">Virat Kohli</figcaption>
+            </figure>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="ending-section" id="ending" aria-labelledby="still-becoming">
+      <div class="ending-spacer" aria-hidden="true"></div>
+
+      <div class="ending-center">
+        <h2 class="still-becoming" id="still-becoming">
+          Still <span class="word-me">Becoming</span>
+        </h2>
+
+        <button type="button" class="lets-work-pill" id="lets-work-btn">
+          Let's Work
+        </button>
+      </div>
+
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <p class="footer-brand">Shreyash Verma &middot; Mathura, India</p>
+
+          <ul class="footer-links">
+            <li>
+              <a href="https://github.com/Shreyash-Verma16" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/shreyash-verma-9b791b400" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </li>
+            <li>
+              <a href="https://leetcode.com/u/shreyash_verma_16/" target="_blank" rel="noopener noreferrer">LeetCode</a>
+            </li>
+            <li>
+              <a href="https://www.hackerrank.com/profile/shreyashverma_41" target="_blank" rel="noopener noreferrer">HackerRank</a>
+            </li>
+            <li>
+              <a href="index.html">Gateway</a>
+            </li>
+            <li>
+              <a href="#top" class="footer-top-link">Top &uarr;</a>
+            </li>
+          </ul>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <dialog class="work-dialog" id="work-dialog" aria-labelledby="work-dialog-title">
+    <div class="work-dialog-box">
+      <div class="work-dialog-head">
+        <h2 class="work-dialog-title" id="work-dialog-title">Let's Work Together</h2>
+        <button type="button" class="work-dialog-close" id="work-dialog-close" aria-label="Close dialog">&times;</button>
+      </div>
+      <p class="work-dialog-copy">
+        Open to interesting ideas, development collaborations, and creative projects. Reach out directly on LinkedIn or check out my work on GitHub.
+      </p>
+      <div class="work-dialog-actions">
+        <a class="work-dialog-link is-primary" href="https://www.linkedin.com/in/shreyash-verma-9b791b400" target="_blank" rel="noopener noreferrer">
+          Connect on LinkedIn
+        </a>
+        <a class="work-dialog-link" href="https://github.com/Shreyash-Verma16" target="_blank" rel="noopener noreferrer">
+          View GitHub
+        </a>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
