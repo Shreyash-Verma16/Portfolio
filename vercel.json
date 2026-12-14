@@ -1,5 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/", "destination": "/Code/index.html" },
+    { "source": "/index.html", "destination": "/Code/index.html" },
+    { "source": "/person.html", "destination": "/Code/person.html" },
+    { "source": "/person.css", "destination": "/Code/person.css" },
+    { "source": "/person.js", "destination": "/Code/person.js" },
+    { "source": "/developer.html", "destination": "/Code/developer.html" },
+    { "source": "/creator.html", "destination": "/Code/creator.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",

@@ -81,7 +81,7 @@ test('rate limiter blocks requests after threshold with Retry-After', () => {
 });
 
 test('local server blocks dotfiles, backend dirs, and path traversal with 403', async () => {
-  const paths = ['/.env', '/.env.example', '/api/analytics.js', '/scripts/tracker.js', '/package.json', '/../.env'];
+  const paths = ['/.env', '/.env.example', '/api/analytics.js', '/scripts/tracker.js', '/package.json', '/Unused/google07ffa928433e943a.html', '/../.env'];
   for (const p of paths) {
     const res = await fetch(`http://127.0.0.1:3000${p}`);
     assert.equal(res.status, 403, `Expected 403 for ${p}, got ${res.status}`);
@@ -91,7 +91,7 @@ test('local server blocks dotfiles, backend dirs, and path traversal with 403', 
 });
 
 test('creator.html replaces old Creator page, has no AI assistant, and has no hardcoded API keys', () => {
-  const creatorHtml = fs.readFileSync(path.join(ROOT, 'creator.html'), 'utf8');
+  const creatorHtml = fs.readFileSync(path.join(ROOT, 'Code', 'creator.html'), 'utf8');
   assert.ok(creatorHtml.includes('Creator Analytics'));
   assert.ok(creatorHtml.includes('Our Latest Work'));
   assert.ok(creatorHtml.includes('STAY CURIOUS. KEEP CREATING.'));

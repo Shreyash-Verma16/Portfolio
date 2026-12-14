@@ -34,7 +34,16 @@ const BLOCKED_STATIC_FILES = new Set([
   'security.md',
 ]);
 
-const BLOCKED_TOP_DIRS = new Set(['api', 'scripts', 'tests']);
+const BLOCKED_TOP_DIRS = new Set(['api', 'scripts', 'tests', 'unused']);
+
+const ROOT_CODE_ALIASES = new Set([
+  'index.html',
+  'person.html',
+  'person.css',
+  'person.js',
+  'developer.html',
+  'creator.html',
+]);
 
 /**
  * Indexes servable static files at startup so request URLs never flow into fs paths.
@@ -135,7 +144,8 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  const relativePath = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
+  const rawRel = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
+  const relativePath = ROOT_CODE_ALIASES.has(rawRel.toLowerCase()) ? `code/${rawRel}` : rawRel;
   const segments = relativePath.split(/[\\/]+/);
   const topDir = (segments[0] || '').toLowerCase();
 
