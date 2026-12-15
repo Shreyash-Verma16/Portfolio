@@ -814,7 +814,6 @@
         if (state.isGathering && state.targetX === 0 && state.targetY === 0) {
           state.isGathering = false;
           state.charEl.style.opacity = '';
-          if (onEndingGatherSettle) onEndingGatherSettle();
         }
         applyTransform(state);
 
@@ -935,8 +934,6 @@
   splitKineticHeading(stillBecomingHeading, (cleanWord) =>
     cleanWord === 'becoming' ? 'char-me' : ''
   );
-
-  let onEndingGatherSettle = null;
 
   preloadFonts();
   initLoveCarousel();
