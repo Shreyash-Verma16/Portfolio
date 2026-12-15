@@ -63,6 +63,16 @@ body.is-dragging-char * {
   overflow: clip;
 }
 
+.medusae-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  display: block;
+}
+
 .statement {
   position: relative;
   z-index: 1;
@@ -1145,6 +1155,7 @@ body.is-dragging-char * {
 
 .ending-center {
   position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1211,6 +1222,8 @@ body.is-dragging-char * {
 }
 
 .site-footer {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: min(74rem, 90vw);
   border-top: 1px solid rgba(255, 255, 255, 0.12);
@@ -1569,7 +1582,17 @@ body.is-dragging-char * {
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .medusae-particles {
+    display: none;
+  }
+}
+
 @media (forced-colors: active) {
+  .medusae-particles {
+    display: none;
+  }
+
   body,
   .stage,
   .about-section {
