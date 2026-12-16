@@ -652,7 +652,7 @@
       .pow-track {
         position: relative;
         inline-size: 100%;
-        min-block-size: 26rem;
+        min-block-size: 33.5rem;
         overflow: visible;
       }
 
@@ -666,11 +666,11 @@
         position: absolute;
         inset-inline-start: 50%;
         inset-block-start: 0;
-        inline-size: clamp(16.5rem, 72vw, 18.75rem);
-        min-block-size: 24.5rem;
+        inline-size: clamp(19rem, 26.5vw, 25rem);
+        min-block-size: 31rem;
         display: flex;
         flex-direction: column;
-        padding: 0.95rem;
+        padding: 1.15rem;
         border-radius: 1.25rem;
         border: 1px solid var(--border-subtle);
         background: linear-gradient(160deg var(--in-oklab), rgb(25 27 36 / 0.94), rgb(15 16 22 / 0.96));
@@ -687,6 +687,12 @@
           box-shadow 0.35s ease;
       }
 
+      @media (max-width: 900px) {
+        .pow-card {
+          inline-size: clamp(18rem, 78vw, 23.5rem);
+        }
+      }
+
       .pow-card.is-hidden-seam {
         opacity: 0;
         pointer-events: none;
@@ -700,20 +706,56 @@
 
       .pow-preview {
         position: relative;
-        aspect-ratio: 1 / 0.88;
+        aspect-ratio: 16 / 9;
         border-radius: 14px;
         border: 1px solid rgb(255 255 255 / 0.08);
         background: #101118;
         overflow: hidden;
         display: grid;
         place-items: center;
-        margin-block-end: 0.85rem;
+        margin-block-end: 0.95rem;
       }
 
       .pow-preview svg {
         inline-size: 100%;
         block-size: 100%;
         display: block;
+      }
+
+      .pow-preview video.pow-video {
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+        display: block;
+        pointer-events: none;
+      }
+
+      .pow-video-badge {
+        position: absolute;
+        inset-block-end: 0.55rem;
+        inset-inline-end: 0.55rem;
+        inline-size: 1.75rem;
+        block-size: 1.75rem;
+        border-radius: 999px;
+        display: grid;
+        place-items: center;
+        background: rgb(16 17 24 / 0.72);
+        border: 1px solid rgb(255 255 255 / 0.16);
+        color: var(--text-primary);
+        pointer-events: none;
+        opacity: 0.9;
+        transition: opacity 0.22s ease, transform 0.22s ease;
+      }
+
+      .pow-video-badge svg {
+        inline-size: 0.72rem;
+        block-size: 0.72rem;
+        margin-inline-start: 1px;
+      }
+
+      .pow-card.is-video-playing .pow-video-badge {
+        opacity: 0;
+        transform: scale(0.85);
       }
 
       .pow-meta {
@@ -748,30 +790,38 @@
       }
 
       .pow-card-body {
-        margin: 0 0 0.9rem;
-        font-size: 0.81rem;
-        line-height: 1.5;
+        margin: 0.2rem 0 1.1rem;
+        font-size: 0.85rem;
+        line-height: 1.56;
         color: var(--text-muted);
         display: -webkit-box;
-        -webkit-line-clamp: 3;
+        -webkit-line-clamp: 5;
         -webkit-box-orient: vertical;
         overflow: hidden;
       }
 
       .pow-cta {
         margin-block-start: auto;
-        align-self: flex-start;
+        align-self: center;
         display: inline-flex;
         align-items: center;
-        gap: 0.35rem;
-        min-block-size: 44px;
-        padding: 0.5rem 0;
-        color: var(--text-muted);
+        justify-content: center;
+        gap: 0.4rem;
+        min-block-size: 42px;
+        padding: 0.55rem 1.25rem;
+        border-radius: 10px;
+        border: 1px solid rgb(183 164 246 / 0.5);
+        background: rgb(183 164 246 / 0.12);
+        color: #B7A4F6;
         text-decoration: none;
         font-size: 0.85rem;
         font-weight: 600;
         white-space: nowrap;
-        transition: color 0.2s ease;
+        transition:
+          color 0.2s ease,
+          background-color 0.2s ease,
+          border-color 0.2s ease,
+          box-shadow 0.2s ease;
       }
 
       .pow-cta-arrow {
@@ -782,7 +832,10 @@
       @media (hover: hover) {
         .pow-card:hover .pow-cta,
         .pow-cta:hover {
-          color: var(--text-primary);
+          color: #ffffff;
+          background: rgb(183 164 246 / 0.22);
+          border-color: #B7A4F6;
+          box-shadow: 0 0 20px rgb(183 164 246 / 0.28);
         }
 
         .pow-card:hover .pow-cta-arrow,
@@ -796,53 +849,161 @@
         outline-offset: 2px;
       }
 
-      /* Controls */
+      /* Controls — Apple-style Floating Pill Bar (matching Creator Latest Work animation) */
       .pow-controls {
+        position: relative;
+        z-index: 20;
         display: flex;
         justify-content: center;
         align-items: center;
-        inline-size: 100%;
-        gap: 1rem;
-        margin-block-start: 1rem;
+        inline-size: fit-content;
+        margin: 1.25rem auto 0;
+        min-block-size: 52px;
+        gap: 12px;
+      }
+
+      .pow-pill {
+        position: relative;
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 52px;
+        width: 214px;
+        padding: 0 20px;
+        border-radius: 9999px;
+        background: rgb(25 27 36 / 0.86);
+        backdrop-filter: blur(26px) saturate(190%);
+        -webkit-backdrop-filter: blur(26px) saturate(190%);
+        border: 1px solid rgb(255 255 255 / 0.12);
+        box-shadow:
+          0 16px 38px -8px rgb(0 0 0 / 0.55),
+          0 4px 12px -2px rgb(0 0 0 / 0.25),
+          inset 0 1px 0 rgb(255 255 255 / 0.12);
+        overflow: hidden;
+        will-change: transform, opacity, clip-path;
+        clip-path: inset(0 0 0 0 round 9999px);
+      }
+
+      .pow-dots {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        will-change: transform, opacity;
+      }
+
+      .pow-dot {
+        position: relative;
+        width: 8px;
+        height: 8px;
+        padding: 0;
+        border: 0;
+        border-radius: 9999px;
+        background: rgb(255 255 255 / 0.28);
+        cursor: pointer;
+        overflow: hidden;
+        flex-shrink: 0;
+        transition:
+          width 0.52s cubic-bezier(0.34, 1.35, 0.64, 1),
+          background-color 0.25s ease;
+      }
+
+      .pow-dot:hover {
+        background: rgb(255 255 255 / 0.5);
+      }
+
+      .pow-dot.is-active {
+        width: 34px;
+        background: #B7A4F6;
+      }
+
+      .pow-dot:focus-visible,
+      .pow-nav-btn:focus-visible {
+        outline: 2px solid #B7A4F6;
+        outline-offset: 3px;
       }
 
       .pow-nav-btn {
-        display: grid;
-        place-items: center;
-        inline-size: 2.85rem;
-        block-size: 2.85rem;
-        border-radius: 50%;
-        border: 1px solid var(--border-subtle);
-        background: rgb(255 255 255 / 0.05);
+        position: relative;
+        z-index: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        inline-size: 52px;
+        block-size: 52px;
+        border-radius: 9999px;
+        border: 1px solid rgb(255 255 255 / 0.12);
+        background: rgb(25 27 36 / 0.86);
+        backdrop-filter: blur(26px) saturate(190%);
+        -webkit-backdrop-filter: blur(26px) saturate(190%);
         color: var(--text-primary);
-        font-size: 1.1rem;
         cursor: pointer;
+        will-change: transform, opacity;
+        box-shadow:
+          0 16px 38px -8px rgb(0 0 0 / 0.55),
+          0 4px 12px -2px rgb(0 0 0 / 0.25),
+          inset 0 1px 0 rgb(255 255 255 / 0.12);
         transition:
-          background-color 0.2s ease,
-          border-color 0.2s ease,
-          transform 0.2s ease,
-          opacity 0.2s ease;
+          transform 0.34s cubic-bezier(0.34, 1.45, 0.64, 1),
+          background-color 0.22s ease,
+          border-color 0.22s ease;
       }
 
       @media (hover: hover) {
         .pow-nav-btn:hover:not(:disabled) {
-          background: rgb(181 162 245 / 0.18);
-          border-color: rgb(185 166 247 / 0.45);
-          transform: scale(1.06);
+          background: rgb(183 164 246 / 0.2);
+          border-color: rgb(183 164 246 / 0.55);
+          transform: scale(1.08);
         }
       }
       .pow-nav-btn:active:not(:disabled) {
-        transform: scale(0.94);
+        transform: scale(0.92);
       }
 
-      .pow-nav-btn:disabled {
-        opacity: 0.32;
-        cursor: not-allowed;
-      }
+      @media (prefers-reduced-motion: no-preference) {
+        .pow-pill-wrap:not(.is-revealed) .pow-pill {
+          opacity: 0;
+          transform: translateY(34px) scale(0.32);
+          clip-path: inset(0 81px 0 81px round 9999px);
+        }
 
-      .pow-nav-btn:focus-visible {
-        outline: 2px solid var(--accent-primary);
-        outline-offset: 2px;
+        .pow-pill-wrap:not(.is-revealed) .pow-dots {
+          opacity: 0;
+          transform: scale(0.55);
+        }
+
+        .pow-pill-wrap:not(.is-revealed) .pow-nav-btn--prev {
+          opacity: 0;
+          transform: translateX(64px) scale(0.55);
+          pointer-events: none;
+        }
+
+        .pow-pill-wrap:not(.is-revealed) .pow-nav-btn--next {
+          opacity: 0;
+          transform: translateX(-64px) scale(0.55);
+          pointer-events: none;
+        }
+
+        .pow-pill-wrap .pow-pill {
+          transition:
+            opacity 0.24s ease-out,
+            transform 0.58s cubic-bezier(0.34, 1.48, 0.64, 1),
+            clip-path 0.62s cubic-bezier(0.22, 1.18, 0.36, 1) 0.3s;
+        }
+
+        .pow-pill-wrap .pow-dots {
+          transition:
+            opacity 0.3s ease 0.46s,
+            transform 0.48s cubic-bezier(0.34, 1.4, 0.64, 1) 0.44s;
+        }
+
+        .pow-pill-wrap .pow-nav-btn {
+          transition:
+            opacity 0.26s ease 0.4s,
+            transform 0.62s cubic-bezier(0.34, 1.52, 0.64, 1) 0.4s,
+            background-color 0.22s ease,
+            border-color 0.22s ease;
+        }
       }
 
       /* Technology & Capabilities Section */
@@ -1708,15 +1869,12 @@
           <!-- 01 / 08 -->
           <article class="pow-card" data-tilt="0" data-categories="all products">
             <div class="pow-preview" aria-hidden="true">
-              <svg viewBox="0 0 320 200" fill="none">
-                <rect width="320" height="200" fill="#11121a"/>
-                <circle cx="160" cy="100" r="68" stroke="#b5a2f5" stroke-opacity="0.22" stroke-dasharray="4 6"/>
-                <circle cx="160" cy="100" r="38" fill="#b5a2f5" fill-opacity="0.14" stroke="#b5a2f5" stroke-opacity="0.5"/>
-                <circle cx="102" cy="70" r="8" fill="#b9a6f7"/>
-                <circle cx="218" cy="72" r="8" fill="#7c808f"/>
-                <circle cx="160" cy="156" r="8" fill="#b5a2f5"/>
-                <path d="M108 75L142 94M212 76L178 94M160 148V122" stroke="#b5a2f5" stroke-opacity="0.45" stroke-width="1.5"/>
-              </svg>
+              <video class="pow-video" muted loop playsinline preload="metadata" aria-label="Labs Spark preview video">
+                <source src="../Assest/Developer/Labs%20Spark.mp4" type="video/mp4" />
+              </video>
+              <span class="pow-video-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
             </div>
             <div class="pow-meta">
               <span class="pow-index">01 / 08</span>
@@ -1730,18 +1888,12 @@
           <!-- 02 / 08 -->
           <article class="pow-card" data-tilt="1" data-categories="all products intelligence">
             <div class="pow-preview" aria-hidden="true">
-              <svg viewBox="0 0 320 200" fill="none">
-                <rect width="320" height="200" fill="#11121a"/>
-                <rect x="44" y="42" width="232" height="44" rx="12" fill="#1b1d28" stroke="#b5a2f5" stroke-opacity="0.35"/>
-                <rect x="60" y="59" width="110" height="10" rx="5" fill="#b5a2f5" fill-opacity="0.55"/>
-                <rect x="44" y="102" width="232" height="58" rx="12" fill="#171923" stroke="#ffffff" stroke-opacity="0.1"/>
-                <rect x="60" y="116" width="36" height="14" rx="4" fill="#2a2d3d"/>
-                <rect x="102" y="116" width="36" height="14" rx="4" fill="#2a2d3d"/>
-                <rect x="144" y="116" width="36" height="14" rx="4" fill="#b5a2f5" fill-opacity="0.45"/>
-                <rect x="186" y="116" width="36" height="14" rx="4" fill="#2a2d3d"/>
-                <rect x="228" y="116" width="32" height="14" rx="4" fill="#2a2d3d"/>
-                <rect x="92" y="136" width="136" height="12" rx="6" fill="#2a2d3d"/>
-              </svg>
+              <video class="pow-video" muted loop playsinline preload="metadata" aria-label="TypeMind Spark preview video">
+                <source src="../Assest/Developer/Type%20Mind%20Spark.mp4" type="video/mp4" />
+              </video>
+              <span class="pow-video-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
             </div>
             <div class="pow-meta">
               <span class="pow-index">02 / 08</span>
@@ -1755,14 +1907,12 @@
           <!-- 03 / 08 -->
           <article class="pow-card" data-tilt="2" data-categories="all products intelligence">
             <div class="pow-preview" aria-hidden="true">
-              <svg viewBox="0 0 320 200" fill="none">
-                <rect width="320" height="200" fill="#11121a"/>
-                <rect x="34" y="36" width="118" height="128" rx="14" fill="#191b26" stroke="#ffffff" stroke-opacity="0.12"/>
-                <rect x="166" y="36" width="120" height="58" rx="12" fill="#b5a2f5" fill-opacity="0.14" stroke="#b5a2f5" stroke-opacity="0.4"/>
-                <rect x="166" y="106" width="120" height="58" rx="12" fill="#191b26" stroke="#ffffff" stroke-opacity="0.12"/>
-                <circle cx="93" cy="88" r="22" stroke="#b5a2f5" stroke-opacity="0.6" stroke-width="2"/>
-                <path d="M84 88h18M93 79v18" stroke="#ffffff" stroke-opacity="0.8" stroke-width="2" stroke-linecap="round"/>
-              </svg>
+              <video class="pow-video" muted loop playsinline preload="metadata" aria-label="Cluster Studio preview video">
+                <source src="../Assest/Developer/Cluster%20Studio.mp4" type="video/mp4" />
+              </video>
+              <span class="pow-video-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
             </div>
             <div class="pow-meta">
               <span class="pow-index">03 / 08</span>
@@ -1776,14 +1926,12 @@
           <!-- 04 / 08 -->
           <article class="pow-card" data-tilt="3" data-categories="all intelligence">
             <div class="pow-preview" aria-hidden="true">
-              <svg viewBox="0 0 320 200" fill="none">
-                <rect width="320" height="200" fill="#11121a"/>
-                <rect x="52" y="64" width="88" height="72" rx="14" fill="#191b26" stroke="#7c808f" stroke-opacity="0.5"/>
-                <rect x="180" y="64" width="88" height="72" rx="14" fill="#b5a2f5" fill-opacity="0.15" stroke="#b5a2f5" stroke-opacity="0.55"/>
-                <path d="M140 100h40" stroke="#b5a2f5" stroke-width="2" stroke-dasharray="4 4"/>
-                <text x="96" y="105" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="600" font-family="sans-serif">AURA</text>
-                <text x="224" y="105" text-anchor="middle" fill="#b5a2f5" font-size="13" font-weight="600" font-family="sans-serif">PRISM</text>
-              </svg>
+              <video class="pow-video" muted loop playsinline preload="metadata" aria-label="Spark Intelligence preview video">
+                <source src="../Assest/Developer/Spark%20Intelligence.mp4" type="video/mp4" />
+              </video>
+              <span class="pow-video-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
             </div>
             <div class="pow-meta">
               <span class="pow-index">04 / 08</span>
@@ -1797,17 +1945,12 @@
           <!-- 05 / 08 -->
           <article class="pow-card" data-tilt="0" data-categories="all engineering">
             <div class="pow-preview" aria-hidden="true">
-              <svg viewBox="0 0 320 200" fill="none">
-                <rect width="320" height="200" fill="#11121a"/>
-                <rect x="38" y="34" width="244" height="132" rx="12" fill="#161822" stroke="#ffffff" stroke-opacity="0.1"/>
-                <circle cx="56" cy="50" r="4" fill="#7c808f"/>
-                <circle cx="70" cy="50" r="4" fill="#7c808f"/>
-                <circle cx="84" cy="50" r="4" fill="#b5a2f5"/>
-                <rect x="54" y="72" width="124" height="8" rx="4" fill="#b5a2f5" fill-opacity="0.55"/>
-                <rect x="54" y="92" width="180" height="8" rx="4" fill="#ffffff" fill-opacity="0.16"/>
-                <rect x="54" y="112" width="146" height="8" rx="4" fill="#ffffff" fill-opacity="0.12"/>
-                <text x="234" y="142" text-anchor="end" fill="#b5a2f5" font-size="18" font-weight="700" font-family="monospace">500+</text>
-              </svg>
+              <video class="pow-video" muted loop playsinline preload="metadata" aria-label="Python Problem Solving preview video">
+                <source src="../Assest/Developer/500%20Problem.mp4" type="video/mp4" />
+              </video>
+              <span class="pow-video-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
             </div>
             <div class="pow-meta">
               <span class="pow-index">05 / 08</span>
@@ -1821,15 +1964,12 @@
           <!-- 06 / 08 -->
           <article class="pow-card" data-tilt="1" data-categories="all engineering">
             <div class="pow-preview" aria-hidden="true">
-              <svg viewBox="0 0 320 200" fill="none">
-                <rect width="320" height="200" fill="#11121a"/>
-                <path d="M52 142L108 106L158 118L216 68L268 48" stroke="#b5a2f5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="108" cy="106" r="5" fill="#ffffff"/>
-                <circle cx="158" cy="118" r="5" fill="#ffffff"/>
-                <circle cx="216" cy="68" r="5" fill="#b5a2f5"/>
-                <circle cx="268" cy="48" r="6" fill="#b5a2f5"/>
-                <path d="M44 156h232" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5"/>
-              </svg>
+              <video class="pow-video" muted loop playsinline preload="metadata" aria-label="LeetCode preview video">
+                <source src="../Assest/Developer/Leetcode%20Problem.mp4" type="video/mp4" />
+              </video>
+              <span class="pow-video-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
             </div>
             <div class="pow-meta">
               <span class="pow-index">06 / 08</span>
@@ -1843,11 +1983,12 @@
           <!-- 07 / 08 -->
           <article class="pow-card" data-tilt="2" data-categories="all engineering credentials">
             <div class="pow-preview" aria-hidden="true">
-              <svg viewBox="0 0 320 200" fill="none">
-                <rect width="320" height="200" fill="#11121a"/>
-                <polygon points="160,36 210,65 210,123 160,152 110,123 110,65" fill="#b5a2f5" fill-opacity="0.12" stroke="#b5a2f5" stroke-opacity="0.55" stroke-width="2"/>
-                <path d="M142 94l12 12 26-28" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+              <video class="pow-video" muted loop playsinline preload="metadata" aria-label="HackerRank preview video">
+                <source src="../Assest/Developer/Hackerrank.mp4" type="video/mp4" />
+              </video>
+              <span class="pow-video-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
             </div>
             <div class="pow-meta">
               <span class="pow-index">07 / 08</span>
@@ -1861,14 +2002,12 @@
           <!-- 08 / 08 -->
           <article class="pow-card" data-tilt="3" data-categories="all credentials">
             <div class="pow-preview" aria-hidden="true">
-              <svg viewBox="0 0 320 200" fill="none">
-                <rect width="320" height="200" fill="#11121a"/>
-                <rect x="54" y="42" width="212" height="116" rx="14" fill="#171923" stroke="#ffffff" stroke-opacity="0.14"/>
-                <rect x="74" y="64" width="112" height="10" rx="5" fill="#ffffff" fill-opacity="0.45"/>
-                <rect x="74" y="84" width="84" height="8" rx="4" fill="#ffffff" fill-opacity="0.18"/>
-                <circle cx="226" cy="112" r="22" fill="#b5a2f5" fill-opacity="0.2" stroke="#b5a2f5" stroke-opacity="0.65" stroke-width="2"/>
-                <path d="M217 112l6 6 12-13" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+              <video class="pow-video" muted loop playsinline preload="metadata" aria-label="Certifications preview video">
+                <source src="../Assest/Developer/Certificate.mp4" type="video/mp4" />
+              </video>
+              <span class="pow-video-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
             </div>
             <div class="pow-meta">
               <span class="pow-index">08 / 08</span>
@@ -1881,9 +2020,46 @@
         </div>
       </div>
 
-      <div class="pow-controls" aria-label="Carousel navigation">
-        <button class="pow-nav-btn" id="pow-prev" type="button" aria-label="Previous card">&#8249;</button>
-        <button class="pow-nav-btn" id="pow-next" type="button" aria-label="Next card">&#8250;</button>
+      <div
+        id="pow-pill-wrap"
+        class="pow-controls pow-pill-wrap"
+        role="region"
+        aria-label="Proof of Work showcase controls"
+      >
+        <button
+          class="pow-nav-btn pow-nav-btn--prev"
+          id="pow-prev"
+          type="button"
+          aria-label="Previous card"
+        >
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+
+        <div class="pow-pill" role="tablist" aria-label="Select project card">
+          <div class="pow-dots">
+            <button type="button" class="pow-dot is-active" role="tab" aria-selected="true" aria-label="Labs Spark" data-dot-index="0"></button>
+            <button type="button" class="pow-dot" role="tab" aria-selected="false" aria-label="TypeMind Spark" data-dot-index="1"></button>
+            <button type="button" class="pow-dot" role="tab" aria-selected="false" aria-label="Cluster Studio" data-dot-index="2"></button>
+            <button type="button" class="pow-dot" role="tab" aria-selected="false" aria-label="Spark Intelligence" data-dot-index="3"></button>
+            <button type="button" class="pow-dot" role="tab" aria-selected="false" aria-label="Python Problem Solving" data-dot-index="4"></button>
+            <button type="button" class="pow-dot" role="tab" aria-selected="false" aria-label="LeetCode" data-dot-index="5"></button>
+            <button type="button" class="pow-dot" role="tab" aria-selected="false" aria-label="HackerRank" data-dot-index="6"></button>
+            <button type="button" class="pow-dot" role="tab" aria-selected="false" aria-label="Certifications" data-dot-index="7"></button>
+          </div>
+        </div>
+
+        <button
+          class="pow-nav-btn pow-nav-btn--next"
+          id="pow-next"
+          type="button"
+          aria-label="Next card"
+        >
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
       </div>
     </section>
 
@@ -2099,10 +2275,22 @@
       const section = document.getElementById('proof-of-work');
       const viewport = document.getElementById('pow-viewport');
       const track = document.getElementById('pow-track');
+      const pillWrap = document.getElementById('pow-pill-wrap');
+      const dots = pillWrap ? [...pillWrap.querySelectorAll('.pow-dot')] : [];
       const prevBtn = document.getElementById('pow-prev');
       const nextBtn = document.getElementById('pow-next');
       const allCards = [...track.querySelectorAll('.pow-card')];
       const total = allCards.length;
+
+      const syncDots = (pos) => {
+        if (!dots.length) return;
+        const activeIdx = ((Math.round(pos) % total) + total) % total;
+        dots.forEach((dot, idx) => {
+          const active = idx === activeIdx;
+          dot.classList.toggle('is-active', active);
+          dot.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+      };
 
       let currentPos = 0;
       let targetPos = 0;
@@ -2118,9 +2306,9 @@
       let wheelSnapTimer = 0;
 
       const measureSpacing = () => {
-        const cardW = allCards[0]?.offsetWidth || 300;
+        const cardW = allCards[0]?.offsetWidth || 360;
         const vw = viewport.clientWidth || window.innerWidth;
-        const gap = Math.max(24, Math.min(40, vw * 0.025));
+        const gap = Math.max(24, Math.min(48, vw * 0.032));
         spacing = cardW + gap;
       };
 
@@ -2138,7 +2326,7 @@
           const arcX = rel * spacing;
           const arcY = rel * rel * (compact ? 11 : 18);
           const arcRot = rel * (compact ? 3.2 : 4.5);
-          const isSeam = Math.abs(rel) > 3.15;
+          const isSeam = Math.abs(rel) > 1.55;
 
           card.style.setProperty('--rel', rel.toFixed(3));
           card.style.setProperty('--abs-rel', Math.abs(rel).toFixed(3));
@@ -2181,13 +2369,27 @@
       prevBtn.addEventListener('click', () => {
         section.classList.add('is-settled');
         targetPos = Math.round(targetPos) - 1;
+        syncDots(targetPos);
         kickLoop();
       });
 
       nextBtn.addEventListener('click', () => {
         section.classList.add('is-settled');
         targetPos = Math.round(targetPos) + 1;
+        syncDots(targetPos);
         kickLoop();
+      });
+
+      dots.forEach((dot, idx) => {
+        dot.addEventListener('click', () => {
+          section.classList.add('is-settled');
+          const base = Math.round(targetPos);
+          const currentIdx = ((base % total) + total) % total;
+          const delta = wrapSigned(idx - currentIdx);
+          targetPos = base + delta;
+          syncDots(targetPos);
+          kickLoop();
+        });
       });
 
       // Pointer / touch drag with horizontal threshold & velocity inertia (preserves vertical page scroll on touch)
@@ -2236,6 +2438,7 @@
         if (dragActivated) {
           const momentum = (velocity * 180) / spacing;
           targetPos = Math.round(targetPos - momentum);
+          syncDots(targetPos);
           kickLoop();
         }
         dragActivated = false;
@@ -2256,6 +2459,7 @@
         window.clearTimeout(wheelSnapTimer);
         wheelSnapTimer = window.setTimeout(() => {
           targetPos = Math.round(targetPos);
+          syncDots(targetPos);
           kickLoop();
         }, 120);
       }, { passive: false });
@@ -2266,6 +2470,11 @@
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               section.classList.add('is-revealed');
+              if (pillWrap) {
+                window.setTimeout(() => {
+                  pillWrap.classList.add('is-revealed');
+                }, 120);
+              }
               window.setTimeout(() => {
                 section.classList.add('is-settled');
               }, 2400);
@@ -2276,6 +2485,7 @@
         revealObserver.observe(viewport);
       } else if (section) {
         section.classList.add('is-revealed', 'is-settled');
+        if (pillWrap) pillWrap.classList.add('is-revealed');
       }
 
       window.addEventListener('resize', () => {
@@ -2285,6 +2495,33 @@
 
       measureSpacing();
       renderArc(currentPos);
+
+      // Hover-only playback for Proof of Work preview videos (no autoplay)
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      allCards.forEach((card) => {
+        const video = card.querySelector('video.pow-video');
+        if (!video) return;
+        video.autoplay = false;
+        video.pause();
+
+        const startPreview = () => {
+          if (reducedMotion || isDragging) return;
+          card.classList.add('is-video-playing');
+          video.play().catch(() => {});
+        };
+
+        const stopPreview = () => {
+          card.classList.remove('is-video-playing');
+          if (!video.paused) video.pause();
+        };
+
+        card.addEventListener('mouseenter', startPreview);
+        card.addEventListener('mouseleave', stopPreview);
+        card.addEventListener('focusin', startPreview);
+        card.addEventListener('focusout', (e) => {
+          if (!card.contains(e.relatedTarget)) stopPreview();
+        });
+      });
     })();
 
     // Technology Stack <-> Tools & AI Ecosystem Synchronized Loop
